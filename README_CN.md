@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/readme-banner-zh.png" alt="Octop Banner" width="600" />
+  <img src="dashboard/public/logo_horizontal_dark.png" alt="融智" width="320" />
 </p>
 
 <p align="center">

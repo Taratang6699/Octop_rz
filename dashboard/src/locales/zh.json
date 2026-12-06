@@ -1,6 +1,6 @@
 {
   "app": {
-    "pageTitle": "Octop"
+    "pageTitle": "融智"
   },
   "layout": {
     "collapsePanel": "收起面板",
@@ -778,7 +778,7 @@
   },
   "setupWizard": {
     "title": "设置向导",
-    "subtitle": "欢迎使用 Octop",
+    "subtitle": "欢迎使用 融智",
     "stepPassword": "设置密码",
     "stepMigrate": "迁移 OpenClaw",
     "stepScene": "应用场景",
@@ -5099,7 +5099,7 @@
     "progress": "第 {{current}} 步，共 {{total}} 步",
     "keyboardHint": "← → 切换，Esc 退出",
     "intro": {
-      "title": "欢迎使用 Octop",
+      "title": "欢迎使用 融智",
       "body": "跟着导览打开下面这些页面。随时可以退出，之后从左下角头像菜单的「新手引导」再看一遍。",
       "duration": "共 {{count}} 步，约 1 分钟"
     },
@@ -6531,7 +6531,7 @@
     }
   },
   "remoteDesktop": {
-    "subtitle": "控制 Octop 主机操作系统桌面",
+    "subtitle": "控制 融智 主机操作系统桌面",
     "connect": "连接",
     "disconnect": "断开",
     "uninstall": "卸载",
@@ -7214,7 +7214,7 @@
   },
   "invite": {
     "title": "邀请注册",
-    "subtitle": "输入邀请码，创建账号，即可开始使用 Octop。",
+    "subtitle": "输入邀请码，创建账号，即可开始使用 融智。",
     "stepCode": "邀请码",
     "stepAccount": "创建账号",
     "stepDone": "完成",
@@ -8574,7 +8574,7 @@
     },
     "bridge": {
       "title": "云端协同",
-      "subtitle": "连接另一台 Octop，在本机浏览对端专家并跨实例对话"
+      "subtitle": "连接另一台 融智，在本机浏览对端专家并跨实例对话"
     },
     "security": {
       "title": "安全防护",
@@ -8594,7 +8594,7 @@
     },
     "desktop": {
       "title": "远程桌面",
-      "subtitle": "查看并操控 Octop 主机操作系统桌面，远程完成桌面操作"
+      "subtitle": "查看并操控 融智 主机操作系统桌面，远程完成桌面操作"
     },
     "terminal": {
       "title": "终端 AI+",
@@ -8727,7 +8727,7 @@
     "unexpectedSubtitle": "发生意外错误。",
     "reload": "重新加载",
     "retry": "重试",
-    "offlineTitle": "无法连接 Octop 服务",
+    "offlineTitle": "无法连接 融智 服务",
     "offlineSubtitle": "网络不可用或后端未启动。请检查网络与服务状态后重试。",
     "backHome": "返回首页",
     "MFA_INVALID": "二次验证失败，请重试。",

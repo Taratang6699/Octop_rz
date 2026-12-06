@@ -21,7 +21,7 @@ if (!/^\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)\.\d+)?$/.test(electronVersion)) {
 const artifactName = process.env.OCTOP_PLATFORM
   ? `Octop-desktop-${process.env.OCTOP_PLATFORM}-${productVersion}.\${ext}`
   : `Octop-desktop-\${os}-\${arch}-\${version}.\${ext}`;
-const productName = "Octop";
+const productName = "融智";
 
 export default {
   extraMetadata: { version: electronVersion },

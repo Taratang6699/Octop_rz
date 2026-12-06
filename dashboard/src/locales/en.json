@@ -1,6 +1,6 @@
 {
   "app": {
-    "pageTitle": "Octop"
+    "pageTitle": "融智"
   },
   "layout": {
     "collapsePanel": "Collapse panel",
@@ -778,7 +778,7 @@
   },
   "setupWizard": {
     "title": "Setup Wizard",
-    "subtitle": "Welcome to Octop",
+    "subtitle": "Welcome to 融智",
     "stepPassword": "Set Password",
     "stepMigrate": "Migrate OpenClaw",
     "stepScene": "Scene",
@@ -3962,7 +3962,7 @@
   },
   "tls": {
     "title": "HTTPS (Let's Encrypt)",
-    "subtitle": "Issue a free TLS certificate when this server listens on 0.0.0.0:80. After issuance, Octop runs HTTPS on 443 and keeps HTTP on 80 for ACME renewals.",
+    "subtitle": "Issue a free TLS certificate when this server listens on 0.0.0.0:80. After issuance, 融智 runs HTTPS on 443 and keeps HTTP on 80 for ACME renewals.",
     "setupTitle": "Certificate setup",
     "setupDesc": "Enter a domain that points to this host's public IP. Run checks first, then issue or renew the certificate.",
     "progressTitle": "Issuance progress",
@@ -5099,7 +5099,7 @@
     "progress": "Step {{current}} of {{total}}",
     "keyboardHint": "← → to move, Esc to exit",
     "intro": {
-      "title": "Welcome to Octop",
+      "title": "Welcome to 融智",
       "body": "Follow the tour through the pages below. Leave any time, and replay it later from Getting started in your account menu.",
       "duration": "{{count}} steps, about a minute"
     },
@@ -5784,7 +5784,7 @@
       "episodesShort": "conversation episodes",
       "heroTitle": "User profile",
       "memories": "memories",
-      "profileSubtitle": "A structured summary of what Octop currently understands about you — high-value conclusions only, not the full memory store.",
+      "profileSubtitle": "A structured summary of what 融智 currently understands about you — high-value conclusions only, not the full memory store.",
       "reviewAction": "Tidy up profile",
       "rowGoLibrary": "Open memory library →",
       "rowHintToLibrary": "Wrong? Discard it in the memory library",
@@ -6531,7 +6531,7 @@
     }
   },
   "remoteDesktop": {
-    "subtitle": "Control the Octop host operating system desktop",
+    "subtitle": "Control the 融智 host operating system desktop",
     "connect": "Connect",
     "disconnect": "Disconnect",
     "uninstall": "Uninstall",
@@ -7214,7 +7214,7 @@
   },
   "invite": {
     "title": "Join with invite",
-    "subtitle": "Enter your invite code, create an account, then start using Octop.",
+    "subtitle": "Enter your invite code, create an account, then start using 融智.",
     "stepCode": "Invite",
     "stepAccount": "Account",
     "stepDone": "Done",
@@ -8574,7 +8574,7 @@
     },
     "bridge": {
       "title": "Cloud collaboration",
-      "subtitle": "Connect another Octop instance, browse its experts, and chat across instances"
+      "subtitle": "Connect another 融智 instance, browse its experts, and chat across instances"
     },
     "security": {
       "title": "Security",
@@ -8594,7 +8594,7 @@
     },
     "desktop": {
       "title": "Remote Desktop",
-      "subtitle": "View and control the Octop host desktop, and complete tasks remotely"
+      "subtitle": "View and control the 融智 host desktop, and complete tasks remotely"
     },
     "terminal": {
       "title": "Terminal AI+",
@@ -8727,7 +8727,7 @@
     "unexpectedSubtitle": "An unexpected error occurred.",
     "reload": "Reload",
     "retry": "Retry",
-    "offlineTitle": "Cannot reach the Octop server",
+    "offlineTitle": "Cannot reach the 融智 server",
     "offlineSubtitle": "The network may be offline or the backend is not running. Check connectivity and try again.",
     "backHome": "Back to Home",
     "MFA_INVALID": "Authentication challenge failed. Try again.",
