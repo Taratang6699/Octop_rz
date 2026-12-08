@@ -58,6 +58,8 @@
 | Octop_rz | `vendor/octop-harness/persistent-sessions.patch`、`provenance.json`、`README.md`、`LICENSE` | 可审查的配套库完整补丁、上游基线、wheel SHA-256、使用方式和许可证 |
 | Octop_rz | `vendor/wheels/.gitignore`、`.gitignore` | 仅允许提交本次配套修复 wheel |
 | Octop_rz | `pyproject.toml`、`uv.lock` | 锁定配套 fork 版本，并以仓库内相对 wheel 路径提供 uv source；其他依赖版本未升级 |
+| Octop_rz | `deploy/docker/Dockerfile` | 在 uv 安装依赖前复制项目内配套 wheel，确保服务器镜像可解析本地依赖路径 |
+| Octop_rz | `fnos/docker/Dockerfile` | 源码构建镜像同样带入并安装配套 wheel，避免 fork 版本被错误地从 PyPI 解析 |
 | Octop_rz | `desktop/src/bun.lock` | 使用 bun 安装桌面构建依赖时生成的锁文件 |
 
 通用 MCP 逻辑按仓库约束放在 `C:\Users\yidit\Workspace\octop-harness`，没有复制进 Octop 应用层。为支持独立提交和打包，新增配套 fork wheel 并更新锁文件；开发虚拟环境已通过包管理器安装该 wheel，未直接手改 site-packages。没有修改 Electron 主进程源码或数据库结构。
@@ -128,6 +130,12 @@ f708eae04aa6329d1d4e95193cc5f36cb1b1ecbf0121bd97a6439118a198a28f
 使用安装包内的 CPython 3.12 和依赖再次执行真实 TIS 验证成功：同会话查询返回 4,853,962.12 元，跨对话被正确拒绝。成功请求：`20261208171515-05d7e322b50b454aad1fd60dbcebe010`。首次包内请求曾在用户开启代理时遇到 502；关闭代理并对内网直连后通过。访问内网 TIS 时需使用能直达 `10.4.34.1` 的网络路径。
 
 本次修复为可选模式，真实连接器仍需在后台 JSON 中加入 `"session_mode": "persistent"`，配置示例见上文。没有擅自替换用户已保存的连接器文档。
+
+## 10.4.34.3 服务器更新准备
+
+该服务器当前使用 `octop-rz:fafeb8b` 镜像，数据挂载为 `/opt/octop-deployment/data:/data/.octop`，应用由 `/opt/octop-deployment/compose.yaml` 管理。仅拉取源码不会更新运行中的容器，也不会自动修改已有连接器配置。
+
+仓库 Dockerfile 已补齐配套 wheel 的 COPY。服务器当前使用的是部署目录内独立的旧 Dockerfile，更新时需同步这一条构建输入，或使用仓库中的新版 Dockerfile。替换容器前应备份持久数据并保留旧镜像；启动后验证 `/api/health`，在 TIS 连接器中启用持久会话，再验证完整查询流程。服务器文件修改、镜像替换和重启尚未执行。
 
 ## 重新验证
 
