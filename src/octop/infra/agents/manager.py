@@ -692,6 +692,7 @@ class AgentManager:
         self._mcp_tool_cache: dict[tuple[int, str, str], list[Any]] = {}
         self._mcp_tool_cache_locks: dict[tuple[int, str], asyncio.Lock] = {}
         self._mcp_tool_cache_guard = asyncio.Lock()
+        self._mcp_sessions: Any = None
         # Sanitized plugin tool name → original label (per agent, rebuilt on reload).
         self._plugin_tool_labels: dict[str, dict[str, str]] = {}
 
@@ -814,6 +815,7 @@ class AgentManager:
                 )
 
     async def shutdown(self) -> None:
+        await self._close_mcp_sessions()
         # The idle sweep reads the control-plane DB on a worker thread. Wait for
         # that read to finish before the caller closes the shared connection.
         sweep = self._reclaim_sweep_task
@@ -1194,6 +1196,7 @@ class AgentManager:
         """Best-effort rollback after a failed create. Caller holds ``_lock``."""
         try:
             if self._harness_manager is not None:
+                await self._close_mcp_sessions(agent_id)
                 await self._harness_manager.aremove_agent(agent_id)
         except Exception:
             logger.exception("abort team create: harness remove failed for %s", agent_id)
@@ -1431,6 +1434,7 @@ class AgentManager:
                 except Exception:
                     logger.exception("failed to drop deleted expert %s from team rosters", agent_id)
             await asyncio.to_thread(self._quiesce_octop_memory, agent_id)
+            await self._close_mcp_sessions(agent_id)
             await self._harness_manager.aremove_agent(agent_id)  # type: ignore[union-attr]
             cube = self._agent_cube_spec(cfg.get("backend"))
             if cube is not None:
@@ -1513,6 +1517,7 @@ class AgentManager:
                 raise OctopError(ErrorCode.AGENT_NOT_FOUND, f"agent {agent_id!r} not found")
             async with self._lifecycle_lock_for(agent_id):
                 await asyncio.to_thread(self._quiesce_octop_memory, agent_id)
+                await self._close_mcp_sessions(agent_id)
                 await self._harness_manager.aremove_agent(agent_id)  # type: ignore[union-attr]
                 self._bootstrap_known.pop(agent_id, None)
                 self._repos.agent_repo.set_state(agent_id, "stopped", error=None)
@@ -1578,6 +1583,7 @@ class AgentManager:
                     raise ValueError(tr("memory_storage.restore_changed", locale))
                 cfg, metadata, tags, user_display = self._agent_runtime_bundle(row)
                 removed = True
+                await self._close_mcp_sessions(agent_id)
                 await self._harness_manager.aremove_agent(agent_id)
                 if runtime.memory is not None or (
                     key is not None and shared_memory_store().peek(key) is not None
@@ -1923,6 +1929,9 @@ class AgentManager:
         ``reclaim=False`` skips the incremental SQLite vacuum. Delete-only
         uses that so the request itself does not vacuum.
         """
+        pool = getattr(self, "_mcp_sessions", None)
+        if pool is not None:
+            await pool.aclose(scope_prefix=(agent_id, thread_id))
         row = self.get_row(agent_id)
         harness = None
         try:
@@ -2265,6 +2274,32 @@ class AgentManager:
         finally:
             self._end_invocation(agent_id)
 
+    def _mcp_conversation_scope(self, agent_id: str, request: dict[str, Any]) -> Any:
+        """Bind cached tools to the invoking conversation rather than their loader."""
+        pool = getattr(self, "_mcp_sessions", None)
+        thread_id = thread_id_from_request(request)
+        if pool is None or not thread_id:
+            return nullcontext()
+        user = request.get("user")
+        if user is None:
+            thread = self._repos.thread_repo.get(thread_id)
+            if thread is not None:
+                user = thread.user_id
+        if user is None:
+            row = self.get_row(agent_id)
+            user = row.user_id if row is not None else None
+        if user is None:
+            raise ValueError("Persistent MCP tools require an authenticated conversation user")
+        return pool.scope((agent_id, thread_id, str(user)))
+
+    async def _close_mcp_sessions(self, agent_id: str | None = None) -> None:
+        pool = getattr(self, "_mcp_sessions", None)
+        if pool is not None:
+            if agent_id is None:
+                await pool.aclose()
+            else:
+                await pool.aclose(scope_prefix=(agent_id,))
+
     async def stream(self, agent_id: str, request: dict[str, Any]) -> AsyncIterator[Any]:
         """Stream harness chunks (Langfuse tracing handled inside octop-harness)."""
         if self._harness_manager is None:
@@ -2284,6 +2319,7 @@ class AgentManager:
 
             with (
                 hitl_thread_scope(thread_id_from_request(req)),
+                self._mcp_conversation_scope(agent_id, req),
                 turn_model_scope(self._stream_model_label(agent_id, req, thread_id)),
                 self._turn_model_access_from_request(req),
                 bind_turn_file_target(req),
@@ -2345,6 +2381,7 @@ class AgentManager:
 
             with (
                 hitl_thread_scope(thread_id_from_request(req)),
+                self._mcp_conversation_scope(agent_id, req),
                 turn_model_scope(self._stream_model_label(agent_id, req, thread_id)),
                 self._turn_model_access_from_request(req),
                 bind_turn_file_target(req),
@@ -2371,6 +2408,7 @@ class AgentManager:
             self._apply_pending_bootstrap_graph_refresh(agent_id)
             with (
                 hitl_thread_scope(thread_id),
+                self._mcp_conversation_scope(agent_id, {"thread_id": thread_id}),
                 turn_model_scope(self._stream_model_label(agent_id, {}, thread_id)),
                 self._turn_model_access_for_thread(thread_id),
             ):
@@ -2694,7 +2732,7 @@ class AgentManager:
             self._connector_user_override.pop(agent_id, None)
 
     async def reload_connectors_for_user(self, user_id: int) -> None:
-        self.invalidate_mcp_tool_cache(user_id)
+        await self.invalidate_mcp_tool_cache(user_id)
         reloaded: set[str] = set()
         for row in self._repos.agent_repo.list_by_user(user_id, include_disabled=False):
             await self.reload_connectors(row.agent_id, connector_user_id=user_id)
@@ -2705,12 +2743,17 @@ class AgentManager:
                 continue
             await self.reload_connectors(row.agent_id, connector_user_id=user_id)
 
-    def invalidate_mcp_tool_cache(self, user_id: int | None = None) -> None:
+    async def invalidate_mcp_tool_cache(self, user_id: int | None = None) -> None:
         """Drop cached custom MCP tools (one user, or all users when ``user_id`` is None)."""
         if user_id is None:
+            await self._close_mcp_sessions()
+            self._mcp_sessions = None
             self._mcp_tool_cache.clear()
             self._mcp_tool_cache_locks.clear()
             return
+        pool = getattr(self, "_mcp_sessions", None)
+        if pool is not None:
+            await pool.aclose(namespace_prefix=(user_id,))
         for cache_key in [k for k in self._mcp_tool_cache if k[0] == user_id]:
             del self._mcp_tool_cache[cache_key]
         for lock_key in [k for k in self._mcp_tool_cache_locks if k[0] == user_id]:
@@ -2796,7 +2839,18 @@ class AgentManager:
 
             global_env = load_env_file(env_file_path(self._paths.root))
             load_spec = overlay_stdio_spec_env(spec, global_env)
-            raw = await aload_mcp_tools({server_name: load_spec})
+            if load_spec.get("session_mode") == "persistent":
+                from octop_harness import MCPToolSessions  # noqa: PLC0415
+
+                if getattr(self, "_mcp_sessions", None) is None:
+                    self._mcp_sessions = MCPToolSessions()
+                connection = {k: v for k, v in load_spec.items() if k != "session_mode"}
+                raw = await self._mcp_sessions.get_tools(
+                    server_name, connection, namespace=cache_key
+                )
+            else:
+                connection = {k: v for k, v in load_spec.items() if k != "session_mode"}
+                raw = await aload_mcp_tools({server_name: connection})
             from octop.infra.agents.plugins.plugin_tool_names import (  # noqa: PLC0415
                 sanitize_plugin_tool_names,
             )
@@ -2812,6 +2866,9 @@ class AgentManager:
             ]
             for key in stale:
                 del self._mcp_tool_cache[key]
+                pool = getattr(self, "_mcp_sessions", None)
+                if pool is not None:
+                    await pool.aclose(namespace_prefix=key)
             logger.info(
                 "mcp tool cache store user=%s server=%s fingerprint=%s tools=%d",
                 user_id,
@@ -4618,12 +4675,14 @@ class AgentManager:
             row = self._repos.agent_repo.get(agent_id)
             if not row or not row.enabled or row.last_state == "stopped":
                 await asyncio.to_thread(self._quiesce_octop_memory, agent_id)
+                await self._close_mcp_sessions(agent_id)
                 await self._harness_manager.aremove_agent(agent_id)
                 return
             if self._harness_manager.shared_factory is None:
                 return
             try:
                 cfg, metadata, tags, user_display = self._agent_runtime_bundle(row)
+                await self._close_mcp_sessions(agent_id)
                 entry = await self._harness_manager.arebuild_agent(
                     agent_id,
                     cfg,

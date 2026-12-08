@@ -28,6 +28,25 @@ from octop.infra.db.repos.user_groups import UserGroupRepo
 from octop.infra.utils.ulid import new_ulid
 
 
+def test_persistent_session_mode_survives_normalization_and_assembly() -> None:
+    spec = normalize_server_spec(
+        "tis",
+        {
+            "transport": "streamable_http",
+            "url": "http://10.4.34.1:8080/tjs/mcp",
+            "session_mode": "persistent",
+        },
+    )
+    assert harness_spec_for_server(spec)["session_mode"] == "persistent"
+
+
+def test_invalid_session_mode_is_rejected() -> None:
+    with pytest.raises(ValueError, match="session_mode"):
+        normalize_server_spec(
+            "tis", {"transport": "stdio", "command": "python", "session_mode": "unknown"}
+        )
+
+
 @pytest.fixture
 def db(tmp_path: Path) -> SqlitePool:
     pool = SqlitePool(tmp_path / "octop.db")
