@@ -261,6 +261,11 @@ def normalize_server_spec(name: str, raw: Any) -> dict[str, Any]:
 
     enabled = raw.get("enabled", True) is not False
     spec: dict[str, Any] = {"transport": transport, "enabled": enabled}
+    session_mode = raw.get("session_mode", "stateless")
+    if session_mode not in ("stateless", "persistent"):
+        raise ValueError(f"server {name!r}: session_mode must be stateless or persistent")
+    if session_mode == "persistent":
+        spec["session_mode"] = session_mode
     if raw.get("default_open") is True:
         spec["default_open"] = True
     _apply_audience(spec, raw, name)

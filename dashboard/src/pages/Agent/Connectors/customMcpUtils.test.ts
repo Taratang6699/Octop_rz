@@ -9,6 +9,20 @@ import {
   serversToCards,
 } from "./customMcpUtils";
 
+it("preserves persistent sessions when editing and saving connector JSON", () => {
+  const card = applyServerJson(
+    JSON.stringify({
+      tis: {
+        transport: "streamable_http",
+        url: "http://10.4.34.1:8080/tjs/mcp",
+        session_mode: "persistent",
+      },
+    }),
+    newCard("streamable_http", 0),
+  );
+  expect(JSON.parse(serverJsonText(card)).tis.session_mode).toBe("persistent");
+});
+
 describe("custom MCP OAuth app credentials", () => {
   it("leaves oauth_client out when nothing is filled in", () => {
     const card = {

@@ -17,6 +17,7 @@ _FINGERPRINT_KEYS = (
     "command",
     "args",
     "env",
+    "session_mode",
 )
 
 

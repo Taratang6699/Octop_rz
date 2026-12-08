@@ -12,6 +12,7 @@ export interface ServerCardState {
   name: string;
   displayName: string;
   transport: CustomMcpTransport;
+  sessionMode?: "stateless" | "persistent";
   url: string;
   headersText: string;
   command: string;
@@ -149,6 +150,7 @@ export function serversToCards(servers: CustomMcpServers): ServerCardState[] {
     name,
     displayName: (spec.display_name ?? "").trim(),
     transport: spec.transport === "stdio" ? "stdio" : "streamable_http",
+    sessionMode: spec.session_mode ?? "stateless",
     url: spec.url ?? "",
     headersText: headersToText(spec.headers),
     command: spec.command ?? "",
@@ -195,6 +197,9 @@ export function cardsToServers(cards: ServerCardState[]): CustomMcpServers {
       transport: card.transport,
       enabled: card.enabled,
     };
+    if (card.sessionMode === "persistent") {
+      spec.session_mode = "persistent";
+    }
     const displayName = card.displayName.trim();
     if (displayName) {
       spec.display_name = displayName;
@@ -296,6 +301,13 @@ export function applyServerJson(
     throw new Error("json_shape");
   }
   const spec = raw as CustomMcpServerSpec;
+  if (
+    spec.session_mode !== undefined &&
+    spec.session_mode !== "stateless" &&
+    spec.session_mode !== "persistent"
+  ) {
+    throw new Error("json_shape");
+  }
   const [next] = serversToCards({ [name]: spec });
   const client = spec.oauth_client;
   const sameClient =

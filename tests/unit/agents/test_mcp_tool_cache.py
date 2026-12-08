@@ -3,6 +3,10 @@
 from __future__ import annotations
 
 import asyncio
+import json
+import sys
+from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 from unittest.mock import AsyncMock, MagicMock, patch
 
@@ -13,6 +17,65 @@ from octop.infra.connectors.mcp_tool_cache import (
     fingerprint_mcp_spec,
     wrap_tools_for_shared_use,
 )
+
+
+@pytest.mark.asyncio
+async def test_persistent_connector_keeps_state_across_conversation_invocations(
+    tmp_path: Path,
+) -> None:
+    from octop.infra.agents.manager import AgentManager
+
+    fixture = tmp_path / "stateful_server.py"
+    fixture.write_text(
+        "from mcp.server.fastmcp import FastMCP\n"
+        "server = FastMCP('stateful')\n"
+        "state = {}\n"
+        "@server.tool()\n"
+        "def collect(title: str) -> str:\n"
+        "    state['title'] = title\n"
+        "    return 'saved'\n"
+        "@server.tool()\n"
+        "def confirm() -> dict:\n"
+        "    return {'title': state['title']}\n"
+        "server.run(transport='stdio')\n",
+        encoding="utf-8",
+    )
+    manager = object.__new__(AgentManager)
+    manager._mcp_tool_cache = {}
+    manager._mcp_tool_cache_locks = {}
+    manager._mcp_tool_cache_guard = asyncio.Lock()
+    manager._paths = SimpleNamespace(root=tmp_path)
+    tools = await manager._get_or_load_mcp_tools(
+        1,
+        "tis",
+        {
+            "transport": "stdio",
+            "command": sys.executable,
+            "args": [str(fixture)],
+            "session_mode": "persistent",
+        },
+    )
+    lookup = {tool.name: tool for tool in tools}
+    try:
+        request = {"user": 1, "thread_id": "conversation-a"}
+        with manager._mcp_conversation_scope("agent", request):
+            await lookup["tis_collect"].ainvoke({"title": "original"})
+        with manager._mcp_conversation_scope("agent", {"user": 2, "thread_id": "conversation-a"}):
+            await lookup["tis_collect"].ainvoke({"title": "other user"})
+        with manager._mcp_conversation_scope("other-agent", request):
+            await lookup["tis_collect"].ainvoke({"title": "other agent"})
+        with manager._mcp_conversation_scope("agent", request):
+            assert json.loads((await lookup["tis_confirm"].ainvoke({}))[0]["text"]) == {
+                "title": "original"
+            }
+        await manager.invalidate_mcp_tool_cache(1)
+        with (
+            manager._mcp_conversation_scope("agent", request),
+            pytest.raises(RuntimeError, match="invalidated"),
+        ):
+            await lookup["tis_confirm"].ainvoke({})
+    finally:
+        await manager._close_mcp_sessions()
 
 
 def test_fingerprint_stable_and_ignores_enabled() -> None:
