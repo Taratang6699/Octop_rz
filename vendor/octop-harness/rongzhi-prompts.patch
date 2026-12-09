@@ -1,0 +1,738 @@
+diff --git a/src/octop_harness/builtin/skills/en/apple-notes/SKILL.md b/src/octop_harness/builtin/skills/en/apple-notes/SKILL.md
+--- a/src/octop_harness/builtin/skills/en/apple-notes/SKILL.md
++++ b/src/octop_harness/builtin/skills/en/apple-notes/SKILL.md
+@@ -2,7 +2,7 @@
+ name: apple-notes
+ description: "Manage Apple Notes via memo CLI: create, search, edit."
+ version: 1.0.0
+-author: Octop
++author: 融智
+ license: MIT
+ compatibility: macos only
+ metadata:
+@@ -25,7 +25,7 @@
+ 
+ ## Harness-agent tools
+ 
+-This skill was ported from Octop. Use these harness/deepagents tools:
++This skill was ported from 融智. Use these harness/deepagents tools:
+ 
+ | Concept | Tool |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/en/apple-reminders/SKILL.md b/src/octop_harness/builtin/skills/en/apple-reminders/SKILL.md
+--- a/src/octop_harness/builtin/skills/en/apple-reminders/SKILL.md
++++ b/src/octop_harness/builtin/skills/en/apple-reminders/SKILL.md
+@@ -7,7 +7,7 @@
+   Skip when the user wants agent-internal alerts (use memory_store or external
+   scheduling) or calendar events.
+ version: 1.0.0
+-author: Octop
++author: 融智
+ license: MIT
+ compatibility: macos only — requires Reminders.app and remindctl CLI
+ metadata:
+diff --git a/src/octop_harness/builtin/skills/en/architecture-diagram/SKILL.md b/src/octop_harness/builtin/skills/en/architecture-diagram/SKILL.md
+--- a/src/octop_harness/builtin/skills/en/architecture-diagram/SKILL.md
++++ b/src/octop_harness/builtin/skills/en/architecture-diagram/SKILL.md
+@@ -2,7 +2,7 @@
+ name: architecture-diagram
+ description: "Dark-themed SVG architecture/cloud/infra diagrams as HTML."
+ version: 1.0.0
+-author: Cocoon AI (hello@cocoon-ai.com), ported by Octop
++author: Cocoon AI (hello@cocoon-ai.com), ported by 融智
+ license: MIT
+ dependencies: []
+ compatibility: linux, macos, windows
+@@ -24,7 +24,7 @@
+ 
+ ## Harness-agent tools
+ 
+-This skill was ported from Octop. Use these harness/deepagents tools:
++This skill was ported from 融智. Use these harness/deepagents tools:
+ 
+ | Concept | Tool |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/en/ascii-art/SKILL.md b/src/octop_harness/builtin/skills/en/ascii-art/SKILL.md
+--- a/src/octop_harness/builtin/skills/en/ascii-art/SKILL.md
++++ b/src/octop_harness/builtin/skills/en/ascii-art/SKILL.md
+@@ -2,7 +2,7 @@
+ name: ascii-art
+ description: "ASCII art: pyfiglet, cowsay, boxes, image-to-ascii."
+ version: 4.0.0
+-author: 0xbyt4, Octop
++author: 0xbyt4, 融智
+ license: MIT
+ dependencies: []
+ compatibility: linux, macos, windows
+@@ -25,7 +25,7 @@
+ 
+ ## Harness-agent tools
+ 
+-This skill was ported from Octop. Use these harness/deepagents tools:
++This skill was ported from 融智. Use these harness/deepagents tools:
+ 
+ | Concept | Tool |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/en/ascii-video/README.md b/src/octop_harness/builtin/skills/en/ascii-video/README.md
+--- a/src/octop_harness/builtin/skills/en/ascii-video/README.md
++++ b/src/octop_harness/builtin/skills/en/ascii-video/README.md
+@@ -2,7 +2,7 @@
+ 
+ Renders any content as colored ASCII character video. Audio, video, images, text, or pure math in, MP4/GIF/PNG sequence out. Full RGB color per character cell, 1080p 24fps default. No GPU.
+ 
+-Built for [Octop](https://github.com/NousResearch/hermes-agent). Usable in any coding agent. Canonical source lives here; synced to [`NousResearch/hermes-agent/skills/creative/ascii-video`](https://github.com/NousResearch/hermes-agent/tree/main/skills/creative/ascii-video) via PR.
++Built for [融智](https://github.com/NousResearch/hermes-agent). Usable in any coding agent. Canonical source lives here; synced to [`NousResearch/hermes-agent/skills/creative/ascii-video`](https://github.com/NousResearch/hermes-agent/tree/main/skills/creative/ascii-video) via PR.
+ 
+ ## What this is
+ 
+diff --git a/src/octop_harness/builtin/skills/en/ascii-video/SKILL.md b/src/octop_harness/builtin/skills/en/ascii-video/SKILL.md
+--- a/src/octop_harness/builtin/skills/en/ascii-video/SKILL.md
++++ b/src/octop_harness/builtin/skills/en/ascii-video/SKILL.md
+@@ -19,7 +19,7 @@
+ 
+ ## Harness-agent tools
+ 
+-This skill was ported from Octop. Use these harness/deepagents tools:
++This skill was ported from 融智. Use these harness/deepagents tools:
+ 
+ | Concept | Tool |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/en/docker-management/SKILL.md b/src/octop_harness/builtin/skills/en/docker-management/SKILL.md
+--- a/src/octop_harness/builtin/skills/en/docker-management/SKILL.md
++++ b/src/octop_harness/builtin/skills/en/docker-management/SKILL.md
+@@ -24,7 +24,7 @@
+ 
+ ## Harness-agent tools
+ 
+-This skill was ported from Octop. Use these harness/deepagents tools:
++This skill was ported from 融智. Use these harness/deepagents tools:
+ 
+ | Concept | Tool |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/en/excalidraw/SKILL.md b/src/octop_harness/builtin/skills/en/excalidraw/SKILL.md
+--- a/src/octop_harness/builtin/skills/en/excalidraw/SKILL.md
++++ b/src/octop_harness/builtin/skills/en/excalidraw/SKILL.md
+@@ -2,7 +2,7 @@
+ name: excalidraw
+ description: "Hand-drawn Excalidraw JSON diagrams (arch, flow, seq)."
+ version: 1.0.0
+-author: Octop
++author: 融智
+ license: MIT
+ dependencies: []
+ compatibility: linux, macos, windows
+@@ -25,7 +25,7 @@
+ 
+ ## Harness-agent tools
+ 
+-This skill was ported from Octop. Use these harness/deepagents tools:
++This skill was ported from 融智. Use these harness/deepagents tools:
+ 
+ | Concept | Tool |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/en/fastmcp/SKILL.md b/src/octop_harness/builtin/skills/en/fastmcp/SKILL.md
+--- a/src/octop_harness/builtin/skills/en/fastmcp/SKILL.md
++++ b/src/octop_harness/builtin/skills/en/fastmcp/SKILL.md
+@@ -2,7 +2,7 @@
+ name: fastmcp
+ description: Build, test, inspect, install, and deploy MCP servers with FastMCP in Python. Use when creating a new MCP server, wrapping an API or database as MCP tools, exposing resources or prompts, or preparing a FastMCP server for Claude Code, Cursor, or HTTP deployment.
+ version: 1.0.0
+-author: Octop
++author: 融智
+ license: MIT
+ compatibility: linux, macos, windows
+ metadata:
+@@ -26,7 +26,7 @@
+ 
+ ## Harness-agent tools
+ 
+-This skill was ported from Octop. Use these harness/deepagents tools:
++This skill was ported from 融智. Use these harness/deepagents tools:
+ 
+ | Concept | Tool |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/en/findmy/SKILL.md b/src/octop_harness/builtin/skills/en/findmy/SKILL.md
+--- a/src/octop_harness/builtin/skills/en/findmy/SKILL.md
++++ b/src/octop_harness/builtin/skills/en/findmy/SKILL.md
+@@ -2,7 +2,7 @@
+ name: findmy
+ description: "Track Apple devices/AirTags via FindMy.app on macOS."
+ version: 1.0.0
+-author: Octop
++author: 融智
+ license: MIT
+ compatibility: macos only
+ metadata:
+@@ -22,7 +22,7 @@
+ 
+ ## Harness-agent tools
+ 
+-This skill was ported from Octop. Use these harness/deepagents tools:
++This skill was ported from 融智. Use these harness/deepagents tools:
+ 
+ | Concept | Tool |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/en/imessage/SKILL.md b/src/octop_harness/builtin/skills/en/imessage/SKILL.md
+--- a/src/octop_harness/builtin/skills/en/imessage/SKILL.md
++++ b/src/octop_harness/builtin/skills/en/imessage/SKILL.md
+@@ -2,7 +2,7 @@
+ name: imessage
+ description: Send and receive iMessages/SMS via the imsg CLI on macOS.
+ version: 1.0.0
+-author: Octop
++author: 融智
+ license: MIT
+ compatibility: macos only
+ metadata:
+@@ -24,7 +24,7 @@
+ 
+ ## Harness-agent tools
+ 
+-This skill was ported from Octop. Use these harness/deepagents tools:
++This skill was ported from 融智. Use these harness/deepagents tools:
+ 
+ | Concept | Tool |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/en/jupyter-live-kernel/SKILL.md b/src/octop_harness/builtin/skills/en/jupyter-live-kernel/SKILL.md
+--- a/src/octop_harness/builtin/skills/en/jupyter-live-kernel/SKILL.md
++++ b/src/octop_harness/builtin/skills/en/jupyter-live-kernel/SKILL.md
+@@ -2,7 +2,7 @@
+ name: jupyter-live-kernel
+ description: "Iterative Python via live Jupyter kernel (hamelnb)."
+ version: 1.0.0
+-author: Octop
++author: 融智
+ license: MIT
+ compatibility: linux, macos, windows
+ metadata:
+@@ -23,7 +23,7 @@
+ 
+ ## Harness-agent tools
+ 
+-This skill was ported from Octop. Use these harness/deepagents tools:
++This skill was ported from 融智. Use these harness/deepagents tools:
+ 
+ | Concept | Tool |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/en/llm-wiki/SKILL.md b/src/octop_harness/builtin/skills/en/llm-wiki/SKILL.md
+--- a/src/octop_harness/builtin/skills/en/llm-wiki/SKILL.md
++++ b/src/octop_harness/builtin/skills/en/llm-wiki/SKILL.md
+@@ -2,7 +2,7 @@
+ name: llm-wiki
+ description: "Karpathy's LLM Wiki: build/query interlinked markdown KB."
+ version: 2.1.0
+-author: Octop
++author: 融智
+ license: MIT
+ compatibility: linux, macos, windows
+ metadata:
+@@ -24,7 +24,7 @@
+ 
+ ## Harness-agent tools
+ 
+-This skill was ported from Octop. Use these harness/deepagents tools:
++This skill was ported from 融智. Use these harness/deepagents tools:
+ 
+ | Concept | Tool |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/en/manim-video/SKILL.md b/src/octop_harness/builtin/skills/en/manim-video/SKILL.md
+--- a/src/octop_harness/builtin/skills/en/manim-video/SKILL.md
++++ b/src/octop_harness/builtin/skills/en/manim-video/SKILL.md
+@@ -20,7 +20,7 @@
+ 
+ ## Harness-agent tools
+ 
+-This skill was ported from Octop. Use these harness/deepagents tools:
++This skill was ported from 融智. Use these harness/deepagents tools:
+ 
+ | Concept | Tool |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/en/nano-pdf/SKILL.md b/src/octop_harness/builtin/skills/en/nano-pdf/SKILL.md
+--- a/src/octop_harness/builtin/skills/en/nano-pdf/SKILL.md
++++ b/src/octop_harness/builtin/skills/en/nano-pdf/SKILL.md
+@@ -23,7 +23,7 @@
+ 
+ ## Harness-agent tools
+ 
+-This skill was ported from Octop. Use these harness/deepagents tools:
++This skill was ported from 融智. Use these harness/deepagents tools:
+ 
+ | Concept | Tool |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/en/ocr-and-documents/SKILL.md b/src/octop_harness/builtin/skills/en/ocr-and-documents/SKILL.md
+--- a/src/octop_harness/builtin/skills/en/ocr-and-documents/SKILL.md
++++ b/src/octop_harness/builtin/skills/en/ocr-and-documents/SKILL.md
+@@ -2,7 +2,7 @@
+ name: ocr-and-documents
+ description: "Extract text from PDFs/scans (pymupdf, marker-pdf)."
+ version: 2.3.0
+-author: Octop
++author: 融智
+ license: MIT
+ compatibility: linux, macos, windows
+ metadata:
+@@ -23,7 +23,7 @@
+ 
+ ## Harness-agent tools
+ 
+-This skill was ported from Octop. Use these harness/deepagents tools:
++This skill was ported from 融智. Use these harness/deepagents tools:
+ 
+ | Concept | Tool |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/en/plan/SKILL.md b/src/octop_harness/builtin/skills/en/plan/SKILL.md
+--- a/src/octop_harness/builtin/skills/en/plan/SKILL.md
++++ b/src/octop_harness/builtin/skills/en/plan/SKILL.md
+@@ -5,7 +5,7 @@
+   Bite-sized tasks, exact paths, complete code. Trigger when the user wants a plan
+   instead of implementation.
+ version: 2.0.0
+-author: Octop (writing-craft adapted from obra/superpowers)
++author: 融智 (writing-craft adapted from obra/superpowers)
+ license: MIT
+ compatibility: linux, macos, windows
+ metadata:
+@@ -26,7 +26,7 @@
+ 
+ ## Harness-agent tools
+ 
+-This skill was ported from Octop. Use these harness/deepagents tools:
++This skill was ported from 融智. Use these harness/deepagents tools:
+ 
+ | Concept | Tool |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/en/powerpoint/SKILL.md b/src/octop_harness/builtin/skills/en/powerpoint/SKILL.md
+--- a/src/octop_harness/builtin/skills/en/powerpoint/SKILL.md
++++ b/src/octop_harness/builtin/skills/en/powerpoint/SKILL.md
+@@ -20,7 +20,7 @@
+ 
+ ## Harness-agent tools
+ 
+-This skill was ported from Octop. Use these harness/deepagents tools:
++This skill was ported from 融智. Use these harness/deepagents tools:
+ 
+ | Concept | Tool |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/en/skill-creator/SKILL.md b/src/octop_harness/builtin/skills/en/skill-creator/SKILL.md
+--- a/src/octop_harness/builtin/skills/en/skill-creator/SKILL.md
++++ b/src/octop_harness/builtin/skills/en/skill-creator/SKILL.md
+@@ -99,7 +99,7 @@
+ **builtin** skills should include both locales. Keep `label` natural and
+ short; keep `summary` one sentence and clearly shorter than the trigger
+ `description`. Put emoji under `metadata.harness` (or `metadata.octop`
+-for Octop-only skills); do not copy emoji into both namespaces.
++for 融智-only skills); do not copy emoji into both namespaces.
+ 
+ ### Three-level loading (progressive disclosure)
+ 
+diff --git a/src/octop_harness/builtin/skills/en/systematic-debugging/SKILL.md b/src/octop_harness/builtin/skills/en/systematic-debugging/SKILL.md
+--- a/src/octop_harness/builtin/skills/en/systematic-debugging/SKILL.md
++++ b/src/octop_harness/builtin/skills/en/systematic-debugging/SKILL.md
+@@ -2,7 +2,7 @@
+ name: systematic-debugging
+ description: "4-phase root cause debugging: understand bugs before fixing."
+ version: 1.1.0
+-author: Octop (adapted from obra/superpowers)
++author: 融智 (adapted from obra/superpowers)
+ license: MIT
+ compatibility: linux, macos, windows
+ metadata:
+@@ -23,7 +23,7 @@
+ 
+ ## Harness-agent tools
+ 
+-This skill was ported from Octop. Use these harness/deepagents tools:
++This skill was ported from 融智. Use these harness/deepagents tools:
+ 
+ | Concept | Tool |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/en/watchers/SKILL.md b/src/octop_harness/builtin/skills/en/watchers/SKILL.md
+--- a/src/octop_harness/builtin/skills/en/watchers/SKILL.md
++++ b/src/octop_harness/builtin/skills/en/watchers/SKILL.md
+@@ -2,7 +2,7 @@
+ name: watchers
+ description: Poll RSS, JSON APIs, and GitHub with watermark dedup.
+ version: 1.0.0
+-author: Octop
++author: 融智
+ license: MIT
+ compatibility: linux, macos
+ metadata:
+@@ -25,7 +25,7 @@
+ 
+ ## Harness-agent tools
+ 
+-This skill was ported from Octop. Use these harness/deepagents tools:
++This skill was ported from 融智. Use these harness/deepagents tools:
+ 
+ | Concept | Tool |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/zh/apple-notes/SKILL.md b/src/octop_harness/builtin/skills/zh/apple-notes/SKILL.md
+--- a/src/octop_harness/builtin/skills/zh/apple-notes/SKILL.md
++++ b/src/octop_harness/builtin/skills/zh/apple-notes/SKILL.md
+@@ -2,7 +2,7 @@
+ name: apple-notes
+ description: "通过 memo CLI 管理 Apple Notes：创建、搜索、编辑。"
+ version: 1.0.0
+-author: Octop
++author: 融智
+ license: MIT
+ compatibility: macos only
+ metadata:
+@@ -25,7 +25,7 @@
+ 
+ ## Harness-agent 工具
+ 
+-本技能从 Octop 移植。使用以下 harness/deepagents 工具：
++本技能从 融智 移植。使用以下 harness/deepagents 工具：
+ 
+ | 概念 | 工具 |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/zh/apple-reminders/SKILL.md b/src/octop_harness/builtin/skills/zh/apple-reminders/SKILL.md
+--- a/src/octop_harness/builtin/skills/zh/apple-reminders/SKILL.md
++++ b/src/octop_harness/builtin/skills/zh/apple-reminders/SKILL.md
+@@ -7,7 +7,7 @@
+   当用户需要代理内部提醒（使用 memory_store 或外部
+   调度）或日历事件时跳过。
+ version: 1.0.0
+-author: Octop
++author: 融智
+ license: MIT
+ compatibility: macos only — requires Reminders.app and remindctl CLI
+ metadata:
+diff --git a/src/octop_harness/builtin/skills/zh/architecture-diagram/SKILL.md b/src/octop_harness/builtin/skills/zh/architecture-diagram/SKILL.md
+--- a/src/octop_harness/builtin/skills/zh/architecture-diagram/SKILL.md
++++ b/src/octop_harness/builtin/skills/zh/architecture-diagram/SKILL.md
+@@ -2,7 +2,7 @@
+ name: architecture-diagram
+ description: "暗色主题的 SVG 架构/云/基础设施图表，输出为 HTML。"
+ version: 1.0.0
+-author: Cocoon AI (hello@cocoon-ai.com), ported by Octop
++author: Cocoon AI (hello@cocoon-ai.com), ported by 融智
+ license: MIT
+ dependencies: []
+ compatibility: linux, macos, windows
+@@ -24,7 +24,7 @@
+ 
+ ## Harness-agent 工具
+ 
+-本技能从 Octop 移植。使用以下 harness/deepagents 工具：
++本技能从 融智 移植。使用以下 harness/deepagents 工具：
+ 
+ | 概念 | 工具 |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/zh/ascii-art/SKILL.md b/src/octop_harness/builtin/skills/zh/ascii-art/SKILL.md
+--- a/src/octop_harness/builtin/skills/zh/ascii-art/SKILL.md
++++ b/src/octop_harness/builtin/skills/zh/ascii-art/SKILL.md
+@@ -2,7 +2,7 @@
+ name: ascii-art
+ description: "ASCII 艺术：pyfiglet、cowsay、boxes、图像转 ASCII。"
+ version: 4.0.0
+-author: 0xbyt4, Octop
++author: 0xbyt4, 融智
+ license: MIT
+ dependencies: []
+ compatibility: linux, macos, windows
+@@ -25,7 +25,7 @@
+ 
+ ## Harness-agent 工具
+ 
+-本技能从 Octop 移植。使用以下 harness/deepagents 工具：
++本技能从 融智 移植。使用以下 harness/deepagents 工具：
+ 
+ | 概念 | 工具 |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/zh/ascii-video/SKILL.md b/src/octop_harness/builtin/skills/zh/ascii-video/SKILL.md
+--- a/src/octop_harness/builtin/skills/zh/ascii-video/SKILL.md
++++ b/src/octop_harness/builtin/skills/zh/ascii-video/SKILL.md
+@@ -18,7 +18,7 @@
+ 
+ ## Harness-agent 工具
+ 
+-本技能从 Octop 移植。使用以下 harness/deepagents 工具：
++本技能从 融智 移植。使用以下 harness/deepagents 工具：
+ 
+ | 概念 | 工具 |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/zh/docker-management/SKILL.md b/src/octop_harness/builtin/skills/zh/docker-management/SKILL.md
+--- a/src/octop_harness/builtin/skills/zh/docker-management/SKILL.md
++++ b/src/octop_harness/builtin/skills/zh/docker-management/SKILL.md
+@@ -24,7 +24,7 @@
+ 
+ ## Harness-agent 工具
+ 
+-本技能从 Octop 移植。使用以下 harness/deepagents 工具：
++本技能从 融智 移植。使用以下 harness/deepagents 工具：
+ 
+ | 概念 | 工具 |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/zh/excalidraw/SKILL.md b/src/octop_harness/builtin/skills/zh/excalidraw/SKILL.md
+--- a/src/octop_harness/builtin/skills/zh/excalidraw/SKILL.md
++++ b/src/octop_harness/builtin/skills/zh/excalidraw/SKILL.md
+@@ -2,7 +2,7 @@
+ name: excalidraw
+ description: "手绘 Excalidraw JSON 图表（架构图、流程图、序列图）。"
+ version: 1.0.0
+-author: Octop
++author: 融智
+ license: MIT
+ dependencies: []
+ compatibility: linux, macos, windows
+@@ -24,7 +24,7 @@
+ 
+ ## Harness-agent 工具
+ 
+-本技能从 Octop 移植。使用这些 harness/deepagents 工具：
++本技能从 融智 移植。使用这些 harness/deepagents 工具：
+ 
+ | 概念 | 工具 |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/zh/fastmcp/SKILL.md b/src/octop_harness/builtin/skills/zh/fastmcp/SKILL.md
+--- a/src/octop_harness/builtin/skills/zh/fastmcp/SKILL.md
++++ b/src/octop_harness/builtin/skills/zh/fastmcp/SKILL.md
+@@ -2,7 +2,7 @@
+ name: fastmcp
+ description: "使用 FastMCP 在 Python 中构建、测试、检查和部署 MCP 服务器。当创建新的 MCP 服务器、将 API 或数据库包装为 MCP 工具、暴露资源或提示，或为 Claude Code、Cursor 或 HTTP 部署准备 FastMCP 服务器时使用。"
+ version: 1.0.0
+-author: Octop
++author: 融智
+ license: MIT
+ compatibility: linux, macos, windows
+ metadata:
+@@ -26,7 +26,7 @@
+ 
+ ## Harness-agent 工具
+ 
+-本技能从 Octop 移植。使用以下 harness/deepagents 工具：
++本技能从 融智 移植。使用以下 harness/deepagents 工具：
+ 
+ | 概念 | 工具 |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/zh/findmy/SKILL.md b/src/octop_harness/builtin/skills/zh/findmy/SKILL.md
+--- a/src/octop_harness/builtin/skills/zh/findmy/SKILL.md
++++ b/src/octop_harness/builtin/skills/zh/findmy/SKILL.md
+@@ -2,7 +2,7 @@
+ name: findmy
+ description: "通过 macOS 上的 FindMy.app 追踪 Apple 设备/AirTag。"
+ version: 1.0.0
+-author: Octop
++author: 融智
+ license: MIT
+ compatibility: macos only
+ metadata:
+@@ -22,7 +22,7 @@
+ 
+ ## Harness-agent 工具
+ 
+-本技能从 Octop 移植。使用以下 harness/deepagents 工具：
++本技能从 融智 移植。使用以下 harness/deepagents 工具：
+ 
+ | 概念 | 工具 |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/zh/imessage/SKILL.md b/src/octop_harness/builtin/skills/zh/imessage/SKILL.md
+--- a/src/octop_harness/builtin/skills/zh/imessage/SKILL.md
++++ b/src/octop_harness/builtin/skills/zh/imessage/SKILL.md
+@@ -2,7 +2,7 @@
+ name: imessage
+ description: "通过 macOS 上的 imsg CLI 发送和接收 iMessage/SMS。"
+ version: 1.0.0
+-author: Octop
++author: 融智
+ license: MIT
+ compatibility: macos only
+ metadata:
+@@ -24,7 +24,7 @@
+ 
+ ## Harness-agent 工具
+ 
+-本技能从 Octop 移植。使用以下 harness/deepagents 工具：
++本技能从 融智 移植。使用以下 harness/deepagents 工具：
+ 
+ | 概念 | 工具 |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/zh/jupyter-live-kernel/SKILL.md b/src/octop_harness/builtin/skills/zh/jupyter-live-kernel/SKILL.md
+--- a/src/octop_harness/builtin/skills/zh/jupyter-live-kernel/SKILL.md
++++ b/src/octop_harness/builtin/skills/zh/jupyter-live-kernel/SKILL.md
+@@ -2,7 +2,7 @@
+ name: jupyter-live-kernel
+ description: "通过实时 Jupyter kernel 进行交互式 Python（hamelnb）。"
+ version: 1.0.0
+-author: Octop
++author: 融智
+ license: MIT
+ compatibility: linux, macos, windows
+ metadata:
+@@ -23,7 +23,7 @@
+ 
+ ## Harness-agent tools#
+ 
+-本技能从 Octop 移植。使用以下 harness/deepagents 工具：
++本技能从 融智 移植。使用以下 harness/deepagents 工具：
+ 
+ | 概念 | 工具 |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/zh/llm-wiki/SKILL.md b/src/octop_harness/builtin/skills/zh/llm-wiki/SKILL.md
+--- a/src/octop_harness/builtin/skills/zh/llm-wiki/SKILL.md
++++ b/src/octop_harness/builtin/skills/zh/llm-wiki/SKILL.md
+@@ -2,7 +2,7 @@
+ name: llm-wiki
+ description: "Karpathy's LLM Wiki: 构建/查询互联 markdown 知识库。"
+ version: 2.1.0
+-author: Octop
++author: 融智
+ license: MIT
+ compatibility: linux, macos, windows
+ metadata:
+@@ -24,7 +24,7 @@
+ 
+ ## Harness-agent tools#
+ 
+-本技能从 Octop 移植。使用以下 harness/deepagents 工具：
++本技能从 融智 移植。使用以下 harness/deepagents 工具：
+ 
+ | 概念 | 工具 |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/zh/manim-video/SKILL.md b/src/octop_harness/builtin/skills/zh/manim-video/SKILL.md
+--- a/src/octop_harness/builtin/skills/zh/manim-video/SKILL.md
++++ b/src/octop_harness/builtin/skills/zh/manim-video/SKILL.md
+@@ -19,7 +19,7 @@
+ 
+ ## Harness-agent tools#
+ 
+-本技能从 Octop 移植。使用以下 harness/deepagents 工具：
++本技能从 融智 移植。使用以下 harness/deepagents 工具：
+ 
+ | 概念 | 工具 |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/zh/nano-pdf/SKILL.md b/src/octop_harness/builtin/skills/zh/nano-pdf/SKILL.md
+--- a/src/octop_harness/builtin/skills/zh/nano-pdf/SKILL.md
++++ b/src/octop_harness/builtin/skills/zh/nano-pdf/SKILL.md
+@@ -23,7 +23,7 @@
+ 
+ ## Harness-agent 工具
+ 
+-本技能从 Octop 移植。使用以下 harness/deepagents 工具：
++本技能从 融智 移植。使用以下 harness/deepagents 工具：
+ 
+ | 概念 | 工具 |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/zh/ocr-and-documents/SKILL.md b/src/octop_harness/builtin/skills/zh/ocr-and-documents/SKILL.md
+--- a/src/octop_harness/builtin/skills/zh/ocr-and-documents/SKILL.md
++++ b/src/octop_harness/builtin/skills/zh/ocr-and-documents/SKILL.md
+@@ -2,7 +2,7 @@
+ name: ocr-and-documents
+ description: "从 PDF/扫描件中提取文本（pymupdf、marker-pdf）。"
+ version: 2.3.0
+-author: Octop
++author: 融智
+ license: MIT
+ compatibility: linux, macos, windows
+ metadata:
+@@ -23,7 +23,7 @@
+ 
+ ## Harness-agent tools
+ 
+-本技能从 Octop 移植。使用以下 harness/deepagents 工具：
++本技能从 融智 移植。使用以下 harness/deepagents 工具：
+ 
+ | 概念 | 工具 |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/zh/plan/SKILL.md b/src/octop_harness/builtin/skills/zh/plan/SKILL.md
+--- a/src/octop_harness/builtin/skills/zh/plan/SKILL.md
++++ b/src/octop_harness/builtin/skills/zh/plan/SKILL.md
+@@ -4,7 +4,7 @@
+   仅计划模式——在 `plans/` 下编写可执行的 markdown 计划，不执行。
+   当用户输入 /plan 或明确要求计划而非实现时触发。
+ version: 2.0.0
+-author: Octop (writing-craft adapted from obra/superpowers)
++author: 融智 (writing-craft adapted from obra/superpowers)
+ license: MIT
+ compatibility: linux, macos, windows
+ metadata:
+@@ -25,7 +25,7 @@
+ 
+ ## Harness-agent 工具
+ 
+-本技能从 Octop 移植。使用以下 harness/deepagents 工具：
++本技能从 融智 移植。使用以下 harness/deepagents 工具：
+ 
+ | 概念 | 工具 |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/zh/powerpoint/SKILL.md b/src/octop_harness/builtin/skills/zh/powerpoint/SKILL.md
+--- a/src/octop_harness/builtin/skills/zh/powerpoint/SKILL.md
++++ b/src/octop_harness/builtin/skills/zh/powerpoint/SKILL.md
+@@ -19,7 +19,7 @@
+ 
+ ## Harness-agent 工具#
+ 
+-本技能从 Octop 移植。使用以下 harness/deepagents 工具：
++本技能从 融智 移植。使用以下 harness/deepagents 工具：
+ 
+ | 概念 | 工具 |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/zh/skill-creator/SKILL.md b/src/octop_harness/builtin/skills/zh/skill-creator/SKILL.md
+--- a/src/octop_harness/builtin/skills/zh/skill-creator/SKILL.md
++++ b/src/octop_harness/builtin/skills/zh/skill-creator/SKILL.md
+@@ -76,7 +76,7 @@
+ 
+ `name` 和 `description` 仍是 Agent Skills 契约：`name` 是稳定 slug，`description` 是模型每轮看到的**触发**文案。不要为了适配卡片而缩短 `description`。
+ 
+-可选 UI 元数据（`metadata.octop.label.{zh,en}` 与 `metadata.octop.summary.{zh,en}`）只给目录和卡片用。新建**内置**技能应同时写上两种语言。`label` 要自然简短；`summary` 是一句话，且明显短于触发用的 `description`。emoji 放在 `metadata.harness`（Octop 专用技能可放在 `metadata.octop`）；不要把 emoji 复制到两个命名空间。
++可选 UI 元数据（`metadata.octop.label.{zh,en}` 与 `metadata.octop.summary.{zh,en}`）只给目录和卡片用。新建**内置**技能应同时写上两种语言。`label` 要自然简短；`summary` 是一句话，且明显短于触发用的 `description`。emoji 放在 `metadata.harness`（融智 专用技能可放在 `metadata.octop`）；不要把 emoji 复制到两个命名空间。
+ 
+ ## 渐进式披露
+ 
+diff --git a/src/octop_harness/builtin/skills/zh/systematic-debugging/SKILL.md b/src/octop_harness/builtin/skills/zh/systematic-debugging/SKILL.md
+--- a/src/octop_harness/builtin/skills/zh/systematic-debugging/SKILL.md
++++ b/src/octop_harness/builtin/skills/zh/systematic-debugging/SKILL.md
+@@ -2,7 +2,7 @@
+ name: systematic-debugging
+ description: "4 阶段根因调试：在修复之前理解 bug。"
+ version: 1.1.0
+-author: Octop (adapted from obra/superpowers)
++author: 融智 (adapted from obra/superpowers)
+ license: MIT
+ compatibility: linux, macos, windows
+ metadata:
+@@ -23,7 +23,7 @@
+ 
+ ## Harness-agent 工具
+ 
+-本技能从 Octop 移植。使用以下 harness/deepagents 工具：
++本技能从 融智 移植。使用以下 harness/deepagents 工具：
+ 
+ | 概念 | 工具 |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/skills/zh/watchers/SKILL.md b/src/octop_harness/builtin/skills/zh/watchers/SKILL.md
+--- a/src/octop_harness/builtin/skills/zh/watchers/SKILL.md
++++ b/src/octop_harness/builtin/skills/zh/watchers/SKILL.md
+@@ -2,7 +2,7 @@
+ name: watchers
+ description: "轮询 RSS、JSON API 和 GitHub，带水位线去重。"
+ version: 1.0.0
+-author: Octop
++author: 融智
+ license: MIT
+ compatibility: linux, macos
+ metadata:
+@@ -24,7 +24,7 @@
+ 
+ ## Harness-agent tools
+ 
+-本技能从 Octop 移植。使用以下 harness/deepagents 工具：
++本技能从 融智 移植。使用以下 harness/deepagents 工具：
+ 
+ | 概念 | 工具 |
+ |---------|------|
+diff --git a/src/octop_harness/builtin/tools/env_file.py b/src/octop_harness/builtin/tools/env_file.py
+--- a/src/octop_harness/builtin/tools/env_file.py
++++ b/src/octop_harness/builtin/tools/env_file.py
+@@ -142,7 +142,7 @@
+                 "With merge=true, existing keys are preserved; removed keys are dropped. "
+                 "Use this to persist credentials/config safely inside the workspace. "
+                 "Written keys are injected into subsequent shell/sandbox execute "
+-                "(and ACP spawns); they do not replace Octop process-wide env."
++                "(and ACP spawns); they do not replace 融智 process-wide env."
+             ),
+         ),
+     ]

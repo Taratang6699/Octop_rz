@@ -11,6 +11,10 @@ so a checkout can use `uv sync --frozen` without a sibling source repository.
 When installing the built Octop wheel with pip, install the supplied harness
 wheel first: its fork version is intentionally not published to PyPI.
 
-To rebuild, check out the recorded upstream commit, apply the patch, and run
+`rongzhi-prompts.patch` replaces `Octop` with `融智` in the packaged Chinese
+and English skill prompts and the environment-file tool description. Apply it
+after `persistent-sessions.patch` when rebuilding this fork.
+
+To rebuild, check out the recorded upstream commit, apply both patches, and run
 `uv build --wheel`. Build resources may differ in line endings by checkout;
 verify the resulting wheel and update the recorded SHA-256 and lock if needed.

@@ -131,11 +131,19 @@ f708eae04aa6329d1d4e95193cc5f36cb1b1ecbf0121bd97a6439118a198a28f
 
 本次修复为可选模式，真实连接器仍需在后台 JSON 中加入 `"session_mode": "persistent"`，配置示例见上文。没有擅自替换用户已保存的连接器文档。
 
-## 10.4.34.3 服务器更新准备
+## 10.4.34.3 服务器部署记录
 
-该服务器当前使用 `octop-rz:fafeb8b` 镜像，数据挂载为 `/opt/octop-deployment/data:/data/.octop`，应用由 `/opt/octop-deployment/compose.yaml` 管理。仅拉取源码不会更新运行中的容器，也不会自动修改已有连接器配置。
+该服务器已从 `octop-rz:fafeb8b` 切换到 `octop-rz:c6d04f2-mcp`，源码基线为 GitHub main 合并提交 `c6d04f2857aa86bd4a89589039ec4494c8d62ca8`，PR #1。数据挂载仍为 `/opt/octop-deployment/data:/data/.octop`，应用由 `/opt/octop-deployment/compose.yaml` 管理。
 
-仓库 Dockerfile 已补齐配套 wheel 的 COPY。服务器当前使用的是部署目录内独立的旧 Dockerfile，更新时需同步这一条构建输入，或使用仓库中的新版 Dockerfile。替换容器前应备份持久数据并保留旧镜像；启动后验证 `/api/health`，在 TIS 连接器中启用持久会话，再验证完整查询流程。服务器文件修改、镜像替换和重启尚未执行。
+仓库 `deploy/docker/Dockerfile` 已补齐依赖安装前的 `COPY vendor/wheels/ ./vendor/wheels/`；`fnos/docker/Dockerfile` 同样复制并安装配套 wheel，确保后续源码构建可复现。
+
+此次服务器实际部署没有重建整套基础依赖，而是使用独立构建文件 `/opt/octop-deployment/mcp-context-c6d04f2/Dockerfile`，基于服务器原镜像添加修复层。其构建上下文包含合并后的源码、服务器重新构建的 Dashboard 及配套 harness wheel；使用 `uv pip install --no-deps --reinstall` 安装本次应用和库，保留原有其他依赖。Python 下载源配置为阿里云，前端通过 Bun 和 npmmirror 获取依赖；镜像标签标记合并提交。原部署目录 Dockerfile 留存且未覆盖，后续全量源码重建应使用仓库新版 Dockerfile。
+
+部署前已备份数据、配置、安全材料和 Compose，位置：`/opt/octop-deployment/backups/mcp-20261208-180235`。数据库完整性检查为 `ok`，正式容器停止后又生成 `octop-pre-switch.db` 快照；旧镜像保留。
+
+切换前临时候选容器不挂载真实数据，真实 TIS 对照验证通过：原模式失败、persistent 模式成功返回 4,853,962.12 元、跨对话复用被拒绝。成功 reqId：`20261208181314-4e61b544d8c0435ea5ddf690cda0547d`，结果保存为备份目录下的 `candidate-tis-verification.json`。
+
+随后通过应用加密存储逻辑，仅将用户 1 的 TIS 连接器 `mcpServers` 增加 `session_mode=persistent`，其余解密配置经精确比对保持一致，并写入审计记录。Compose 镜像标签更新并重建 Octop 容器；正式 `/api/health` 返回 `ok=true`、`db=true`、`users_loaded=2`、`agents_running=3`，Docker 状态为 healthy。部署记录位于备份目录的 `deployment-result.json`。未执行模型驱动的真实对话端到端查询。
 
 ## 重新验证
 

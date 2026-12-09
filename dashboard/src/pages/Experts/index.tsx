@@ -19,13 +19,12 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { Input, Tabs, Segmented, Tooltip } from "antd";
 import { message } from "@/utils/antdMessage";
 
 import {
   Cable,
-  Cloudy,
   LayoutGrid,
   List,
   Plus,
@@ -45,7 +44,6 @@ import {
   type PublishedExpert,
 } from "../../api/modules/publishedExperts";
 import { useAgent } from "../../context/AgentContext";
-import { useCurrentUser } from "../../hooks/useCurrentUser";
 import { useCardTableView } from "../../hooks/useCardTableView";
 import type { OctopAgent } from "../../context/AgentContext";
 import { AgentCard } from "./components/AgentCard";
@@ -68,7 +66,6 @@ import {
 } from "../../utils/resourceAudience";
 import { ResourceAudienceFilter } from "../../components/ResourceAudienceFilter";
 import { apiErrorMessage } from "../../utils/apiError";
-import { navAllowed } from "../../utils/permissions";
 import styles from "./index.module.less";
 
 type TabKey = "my" | "teams" | "market";
@@ -120,15 +117,9 @@ function installedExpertIdsFromAgents(
 
 export default function ExpertsPage() {
   const { t, i18n } = useTranslation();
-  const navigate = useNavigate();
   const lang: "zh" | "en" = i18n.language?.startsWith("zh") ? "zh" : "en";
   const isMobile = useIsMobile();
   const { agents, refresh: refreshAgents } = useAgent();
-  const currentUser = useCurrentUser();
-  const canAddCloudExpert = navAllowed(currentUser, "bridge");
-  const openCloudCollab = useCallback(() => {
-    navigate("/bridge?create=1");
-  }, [navigate]);
 
   // ── Tab state ──────────────────────────────────────────────────
   // Deep links may arrive as ?tab=. Apply once, then drop the param so the
@@ -260,7 +251,6 @@ export default function ExpertsPage() {
   const locationFilterControl = useMemo(
     () => (
       <ResourceAudienceFilter
-        includeCloud
         value={locationFilter}
         onChange={(value) => setLocationFilter(value as ExpertLocationFilter)}
       />
@@ -485,17 +475,6 @@ export default function ExpertsPage() {
               icon: <Store size={14} />,
               type: "default",
             }}
-            extraAction={
-              canAddCloudExpert
-                ? {
-                    label: t("experts.addCloudExpert"),
-                    onClick: openCloudCollab,
-                    icon: <Cloudy size={14} />,
-                    type: "default",
-                    title: t("experts.addCloudExpertHint"),
-                  }
-                : undefined
-            }
             moreActions={[
               {
                 label: (
@@ -551,18 +530,6 @@ export default function ExpertsPage() {
               ]}
             />
             {refreshButton}
-            {canAddCloudExpert ? (
-              <Tooltip title={t("experts.addCloudExpertHint")}>
-                <button
-                  className={styles.toolbarBtn}
-                  type="button"
-                  onClick={openCloudCollab}
-                >
-                  <Cloudy size={14} />
-                  {t("experts.addCloudExpert")}
-                </button>
-              </Tooltip>
-            ) : null}
             <button
               className={styles.toolbarBtn}
               type="button"
@@ -650,14 +617,12 @@ export default function ExpertsPage() {
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    canAddCloudExpert,
     defaultCreating,
     expertAgents,
     isMobile,
     locationFilter,
     locationFilterControl,
     newAgentId,
-    openCloudCollab,
     openDefaultCreate,
     openExpertMarket,
     publishedByAgentId,
