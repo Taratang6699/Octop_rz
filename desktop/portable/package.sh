@@ -261,6 +261,13 @@ assemble_one() {
   echo "[package] ${plat}: pruning site-packages"
   "$prune_py" "${REPO_ROOT}/desktop/portable/prune_packages.py" "${staging}/packages"
 
+  # Check the final pruned tree, not only dependency installation metadata.
+  local verify_args=( --packages "${staging}/packages" --requirements "$req_file" )
+  if [[ -n "$override_file" ]]; then
+    verify_args+=( --overrides "$override_file" )
+  fi
+  "$prune_py" "${REPO_ROOT}/desktop/portable/verify_imports.py" "${verify_args[@]}"
+
   # macOS: reject Homebrew-linked native extensions before zipping.
   verify_no_homebrew_dylibs "${staging}/packages" "$plat"
 

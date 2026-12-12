@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import csv
 import importlib
 import re
 import site
@@ -28,6 +29,26 @@ _SMOKE_IMPORTS = (
     "langchain_core",
     "langchain_openai",
 )
+
+
+def missing_provider_runtime_files(packages: Path) -> list[str]:
+    """Provider data directories contain importable runtime code, not user data."""
+    missing: list[str] = []
+    for metadata in packages.glob('langchain_*.dist-info'):
+        record = metadata / 'RECORD'
+        if not record.is_file():
+            continue
+        for row in csv.reader(record.read_text(encoding='utf-8').splitlines()):
+            name = row[0] if row else ''
+            parts = Path(name).parts
+            if (
+                len(parts) >= 3
+                and parts[0].startswith('langchain_')
+                and parts[1] == 'data'
+                and not (packages / name).is_file()
+            ):
+                missing.append(name)
+    return missing
 
 
 def _parse_pins(path: Path) -> dict[str, str]:
@@ -101,6 +122,7 @@ def main() -> int:
     pins = {**req_pins, **override_pins}
 
     errors: list[str] = []
+    errors.extend(f'missing provider runtime file: {name}' for name in missing_provider_runtime_files(packages))
     for dist in ("langchain-core", "langchain-openai", "cryptography"):
         expected = pins.get(dist)
         if expected is None:

@@ -2730,7 +2730,7 @@ requires-dist = [
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.10" },
     { name = "octop-browser", specifier = ">=1.0.1" },
     { name = "octop-gateway", specifier = ">=1.0.7" },
-    { name = "octop-harness", extras = ["all", "cubesandbox-native", "remote-backends"], path = "vendor/wheels/octop_harness-1.0.14+tis.1-py3-none-any.whl" },
+    { name = "octop-harness", extras = ["all", "cubesandbox-native", "remote-backends"], path = "vendor/wheels/octop_harness-1.0.15-py3-none-any.whl" },
     { name = "octop-memory", specifier = ">=1.0.8" },
     { name = "onnxruntime", marker = "extra == 'knowledge-ocr'", specifier = ">=1.17" },
     { name = "openpyxl", specifier = ">=3.1" },
@@ -2827,8 +2827,8 @@ wheels = [
 
 [[package]]
 name = "octop-harness"
-version = "1.0.14+tis.1"
-source = { path = "vendor/wheels/octop_harness-1.0.14+tis.1-py3-none-any.whl" }
+version = "1.0.15"
+source = { path = "vendor/wheels/octop_harness-1.0.15-py3-none-any.whl" }
 dependencies = [
     { name = "deepagents" },
     { name = "httpx" },
@@ -2846,7 +2846,7 @@ dependencies = [
     { name = "pyyaml" },
 ]
 wheels = [
-    { filename = "octop_harness-1.0.14+tis.1-py3-none-any.whl", hash = "sha256:bbcca27c89a8f980309044c35add26e945abfb7f1f073ce2943d5a2fb9240417" },
+    { filename = "octop_harness-1.0.15-py3-none-any.whl", hash = "sha256:6b919f5f133c08213c26b8e5f279db21ada866ba12c04eb689d7bfdfd51937d6" },
 ]
 
 [package.optional-dependencies]
@@ -2914,7 +2914,7 @@ requires-dist = [
     { name = "mcp", specifier = ">=1.27.1,<3" },
     { name = "mss", marker = "extra == 'all'", specifier = ">=9.0" },
     { name = "mss", marker = "extra == 'desktop'", specifier = ">=9.0" },
-    { name = "octop-browser", specifier = ">=0.9.9" },
+    { name = "octop-browser", specifier = ">=1.0.1" },
     { name = "octop-memory", specifier = ">=1.0.8" },
     { name = "opensandbox", marker = "extra == 'opensandbox'", specifier = ">=0.1.16,<1.2" },
     { name = "oss2", marker = "extra == 'all'", specifier = ">=2.18" },
