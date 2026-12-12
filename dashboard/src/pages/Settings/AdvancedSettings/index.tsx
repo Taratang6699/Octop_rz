@@ -7,6 +7,7 @@ import { HttpsSettingsPanel } from "../HttpsSettings";
 import CaptchaSettingsPanel from "./CaptchaSettings";
 import WebauthnSettingsPanel from "./WebauthnSettings";
 import AppConfigPanel from "./AppConfigPanel";
+import ThemesPanel from "./ThemesPanel";
 import PageShell from "../../../layouts/PageShell";
 import TabBar, { type TabBarItem } from "../../../components/TabLabel/TabBar";
 import tabStyles from "./tabContent.module.less";
@@ -21,15 +22,17 @@ type TabKey =
   | "https"
   | "captcha"
   | "webauthn"
+  | "themes"
   | "config";
 
 const TABS: TabBarItem<TabKey>[] = [
+  { key: "backup", labelKey: "nav.backupRestore" },
   { key: "env-vars", labelKey: "nav.environments" },
   { key: "observability", labelKey: "nav.observability" },
-  { key: "backup", labelKey: "nav.backupRestore" },
   { key: "https", labelKey: "nav.https" },
   { key: "captcha", labelKey: "nav.loginCaptcha" },
   { key: "webauthn", labelKey: "nav.passkeys" },
+  { key: "themes", labelKey: "nav.frontendThemes" },
   { key: "config", labelKey: "adminAppConfig.title" },
 ];
 
@@ -40,6 +43,7 @@ function parseTab(raw: string | null): TabKey {
     raw === "https" ||
     raw === "captcha" ||
     raw === "webauthn" ||
+    raw === "themes" ||
     raw === "config"
   ) {
     return raw;
@@ -81,6 +85,8 @@ export default function AdvancedSettingsPage() {
         return <CaptchaSettingsPanel />;
       case "webauthn":
         return <WebauthnSettingsPanel />;
+      case "themes":
+        return <ThemesPanel />;
       case "config":
         return <AppConfigPanel />;
     }
