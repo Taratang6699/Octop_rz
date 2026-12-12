@@ -26,9 +26,6 @@ import {
   ChevronUp,
   Settings,
   Palette,
-  CircleHelp,
-  Github,
-  RefreshCw,
   KeyRound,
   ShieldCheck,
   SlidersHorizontal,
@@ -54,7 +51,6 @@ const PaletteSwitcher = lazy(() => import("./PaletteSwitcher"));
 import type { OctopUser } from "../api/modules/auth";
 import { useLayoutMode } from "../context/LayoutModeContext";
 import type { LayoutMode } from "../layouts/layoutModeStorage";
-import { userCan } from "../utils/permissions";
 import feishuIcon from "../assets/channels/feishu.svg";
 import dingtalkIcon from "../assets/channels/dingtalk.svg";
 import wecomIcon from "../assets/channels/wecom.svg";
@@ -66,8 +62,6 @@ import styles from "./AvatarDropdown.module.less";
 
 const AccountSecurityDrawer = lazy(() => import("./AccountSecurityDrawer"));
 
-const GITHUB_URL = "https://github.com/TencentCloud/Octop";
-const HELP_FEEDBACK_URL = "https://octop.cloud";
 const APP_OAUTH_KINDS = new Set(["feishu", "dingtalk", "wecom"]);
 
 function oauthProviderIcon(kind: string): ReactNode {
@@ -348,17 +342,6 @@ export default function AvatarDropdown({
         <ThemeSwitcher compact />
       </div>
 
-      <a
-        className={styles.menuItem}
-        href={HELP_FEEDBACK_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={() => setMenuOpen(false)}
-      >
-        <CircleHelp size={16} strokeWidth={1.8} />
-        <span>{t("account.helpFeedback")}</span>
-      </a>
-
       {onOpenOnboarding ? (
         <button
           type="button"
@@ -369,17 +352,6 @@ export default function AvatarDropdown({
           <span>{t("account.onboarding")}</span>
         </button>
       ) : null}
-
-      <a
-        className={styles.menuItem}
-        href={GITHUB_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={() => setMenuOpen(false)}
-      >
-        <Github size={16} strokeWidth={1.8} />
-        <span>{t("account.projectUrl")}</span>
-      </a>
 
       {onCustomizeNav ? (
         <button
@@ -401,20 +373,6 @@ export default function AvatarDropdown({
         <ShieldCheck size={16} strokeWidth={1.8} />
         <span>{t("account.security")}</span>
       </button>
-
-      {userCan(user, "update") && (
-        <button
-          type="button"
-          className={styles.menuItem}
-          onClick={() => {
-            setMenuOpen(false);
-            navigate("/admin/advanced?tab=updates");
-          }}
-        >
-          <RefreshCw size={16} strokeWidth={1.8} />
-          <span>{t("account.checkUpdates")}</span>
-        </button>
-      )}
 
       <Divider className={styles.menuDivider} />
 

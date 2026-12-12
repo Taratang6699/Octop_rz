@@ -2730,7 +2730,7 @@ requires-dist = [
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.10" },
     { name = "octop-browser", specifier = ">=1.0.1" },
     { name = "octop-gateway", specifier = ">=1.0.7" },
-    { name = "octop-harness", extras = ["all", "cubesandbox-native", "remote-backends"], path = "vendor/wheels/octop_harness-1.0.15-py3-none-any.whl" },
+    { name = "octop-harness", extras = ["all", "cubesandbox-native", "remote-backends"], path = "vendor/wheels/octop_harness-1.0.15+tis.2-py3-none-any.whl" },
     { name = "octop-memory", specifier = ">=1.0.8" },
     { name = "onnxruntime", marker = "extra == 'knowledge-ocr'", specifier = ">=1.17" },
     { name = "openpyxl", specifier = ">=3.1" },
@@ -2827,8 +2827,8 @@ wheels = [
 
 [[package]]
 name = "octop-harness"
-version = "1.0.15"
-source = { path = "vendor/wheels/octop_harness-1.0.15-py3-none-any.whl" }
+version = "1.0.15+tis.2"
+source = { path = "vendor/wheels/octop_harness-1.0.15+tis.2-py3-none-any.whl" }
 dependencies = [
     { name = "deepagents" },
     { name = "httpx" },
@@ -2846,7 +2846,7 @@ dependencies = [
     { name = "pyyaml" },
 ]
 wheels = [
-    { filename = "octop_harness-1.0.15-py3-none-any.whl", hash = "sha256:6b919f5f133c08213c26b8e5f279db21ada866ba12c04eb689d7bfdfd51937d6" },
+    { filename = "octop_harness-1.0.15+tis.2-py3-none-any.whl", hash = "sha256:9415959cef6ab17c2c09f1e65be078398d848567516213d0770ef15c1c5674fa" },
 ]
 
 [package.optional-dependencies]

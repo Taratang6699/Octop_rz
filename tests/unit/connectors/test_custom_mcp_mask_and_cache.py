@@ -264,7 +264,7 @@ async def test_reload_agent_invalidates_shared_custom_mcp_without_deleting_locks
     # Reloading owner 1's agent clears owner 1 and viewer 2's shared entry,
     # leaves unrelated user 3's same short-name entry intact, and preserves lock objects.
     owner_row = SimpleNamespace(agent_id="a1", user_id=1)
-    mgr._invalidate_mcp_cache_for_agent(owner_row)  # type: ignore[arg-type]
+    await mgr._invalidate_mcp_cache_for_agent(owner_row)  # type: ignore[arg-type]
 
     assert list(mgr._mcp_tool_cache.keys()) == [(3, "doris", "fp3")]
     assert mgr._mcp_tool_cache_locks[(1, "doris")] is lock_owner
@@ -275,7 +275,7 @@ async def test_reload_agent_invalidates_shared_custom_mcp_without_deleting_locks
     mgr._mcp_tool_cache[(1, "doris", "fp1")] = ["owner_tool"]
     mgr.default_mcp_servers = lambda aid: [shared_name]  # type: ignore[method-assign]
     viewer_row = SimpleNamespace(agent_id="a2", user_id=2)
-    mgr._invalidate_mcp_cache_for_agent(viewer_row)  # type: ignore[arg-type]
+    await mgr._invalidate_mcp_cache_for_agent(viewer_row)  # type: ignore[arg-type]
     assert list(mgr._mcp_tool_cache.keys()) == [(3, "doris", "fp3")]
 
     # reload_all clears all cached entries without dropping in-use lock objects.
@@ -322,7 +322,7 @@ async def test_inflight_mcp_load_discards_stale_write_after_invalidation(
     task = asyncio.create_task(mgr._get_or_load_mcp_tools(1, "doris", spec))
     await entered.wait()
     # Invalidate while the load is still in flight.
-    mgr.invalidate_mcp_tool_cache(1)
+    await mgr.invalidate_mcp_tool_cache(1)
     release.set()
     await task
 

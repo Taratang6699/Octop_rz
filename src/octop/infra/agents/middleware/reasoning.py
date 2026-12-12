@@ -1,4 +1,4 @@
-"""Apply per-turn provider-specific reasoning request parameters."""
+"""Apply reasoning parameters and the Rongzhi visible-reasoning language policy."""
 
 from __future__ import annotations
 
@@ -6,14 +6,27 @@ from collections.abc import Awaitable, Callable
 from typing import Any
 
 from langchain.agents.middleware import AgentMiddleware, ModelRequest, ModelResponse
+from langchain_core.messages import SystemMessage
 from langgraph.config import get_config
 
+from octop.i18n import tr
 from octop.infra.agents.providers.reasoning import model_with_reasoning
 
 CONFIG_KEY = "octop_reasoning_overrides"
 
 
 def _configured_request(request: ModelRequest[Any]) -> ModelRequest[Any]:
+    # Apply even without reasoning overrides: providers can reason by default.
+    # Keep this turn-local so saved personas and conversation history stay intact.
+    note = tr("reasoning.visible_language_instruction", "zh")
+    blocks: list[Any] = (
+        list(request.system_message.content_blocks) if request.system_message else []
+    )
+    if not any(
+        isinstance(block, dict) and note in str(block.get("text") or "") for block in blocks
+    ):
+        blocks.append({"type": "text", "text": note})
+        request = request.override(system_message=SystemMessage(content_blocks=blocks))
     configurable = dict(get_config().get("configurable") or {})
     overrides = configurable.get(CONFIG_KEY)
     if not isinstance(overrides, dict) or not overrides:

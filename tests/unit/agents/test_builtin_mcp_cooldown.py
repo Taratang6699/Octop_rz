@@ -96,7 +96,7 @@ async def test_builtin_mcp_failure_cooldown_and_auth_blocked(
     assert blocked[0]["http_status"] == 401
 
     # Invalidating the user's cache clears cooldown so the next turn retries immediately.
-    mgr.invalidate_mcp_tool_cache(7)
+    await mgr.invalidate_mcp_tool_cache(7)
     await mgr.prepare_chat_mcp("agt-1", ["github"], connector_user_id=7)
     assert mgr.reload_connectors.await_count == 2
     assert load_mock.await_count == 2

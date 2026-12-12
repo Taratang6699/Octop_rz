@@ -12,7 +12,6 @@ import {
   Users as UsersIcon,
   Activity,
   Share2,
-  Cloudy,
   Sparkles,
   Puzzle,
   Package,
@@ -226,14 +225,6 @@ export function buildNavSections(
       path: "/skill-packages",
       icon: <Package size={iconSize} strokeWidth={iconStroke} />,
       labelKey: "nav.skillPackages",
-    });
-  }
-  if (navAllowed(user, "bridge")) {
-    settingsItems.push({
-      key: "bridge",
-      path: "/bridge",
-      icon: <Cloudy size={iconSize} strokeWidth={iconStroke} />,
-      labelKey: "nav.bridge",
     });
   }
   if (settingsItems.length > 0) {

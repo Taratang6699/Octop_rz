@@ -1,4 +1,7 @@
 {
+  "reasoning": {
+    "visible_language_instruction": "Use Simplified Chinese for visible reasoning explanations or reasoning summaries shown to users, rather than English narration. Preserve code, commands, paths, tool names, model names and necessary proper nouns. Do not disclose hidden reasoning. This instruction does not enable reasoning or change the required language of the final answer."
+  },
   "channel_cli": {
     "invalid": "Invalid channel field {field}.",
     "unknown": "Unknown channel kind {kind}. Run octop channel kinds.",

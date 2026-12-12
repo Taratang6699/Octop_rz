@@ -1,4 +1,5 @@
 diff --git a/src/octop_harness/builtin/skills/en/apple-notes/SKILL.md b/src/octop_harness/builtin/skills/en/apple-notes/SKILL.md
+index 2e2c8fe..db3158f 100644
 --- a/src/octop_harness/builtin/skills/en/apple-notes/SKILL.md
 +++ b/src/octop_harness/builtin/skills/en/apple-notes/SKILL.md
 @@ -2,7 +2,7 @@
@@ -10,21 +11,13 @@ diff --git a/src/octop_harness/builtin/skills/en/apple-notes/SKILL.md b/src/octo
  license: MIT
  compatibility: macos only
  metadata:
-@@ -25,7 +25,7 @@
- 
- ## Harness-agent tools
- 
--This skill was ported from Octop. Use these harness/deepagents tools:
-+This skill was ported from 融智. Use these harness/deepagents tools:
- 
- | Concept | Tool |
- |---------|------|
 diff --git a/src/octop_harness/builtin/skills/en/apple-reminders/SKILL.md b/src/octop_harness/builtin/skills/en/apple-reminders/SKILL.md
+index b149b4f..6885f59 100644
 --- a/src/octop_harness/builtin/skills/en/apple-reminders/SKILL.md
 +++ b/src/octop_harness/builtin/skills/en/apple-reminders/SKILL.md
-@@ -7,7 +7,7 @@
-   Skip when the user wants agent-internal alerts (use memory_store or external
-   scheduling) or calendar events.
+@@ -6,7 +6,7 @@ description: |
+   "提醒我" with phone sync, or adding personal todos with due dates. macOS only.
+   Skip in-chat reminders and calendar events.
  version: 1.0.0
 -author: Octop
 +author: 融智
@@ -32,6 +25,7 @@ diff --git a/src/octop_harness/builtin/skills/en/apple-reminders/SKILL.md b/src/
  compatibility: macos only — requires Reminders.app and remindctl CLI
  metadata:
 diff --git a/src/octop_harness/builtin/skills/en/architecture-diagram/SKILL.md b/src/octop_harness/builtin/skills/en/architecture-diagram/SKILL.md
+index 5e7c8f3..4282deb 100644
 --- a/src/octop_harness/builtin/skills/en/architecture-diagram/SKILL.md
 +++ b/src/octop_harness/builtin/skills/en/architecture-diagram/SKILL.md
 @@ -2,7 +2,7 @@
@@ -43,16 +37,8 @@ diff --git a/src/octop_harness/builtin/skills/en/architecture-diagram/SKILL.md b
  license: MIT
  dependencies: []
  compatibility: linux, macos, windows
-@@ -24,7 +24,7 @@
- 
- ## Harness-agent tools
- 
--This skill was ported from Octop. Use these harness/deepagents tools:
-+This skill was ported from 融智. Use these harness/deepagents tools:
- 
- | Concept | Tool |
- |---------|------|
 diff --git a/src/octop_harness/builtin/skills/en/ascii-art/SKILL.md b/src/octop_harness/builtin/skills/en/ascii-art/SKILL.md
+index b104857..cd49d53 100644
 --- a/src/octop_harness/builtin/skills/en/ascii-art/SKILL.md
 +++ b/src/octop_harness/builtin/skills/en/ascii-art/SKILL.md
 @@ -2,7 +2,7 @@
@@ -64,16 +50,8 @@ diff --git a/src/octop_harness/builtin/skills/en/ascii-art/SKILL.md b/src/octop_
  license: MIT
  dependencies: []
  compatibility: linux, macos, windows
-@@ -25,7 +25,7 @@
- 
- ## Harness-agent tools
- 
--This skill was ported from Octop. Use these harness/deepagents tools:
-+This skill was ported from 融智. Use these harness/deepagents tools:
- 
- | Concept | Tool |
- |---------|------|
 diff --git a/src/octop_harness/builtin/skills/en/ascii-video/README.md b/src/octop_harness/builtin/skills/en/ascii-video/README.md
+index a130590..df49ccf 100644
 --- a/src/octop_harness/builtin/skills/en/ascii-video/README.md
 +++ b/src/octop_harness/builtin/skills/en/ascii-video/README.md
 @@ -2,7 +2,7 @@
@@ -85,31 +63,8 @@ diff --git a/src/octop_harness/builtin/skills/en/ascii-video/README.md b/src/oct
  
  ## What this is
  
-diff --git a/src/octop_harness/builtin/skills/en/ascii-video/SKILL.md b/src/octop_harness/builtin/skills/en/ascii-video/SKILL.md
---- a/src/octop_harness/builtin/skills/en/ascii-video/SKILL.md
-+++ b/src/octop_harness/builtin/skills/en/ascii-video/SKILL.md
-@@ -19,7 +19,7 @@
- 
- ## Harness-agent tools
- 
--This skill was ported from Octop. Use these harness/deepagents tools:
-+This skill was ported from 融智. Use these harness/deepagents tools:
- 
- | Concept | Tool |
- |---------|------|
-diff --git a/src/octop_harness/builtin/skills/en/docker-management/SKILL.md b/src/octop_harness/builtin/skills/en/docker-management/SKILL.md
---- a/src/octop_harness/builtin/skills/en/docker-management/SKILL.md
-+++ b/src/octop_harness/builtin/skills/en/docker-management/SKILL.md
-@@ -24,7 +24,7 @@
- 
- ## Harness-agent tools
- 
--This skill was ported from Octop. Use these harness/deepagents tools:
-+This skill was ported from 融智. Use these harness/deepagents tools:
- 
- | Concept | Tool |
- |---------|------|
 diff --git a/src/octop_harness/builtin/skills/en/excalidraw/SKILL.md b/src/octop_harness/builtin/skills/en/excalidraw/SKILL.md
+index ffbc262..bd489d0 100644
 --- a/src/octop_harness/builtin/skills/en/excalidraw/SKILL.md
 +++ b/src/octop_harness/builtin/skills/en/excalidraw/SKILL.md
 @@ -2,7 +2,7 @@
@@ -121,16 +76,8 @@ diff --git a/src/octop_harness/builtin/skills/en/excalidraw/SKILL.md b/src/octop
  license: MIT
  dependencies: []
  compatibility: linux, macos, windows
-@@ -25,7 +25,7 @@
- 
- ## Harness-agent tools
- 
--This skill was ported from Octop. Use these harness/deepagents tools:
-+This skill was ported from 融智. Use these harness/deepagents tools:
- 
- | Concept | Tool |
- |---------|------|
 diff --git a/src/octop_harness/builtin/skills/en/fastmcp/SKILL.md b/src/octop_harness/builtin/skills/en/fastmcp/SKILL.md
+index e6f632c..d2d8181 100644
 --- a/src/octop_harness/builtin/skills/en/fastmcp/SKILL.md
 +++ b/src/octop_harness/builtin/skills/en/fastmcp/SKILL.md
 @@ -2,7 +2,7 @@
@@ -142,16 +89,8 @@ diff --git a/src/octop_harness/builtin/skills/en/fastmcp/SKILL.md b/src/octop_ha
  license: MIT
  compatibility: linux, macos, windows
  metadata:
-@@ -26,7 +26,7 @@
- 
- ## Harness-agent tools
- 
--This skill was ported from Octop. Use these harness/deepagents tools:
-+This skill was ported from 融智. Use these harness/deepagents tools:
- 
- | Concept | Tool |
- |---------|------|
 diff --git a/src/octop_harness/builtin/skills/en/findmy/SKILL.md b/src/octop_harness/builtin/skills/en/findmy/SKILL.md
+index e552c9d..d057862 100644
 --- a/src/octop_harness/builtin/skills/en/findmy/SKILL.md
 +++ b/src/octop_harness/builtin/skills/en/findmy/SKILL.md
 @@ -2,7 +2,7 @@
@@ -163,16 +102,8 @@ diff --git a/src/octop_harness/builtin/skills/en/findmy/SKILL.md b/src/octop_har
  license: MIT
  compatibility: macos only
  metadata:
-@@ -22,7 +22,7 @@
- 
- ## Harness-agent tools
- 
--This skill was ported from Octop. Use these harness/deepagents tools:
-+This skill was ported from 融智. Use these harness/deepagents tools:
- 
- | Concept | Tool |
- |---------|------|
 diff --git a/src/octop_harness/builtin/skills/en/imessage/SKILL.md b/src/octop_harness/builtin/skills/en/imessage/SKILL.md
+index a750d5a..2aacb0b 100644
 --- a/src/octop_harness/builtin/skills/en/imessage/SKILL.md
 +++ b/src/octop_harness/builtin/skills/en/imessage/SKILL.md
 @@ -2,7 +2,7 @@
@@ -184,16 +115,8 @@ diff --git a/src/octop_harness/builtin/skills/en/imessage/SKILL.md b/src/octop_h
  license: MIT
  compatibility: macos only
  metadata:
-@@ -24,7 +24,7 @@
- 
- ## Harness-agent tools
- 
--This skill was ported from Octop. Use these harness/deepagents tools:
-+This skill was ported from 融智. Use these harness/deepagents tools:
- 
- | Concept | Tool |
- |---------|------|
 diff --git a/src/octop_harness/builtin/skills/en/jupyter-live-kernel/SKILL.md b/src/octop_harness/builtin/skills/en/jupyter-live-kernel/SKILL.md
+index 3c95e68..6833480 100644
 --- a/src/octop_harness/builtin/skills/en/jupyter-live-kernel/SKILL.md
 +++ b/src/octop_harness/builtin/skills/en/jupyter-live-kernel/SKILL.md
 @@ -2,7 +2,7 @@
@@ -205,16 +128,8 @@ diff --git a/src/octop_harness/builtin/skills/en/jupyter-live-kernel/SKILL.md b/
  license: MIT
  compatibility: linux, macos, windows
  metadata:
-@@ -23,7 +23,7 @@
- 
- ## Harness-agent tools
- 
--This skill was ported from Octop. Use these harness/deepagents tools:
-+This skill was ported from 融智. Use these harness/deepagents tools:
- 
- | Concept | Tool |
- |---------|------|
 diff --git a/src/octop_harness/builtin/skills/en/llm-wiki/SKILL.md b/src/octop_harness/builtin/skills/en/llm-wiki/SKILL.md
+index b291090..361a352 100644
 --- a/src/octop_harness/builtin/skills/en/llm-wiki/SKILL.md
 +++ b/src/octop_harness/builtin/skills/en/llm-wiki/SKILL.md
 @@ -2,7 +2,7 @@
@@ -226,40 +141,8 @@ diff --git a/src/octop_harness/builtin/skills/en/llm-wiki/SKILL.md b/src/octop_h
  license: MIT
  compatibility: linux, macos, windows
  metadata:
-@@ -24,7 +24,7 @@
- 
- ## Harness-agent tools
- 
--This skill was ported from Octop. Use these harness/deepagents tools:
-+This skill was ported from 融智. Use these harness/deepagents tools:
- 
- | Concept | Tool |
- |---------|------|
-diff --git a/src/octop_harness/builtin/skills/en/manim-video/SKILL.md b/src/octop_harness/builtin/skills/en/manim-video/SKILL.md
---- a/src/octop_harness/builtin/skills/en/manim-video/SKILL.md
-+++ b/src/octop_harness/builtin/skills/en/manim-video/SKILL.md
-@@ -20,7 +20,7 @@
- 
- ## Harness-agent tools
- 
--This skill was ported from Octop. Use these harness/deepagents tools:
-+This skill was ported from 融智. Use these harness/deepagents tools:
- 
- | Concept | Tool |
- |---------|------|
-diff --git a/src/octop_harness/builtin/skills/en/nano-pdf/SKILL.md b/src/octop_harness/builtin/skills/en/nano-pdf/SKILL.md
---- a/src/octop_harness/builtin/skills/en/nano-pdf/SKILL.md
-+++ b/src/octop_harness/builtin/skills/en/nano-pdf/SKILL.md
-@@ -23,7 +23,7 @@
- 
- ## Harness-agent tools
- 
--This skill was ported from Octop. Use these harness/deepagents tools:
-+This skill was ported from 融智. Use these harness/deepagents tools:
- 
- | Concept | Tool |
- |---------|------|
 diff --git a/src/octop_harness/builtin/skills/en/ocr-and-documents/SKILL.md b/src/octop_harness/builtin/skills/en/ocr-and-documents/SKILL.md
+index a732092..5c01f98 100644
 --- a/src/octop_harness/builtin/skills/en/ocr-and-documents/SKILL.md
 +++ b/src/octop_harness/builtin/skills/en/ocr-and-documents/SKILL.md
 @@ -2,7 +2,7 @@
@@ -271,19 +154,11 @@ diff --git a/src/octop_harness/builtin/skills/en/ocr-and-documents/SKILL.md b/sr
  license: MIT
  compatibility: linux, macos, windows
  metadata:
-@@ -23,7 +23,7 @@
- 
- ## Harness-agent tools
- 
--This skill was ported from Octop. Use these harness/deepagents tools:
-+This skill was ported from 融智. Use these harness/deepagents tools:
- 
- | Concept | Tool |
- |---------|------|
 diff --git a/src/octop_harness/builtin/skills/en/plan/SKILL.md b/src/octop_harness/builtin/skills/en/plan/SKILL.md
+index 2f42bb5..0b0183c 100644
 --- a/src/octop_harness/builtin/skills/en/plan/SKILL.md
 +++ b/src/octop_harness/builtin/skills/en/plan/SKILL.md
-@@ -5,7 +5,7 @@
+@@ -5,7 +5,7 @@ description: |
    Bite-sized tasks, exact paths, complete code. Trigger when the user wants a plan
    instead of implementation.
  version: 2.0.0
@@ -292,31 +167,11 @@ diff --git a/src/octop_harness/builtin/skills/en/plan/SKILL.md b/src/octop_harne
  license: MIT
  compatibility: linux, macos, windows
  metadata:
-@@ -26,7 +26,7 @@
- 
- ## Harness-agent tools
- 
--This skill was ported from Octop. Use these harness/deepagents tools:
-+This skill was ported from 融智. Use these harness/deepagents tools:
- 
- | Concept | Tool |
- |---------|------|
-diff --git a/src/octop_harness/builtin/skills/en/powerpoint/SKILL.md b/src/octop_harness/builtin/skills/en/powerpoint/SKILL.md
---- a/src/octop_harness/builtin/skills/en/powerpoint/SKILL.md
-+++ b/src/octop_harness/builtin/skills/en/powerpoint/SKILL.md
-@@ -20,7 +20,7 @@
- 
- ## Harness-agent tools
- 
--This skill was ported from Octop. Use these harness/deepagents tools:
-+This skill was ported from 融智. Use these harness/deepagents tools:
- 
- | Concept | Tool |
- |---------|------|
 diff --git a/src/octop_harness/builtin/skills/en/skill-creator/SKILL.md b/src/octop_harness/builtin/skills/en/skill-creator/SKILL.md
+index e9e1bdb..cb34506 100644
 --- a/src/octop_harness/builtin/skills/en/skill-creator/SKILL.md
 +++ b/src/octop_harness/builtin/skills/en/skill-creator/SKILL.md
-@@ -99,7 +99,7 @@
+@@ -99,7 +99,7 @@ Optional UI metadata (`metadata.octop.label.{zh,en}` and
  **builtin** skills should include both locales. Keep `label` natural and
  short; keep `summary` one sentence and clearly shorter than the trigger
  `description`. Put emoji under `metadata.harness` (or `metadata.octop`
@@ -326,6 +181,7 @@ diff --git a/src/octop_harness/builtin/skills/en/skill-creator/SKILL.md b/src/oc
  ### Three-level loading (progressive disclosure)
  
 diff --git a/src/octop_harness/builtin/skills/en/systematic-debugging/SKILL.md b/src/octop_harness/builtin/skills/en/systematic-debugging/SKILL.md
+index 1860d15..404ced5 100644
 --- a/src/octop_harness/builtin/skills/en/systematic-debugging/SKILL.md
 +++ b/src/octop_harness/builtin/skills/en/systematic-debugging/SKILL.md
 @@ -2,7 +2,7 @@
@@ -337,16 +193,8 @@ diff --git a/src/octop_harness/builtin/skills/en/systematic-debugging/SKILL.md b
  license: MIT
  compatibility: linux, macos, windows
  metadata:
-@@ -23,7 +23,7 @@
- 
- ## Harness-agent tools
- 
--This skill was ported from Octop. Use these harness/deepagents tools:
-+This skill was ported from 融智. Use these harness/deepagents tools:
- 
- | Concept | Tool |
- |---------|------|
 diff --git a/src/octop_harness/builtin/skills/en/watchers/SKILL.md b/src/octop_harness/builtin/skills/en/watchers/SKILL.md
+index 5ea1533..c51bc52 100644
 --- a/src/octop_harness/builtin/skills/en/watchers/SKILL.md
 +++ b/src/octop_harness/builtin/skills/en/watchers/SKILL.md
 @@ -2,7 +2,7 @@
@@ -358,16 +206,8 @@ diff --git a/src/octop_harness/builtin/skills/en/watchers/SKILL.md b/src/octop_h
  license: MIT
  compatibility: linux, macos
  metadata:
-@@ -25,7 +25,7 @@
- 
- ## Harness-agent tools
- 
--This skill was ported from Octop. Use these harness/deepagents tools:
-+This skill was ported from 融智. Use these harness/deepagents tools:
- 
- | Concept | Tool |
- |---------|------|
 diff --git a/src/octop_harness/builtin/skills/zh/apple-notes/SKILL.md b/src/octop_harness/builtin/skills/zh/apple-notes/SKILL.md
+index 118b1bd..4e78158 100644
 --- a/src/octop_harness/builtin/skills/zh/apple-notes/SKILL.md
 +++ b/src/octop_harness/builtin/skills/zh/apple-notes/SKILL.md
 @@ -2,7 +2,7 @@
@@ -379,21 +219,13 @@ diff --git a/src/octop_harness/builtin/skills/zh/apple-notes/SKILL.md b/src/octo
  license: MIT
  compatibility: macos only
  metadata:
-@@ -25,7 +25,7 @@
- 
- ## Harness-agent 工具
- 
--本技能从 Octop 移植。使用以下 harness/deepagents 工具：
-+本技能从 融智 移植。使用以下 harness/deepagents 工具：
- 
- | 概念 | 工具 |
- |---------|------|
 diff --git a/src/octop_harness/builtin/skills/zh/apple-reminders/SKILL.md b/src/octop_harness/builtin/skills/zh/apple-reminders/SKILL.md
+index 761d0c2..2ef0685 100644
 --- a/src/octop_harness/builtin/skills/zh/apple-reminders/SKILL.md
 +++ b/src/octop_harness/builtin/skills/zh/apple-reminders/SKILL.md
-@@ -7,7 +7,7 @@
-   当用户需要代理内部提醒（使用 memory_store 或外部
-   调度）或日历事件时跳过。
+@@ -6,7 +6,7 @@ description: |
+   需要手机同步的"提醒我"或添加带截止日期的个人待办事项时触发。macOS only。
+   用户需要聊天内的定时提醒或日历事件时跳过。
  version: 1.0.0
 -author: Octop
 +author: 融智
@@ -401,6 +233,7 @@ diff --git a/src/octop_harness/builtin/skills/zh/apple-reminders/SKILL.md b/src/
  compatibility: macos only — requires Reminders.app and remindctl CLI
  metadata:
 diff --git a/src/octop_harness/builtin/skills/zh/architecture-diagram/SKILL.md b/src/octop_harness/builtin/skills/zh/architecture-diagram/SKILL.md
+index e854a73..99a2a93 100644
 --- a/src/octop_harness/builtin/skills/zh/architecture-diagram/SKILL.md
 +++ b/src/octop_harness/builtin/skills/zh/architecture-diagram/SKILL.md
 @@ -2,7 +2,7 @@
@@ -412,16 +245,8 @@ diff --git a/src/octop_harness/builtin/skills/zh/architecture-diagram/SKILL.md b
  license: MIT
  dependencies: []
  compatibility: linux, macos, windows
-@@ -24,7 +24,7 @@
- 
- ## Harness-agent 工具
- 
--本技能从 Octop 移植。使用以下 harness/deepagents 工具：
-+本技能从 融智 移植。使用以下 harness/deepagents 工具：
- 
- | 概念 | 工具 |
- |---------|------|
 diff --git a/src/octop_harness/builtin/skills/zh/ascii-art/SKILL.md b/src/octop_harness/builtin/skills/zh/ascii-art/SKILL.md
+index f51d6fc..9d15cc2 100644
 --- a/src/octop_harness/builtin/skills/zh/ascii-art/SKILL.md
 +++ b/src/octop_harness/builtin/skills/zh/ascii-art/SKILL.md
 @@ -2,7 +2,7 @@
@@ -433,40 +258,8 @@ diff --git a/src/octop_harness/builtin/skills/zh/ascii-art/SKILL.md b/src/octop_
  license: MIT
  dependencies: []
  compatibility: linux, macos, windows
-@@ -25,7 +25,7 @@
- 
- ## Harness-agent 工具
- 
--本技能从 Octop 移植。使用以下 harness/deepagents 工具：
-+本技能从 融智 移植。使用以下 harness/deepagents 工具：
- 
- | 概念 | 工具 |
- |---------|------|
-diff --git a/src/octop_harness/builtin/skills/zh/ascii-video/SKILL.md b/src/octop_harness/builtin/skills/zh/ascii-video/SKILL.md
---- a/src/octop_harness/builtin/skills/zh/ascii-video/SKILL.md
-+++ b/src/octop_harness/builtin/skills/zh/ascii-video/SKILL.md
-@@ -18,7 +18,7 @@
- 
- ## Harness-agent 工具
- 
--本技能从 Octop 移植。使用以下 harness/deepagents 工具：
-+本技能从 融智 移植。使用以下 harness/deepagents 工具：
- 
- | 概念 | 工具 |
- |---------|------|
-diff --git a/src/octop_harness/builtin/skills/zh/docker-management/SKILL.md b/src/octop_harness/builtin/skills/zh/docker-management/SKILL.md
---- a/src/octop_harness/builtin/skills/zh/docker-management/SKILL.md
-+++ b/src/octop_harness/builtin/skills/zh/docker-management/SKILL.md
-@@ -24,7 +24,7 @@
- 
- ## Harness-agent 工具
- 
--本技能从 Octop 移植。使用以下 harness/deepagents 工具：
-+本技能从 融智 移植。使用以下 harness/deepagents 工具：
- 
- | 概念 | 工具 |
- |---------|------|
 diff --git a/src/octop_harness/builtin/skills/zh/excalidraw/SKILL.md b/src/octop_harness/builtin/skills/zh/excalidraw/SKILL.md
+index 8e58ada..18373df 100644
 --- a/src/octop_harness/builtin/skills/zh/excalidraw/SKILL.md
 +++ b/src/octop_harness/builtin/skills/zh/excalidraw/SKILL.md
 @@ -2,7 +2,7 @@
@@ -478,16 +271,8 @@ diff --git a/src/octop_harness/builtin/skills/zh/excalidraw/SKILL.md b/src/octop
  license: MIT
  dependencies: []
  compatibility: linux, macos, windows
-@@ -24,7 +24,7 @@
- 
- ## Harness-agent 工具
- 
--本技能从 Octop 移植。使用这些 harness/deepagents 工具：
-+本技能从 融智 移植。使用这些 harness/deepagents 工具：
- 
- | 概念 | 工具 |
- |---------|------|
 diff --git a/src/octop_harness/builtin/skills/zh/fastmcp/SKILL.md b/src/octop_harness/builtin/skills/zh/fastmcp/SKILL.md
+index 5915aea..0ff88da 100644
 --- a/src/octop_harness/builtin/skills/zh/fastmcp/SKILL.md
 +++ b/src/octop_harness/builtin/skills/zh/fastmcp/SKILL.md
 @@ -2,7 +2,7 @@
@@ -499,16 +284,8 @@ diff --git a/src/octop_harness/builtin/skills/zh/fastmcp/SKILL.md b/src/octop_ha
  license: MIT
  compatibility: linux, macos, windows
  metadata:
-@@ -26,7 +26,7 @@
- 
- ## Harness-agent 工具
- 
--本技能从 Octop 移植。使用以下 harness/deepagents 工具：
-+本技能从 融智 移植。使用以下 harness/deepagents 工具：
- 
- | 概念 | 工具 |
- |---------|------|
 diff --git a/src/octop_harness/builtin/skills/zh/findmy/SKILL.md b/src/octop_harness/builtin/skills/zh/findmy/SKILL.md
+index bd7ff73..786dacb 100644
 --- a/src/octop_harness/builtin/skills/zh/findmy/SKILL.md
 +++ b/src/octop_harness/builtin/skills/zh/findmy/SKILL.md
 @@ -2,7 +2,7 @@
@@ -520,16 +297,8 @@ diff --git a/src/octop_harness/builtin/skills/zh/findmy/SKILL.md b/src/octop_har
  license: MIT
  compatibility: macos only
  metadata:
-@@ -22,7 +22,7 @@
- 
- ## Harness-agent 工具
- 
--本技能从 Octop 移植。使用以下 harness/deepagents 工具：
-+本技能从 融智 移植。使用以下 harness/deepagents 工具：
- 
- | 概念 | 工具 |
- |---------|------|
 diff --git a/src/octop_harness/builtin/skills/zh/imessage/SKILL.md b/src/octop_harness/builtin/skills/zh/imessage/SKILL.md
+index 50be7be..be9bab7 100644
 --- a/src/octop_harness/builtin/skills/zh/imessage/SKILL.md
 +++ b/src/octop_harness/builtin/skills/zh/imessage/SKILL.md
 @@ -2,7 +2,7 @@
@@ -541,16 +310,8 @@ diff --git a/src/octop_harness/builtin/skills/zh/imessage/SKILL.md b/src/octop_h
  license: MIT
  compatibility: macos only
  metadata:
-@@ -24,7 +24,7 @@
- 
- ## Harness-agent 工具
- 
--本技能从 Octop 移植。使用以下 harness/deepagents 工具：
-+本技能从 融智 移植。使用以下 harness/deepagents 工具：
- 
- | 概念 | 工具 |
- |---------|------|
 diff --git a/src/octop_harness/builtin/skills/zh/jupyter-live-kernel/SKILL.md b/src/octop_harness/builtin/skills/zh/jupyter-live-kernel/SKILL.md
+index 72bb25f..52afa19 100644
 --- a/src/octop_harness/builtin/skills/zh/jupyter-live-kernel/SKILL.md
 +++ b/src/octop_harness/builtin/skills/zh/jupyter-live-kernel/SKILL.md
 @@ -2,7 +2,7 @@
@@ -562,16 +323,8 @@ diff --git a/src/octop_harness/builtin/skills/zh/jupyter-live-kernel/SKILL.md b/
  license: MIT
  compatibility: linux, macos, windows
  metadata:
-@@ -23,7 +23,7 @@
- 
- ## Harness-agent tools#
- 
--本技能从 Octop 移植。使用以下 harness/deepagents 工具：
-+本技能从 融智 移植。使用以下 harness/deepagents 工具：
- 
- | 概念 | 工具 |
- |---------|------|
 diff --git a/src/octop_harness/builtin/skills/zh/llm-wiki/SKILL.md b/src/octop_harness/builtin/skills/zh/llm-wiki/SKILL.md
+index 5f654a8..06cd669 100644
 --- a/src/octop_harness/builtin/skills/zh/llm-wiki/SKILL.md
 +++ b/src/octop_harness/builtin/skills/zh/llm-wiki/SKILL.md
 @@ -2,7 +2,7 @@
@@ -583,40 +336,8 @@ diff --git a/src/octop_harness/builtin/skills/zh/llm-wiki/SKILL.md b/src/octop_h
  license: MIT
  compatibility: linux, macos, windows
  metadata:
-@@ -24,7 +24,7 @@
- 
- ## Harness-agent tools#
- 
--本技能从 Octop 移植。使用以下 harness/deepagents 工具：
-+本技能从 融智 移植。使用以下 harness/deepagents 工具：
- 
- | 概念 | 工具 |
- |---------|------|
-diff --git a/src/octop_harness/builtin/skills/zh/manim-video/SKILL.md b/src/octop_harness/builtin/skills/zh/manim-video/SKILL.md
---- a/src/octop_harness/builtin/skills/zh/manim-video/SKILL.md
-+++ b/src/octop_harness/builtin/skills/zh/manim-video/SKILL.md
-@@ -19,7 +19,7 @@
- 
- ## Harness-agent tools#
- 
--本技能从 Octop 移植。使用以下 harness/deepagents 工具：
-+本技能从 融智 移植。使用以下 harness/deepagents 工具：
- 
- | 概念 | 工具 |
- |---------|------|
-diff --git a/src/octop_harness/builtin/skills/zh/nano-pdf/SKILL.md b/src/octop_harness/builtin/skills/zh/nano-pdf/SKILL.md
---- a/src/octop_harness/builtin/skills/zh/nano-pdf/SKILL.md
-+++ b/src/octop_harness/builtin/skills/zh/nano-pdf/SKILL.md
-@@ -23,7 +23,7 @@
- 
- ## Harness-agent 工具
- 
--本技能从 Octop 移植。使用以下 harness/deepagents 工具：
-+本技能从 融智 移植。使用以下 harness/deepagents 工具：
- 
- | 概念 | 工具 |
- |---------|------|
 diff --git a/src/octop_harness/builtin/skills/zh/ocr-and-documents/SKILL.md b/src/octop_harness/builtin/skills/zh/ocr-and-documents/SKILL.md
+index 52240d8..a03a23c 100644
 --- a/src/octop_harness/builtin/skills/zh/ocr-and-documents/SKILL.md
 +++ b/src/octop_harness/builtin/skills/zh/ocr-and-documents/SKILL.md
 @@ -2,7 +2,7 @@
@@ -628,19 +349,11 @@ diff --git a/src/octop_harness/builtin/skills/zh/ocr-and-documents/SKILL.md b/sr
  license: MIT
  compatibility: linux, macos, windows
  metadata:
-@@ -23,7 +23,7 @@
- 
- ## Harness-agent tools
- 
--本技能从 Octop 移植。使用以下 harness/deepagents 工具：
-+本技能从 融智 移植。使用以下 harness/deepagents 工具：
- 
- | 概念 | 工具 |
- |---------|------|
 diff --git a/src/octop_harness/builtin/skills/zh/plan/SKILL.md b/src/octop_harness/builtin/skills/zh/plan/SKILL.md
+index 747080c..d59f164 100644
 --- a/src/octop_harness/builtin/skills/zh/plan/SKILL.md
 +++ b/src/octop_harness/builtin/skills/zh/plan/SKILL.md
-@@ -4,7 +4,7 @@
+@@ -4,7 +4,7 @@ description: |
    仅计划模式——在 `plans/` 下编写可执行的 markdown 计划，不执行。
    当用户输入 /plan 或明确要求计划而非实现时触发。
  version: 2.0.0
@@ -649,31 +362,11 @@ diff --git a/src/octop_harness/builtin/skills/zh/plan/SKILL.md b/src/octop_harne
  license: MIT
  compatibility: linux, macos, windows
  metadata:
-@@ -25,7 +25,7 @@
- 
- ## Harness-agent 工具
- 
--本技能从 Octop 移植。使用以下 harness/deepagents 工具：
-+本技能从 融智 移植。使用以下 harness/deepagents 工具：
- 
- | 概念 | 工具 |
- |---------|------|
-diff --git a/src/octop_harness/builtin/skills/zh/powerpoint/SKILL.md b/src/octop_harness/builtin/skills/zh/powerpoint/SKILL.md
---- a/src/octop_harness/builtin/skills/zh/powerpoint/SKILL.md
-+++ b/src/octop_harness/builtin/skills/zh/powerpoint/SKILL.md
-@@ -19,7 +19,7 @@
- 
- ## Harness-agent 工具#
- 
--本技能从 Octop 移植。使用以下 harness/deepagents 工具：
-+本技能从 融智 移植。使用以下 harness/deepagents 工具：
- 
- | 概念 | 工具 |
- |---------|------|
 diff --git a/src/octop_harness/builtin/skills/zh/skill-creator/SKILL.md b/src/octop_harness/builtin/skills/zh/skill-creator/SKILL.md
+index 26a688a..40d9e59 100644
 --- a/src/octop_harness/builtin/skills/zh/skill-creator/SKILL.md
 +++ b/src/octop_harness/builtin/skills/zh/skill-creator/SKILL.md
-@@ -76,7 +76,7 @@
+@@ -76,7 +76,7 @@ metadata:
  
  `name` 和 `description` 仍是 Agent Skills 契约：`name` 是稳定 slug，`description` 是模型每轮看到的**触发**文案。不要为了适配卡片而缩短 `description`。
  
@@ -683,6 +376,7 @@ diff --git a/src/octop_harness/builtin/skills/zh/skill-creator/SKILL.md b/src/oc
  ## 渐进式披露
  
 diff --git a/src/octop_harness/builtin/skills/zh/systematic-debugging/SKILL.md b/src/octop_harness/builtin/skills/zh/systematic-debugging/SKILL.md
+index 2051ed2..06c7079 100644
 --- a/src/octop_harness/builtin/skills/zh/systematic-debugging/SKILL.md
 +++ b/src/octop_harness/builtin/skills/zh/systematic-debugging/SKILL.md
 @@ -2,7 +2,7 @@
@@ -694,16 +388,8 @@ diff --git a/src/octop_harness/builtin/skills/zh/systematic-debugging/SKILL.md b
  license: MIT
  compatibility: linux, macos, windows
  metadata:
-@@ -23,7 +23,7 @@
- 
- ## Harness-agent 工具
- 
--本技能从 Octop 移植。使用以下 harness/deepagents 工具：
-+本技能从 融智 移植。使用以下 harness/deepagents 工具：
- 
- | 概念 | 工具 |
- |---------|------|
 diff --git a/src/octop_harness/builtin/skills/zh/watchers/SKILL.md b/src/octop_harness/builtin/skills/zh/watchers/SKILL.md
+index 987c7a3..7ab0670 100644
 --- a/src/octop_harness/builtin/skills/zh/watchers/SKILL.md
 +++ b/src/octop_harness/builtin/skills/zh/watchers/SKILL.md
 @@ -2,7 +2,7 @@
@@ -715,19 +401,11 @@ diff --git a/src/octop_harness/builtin/skills/zh/watchers/SKILL.md b/src/octop_h
  license: MIT
  compatibility: linux, macos
  metadata:
-@@ -24,7 +24,7 @@
- 
- ## Harness-agent tools
- 
--本技能从 Octop 移植。使用以下 harness/deepagents 工具：
-+本技能从 融智 移植。使用以下 harness/deepagents 工具：
- 
- | 概念 | 工具 |
- |---------|------|
 diff --git a/src/octop_harness/builtin/tools/env_file.py b/src/octop_harness/builtin/tools/env_file.py
+index 8bb6187..9896668 100644
 --- a/src/octop_harness/builtin/tools/env_file.py
 +++ b/src/octop_harness/builtin/tools/env_file.py
-@@ -142,7 +142,7 @@
+@@ -142,7 +142,7 @@ def build_env_file_tools(workspace: BackendWorkspace) -> list[StructuredTool]:
                  "With merge=true, existing keys are preserved; removed keys are dropped. "
                  "Use this to persist credentials/config safely inside the workspace. "
                  "Written keys are injected into subsequent shell/sandbox execute "

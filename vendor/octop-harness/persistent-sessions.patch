@@ -1,55 +1,43 @@
 diff --git a/CHANGELOG.md b/CHANGELOG.md
-index 195e482..3a9209a 100644
+index 1059a78..a629f7f 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
-@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
  ## [Unreleased]
  
-+- Add opt-in conversation-scoped `MCPToolSessions` for stateful MCP tools, with
-+  task-owned transport cleanup and explicit connector invalidation.
++- Rongzhi: add opt-in conversation-scoped persistent MCP sessions and localized skill prompts.
 +
- ## [1.0.14] - 2026-12-02
+ ## [1.0.15] - 2026-12-09
  
  ### 新增
 diff --git a/README.md b/README.md
-index db12203..d24665d 100644
+index 99169b8..1cf8bad 100644
 --- a/README.md
 +++ b/README.md
-@@ -548,3 +548,18 @@ that emits `InboundMessage.allowed_tools` and an Octop version that forwards it.
+@@ -549,3 +549,7 @@ that emits `InboundMessage.allowed_tools` and an Octop version that forwards it.
  The Octop release must upgrade both SDKs; older gateways silently lack the field,
  while older harness versions reject the new request parameter. Source integration
  tests are distinct from acceptance with the released, locked dependency set.
 +
-+# Persistent MCP tool sessions
++## Rongzhi persistent MCP sessions
 +
-+Hosts that call session-bound MCP tools can use `MCPToolSessions`. Discover tools
-+with `await sessions.get_tools("server", connection, namespace=(owner, server, revision))`,
-+then enter `with sessions.scope((agent, conversation, user)):` around each agent
-+invocation. Child tool tasks inherit this scope, and calls in subsequent turns
-+reuse the same task-owned MCP transport. Calls outside a scope fail explicitly.
-+The default `aload_mcp_tools` behavior is unchanged.
-+
-+Await `sessions.aclose(scope_prefix=(agent, conversation))` on conversation deletion,
-+`sessions.aclose(namespace_prefix=(owner, server))` on connector changes, and
-+`sessions.aclose()` on host shutdown. Transport failures are reported without
-+automatically reconnecting or replaying the failed tool call. The host must close
-+the failed scope and reacquire any server-side business context before proceeding.
++Use `MCPToolSessions` with a conversation scope and await `aclose()` on invalidation or shutdown. Calls are isolated by user, agent and conversation; failed calls are not replayed.
 diff --git a/pyproject.toml b/pyproject.toml
-index 1471975..9c136f1 100644
+index 87e70ce..ff909af 100644
 --- a/pyproject.toml
 +++ b/pyproject.toml
 @@ -5,7 +5,7 @@ build-backend = "hatchling.build"
  [project]
  name = "octop-harness"
  # Single source of truth for the package version (runtime reads via importlib.metadata).
--version = "1.0.14"
-+version = "1.0.14+tis.1"
+-version = "1.0.15"
++version = "1.0.15+tis.2"
  description = "Production-grade Harness Agent built on top of LangChain Deep Agents."
  readme = "README.md"
  license = { text = "MIT" }
 diff --git a/src/octop_harness/__init__.py b/src/octop_harness/__init__.py
-index 42a0fac..cd1130c 100644
+index ee121cd..4b20234 100644
 --- a/src/octop_harness/__init__.py
 +++ b/src/octop_harness/__init__.py
 @@ -20,6 +20,7 @@ if TYPE_CHECKING:
@@ -60,15 +48,15 @@ index 42a0fac..cd1130c 100644
      from octop_harness.observability.logging import (
          current_log_file,
          default_log_dir,
-@@ -30,6 +31,7 @@ if TYPE_CHECKING:
-     from octop_harness.providers import ModelPreset, ProviderPreset
+@@ -31,6 +32,7 @@ if TYPE_CHECKING:
+     from octop_harness.usage import AuxUsageEvent
  
  _LAZY_EXPORTS: dict[str, tuple[str, str]] = {
 +    "MCPToolSessions": ("octop_harness.mcp_sessions", "MCPToolSessions"),
      "ManagedMCPClient": ("octop_harness.mcp_client", "ManagedMCPClient"),
      "AgentEntry": ("octop_harness.manager", "AgentEntry"),
      "HarnessAgentManager": ("octop_harness.manager", "HarnessAgentManager"),
-@@ -67,6 +69,7 @@ __all__ = [
+@@ -70,6 +72,7 @@ __all__ = [
      "HarnessAgentConfig",
      "HarnessAgentManager",
      "InitResult",
@@ -118,44 +106,9 @@ index bbb6765..bedc901 100644
  
      async def list_resources(self, cursor: str | None = None) -> Any:
          """List resources, optionally continuing a server-provided cursor."""
-diff --git a/tests/fixtures/stateful_mcp.py b/tests/fixtures/stateful_mcp.py
-index 645d8fb..7d419b7 100644
---- a/tests/fixtures/stateful_mcp.py
-+++ b/tests/fixtures/stateful_mcp.py
-@@ -2,6 +2,8 @@
- 
- from __future__ import annotations
- 
-+import os
-+
- from mcp.server.fastmcp import FastMCP
- 
- server = FastMCP("stateful-test")
-@@ -26,5 +28,11 @@ def brief() -> str:
-     return draft["title"]
- 
- 
-+@server.tool()
-+def disconnect() -> str:
-+    """Simulate transport loss without sending a tool response."""
-+    os._exit(0)
-+
-+
- if __name__ == "__main__":
-     server.run(transport="stdio")
-diff --git a/tests/test_mcp_client.py b/tests/test_mcp_client.py
-index 8836e94..f9d0880 100644
---- a/tests/test_mcp_client.py
-+++ b/tests/test_mcp_client.py
-@@ -22,7 +22,7 @@ async def test_stateful_stdio_session_resources_and_close() -> None:
-     )
-     async with client:
-         tools = await client.get_tools()
--        assert {t.name for t in tools.tools} == {"collect", "confirm"}
-+        assert {t.name for t in tools.tools} == {"collect", "confirm", "disconnect"}
-         await asyncio.create_task(client.call_tool("collect", {"title": "demo"}))
-         result = await asyncio.create_task(client.call_tool("confirm", {}))
-         assert not result.isError
+diff --git a/src/octop_harness/mcp_sessions.py b/src/octop_harness/mcp_sessions.py
+new file mode 100644
+index 0000000..a78e547
 --- /dev/null
 +++ b/src/octop_harness/mcp_sessions.py
 @@ -0,0 +1,133 @@
@@ -292,6 +245,47 @@ index 8836e94..f9d0880 100644
 +
 +    async def call_tool(self, name: str, arguments: dict[str, Any], **kwargs: Any) -> Any:
 +        return await self._pool._call(self._namespace, self._connection, name, arguments=arguments, **kwargs)
+diff --git a/tests/fixtures/stateful_mcp.py b/tests/fixtures/stateful_mcp.py
+index 645d8fb..7d419b7 100644
+--- a/tests/fixtures/stateful_mcp.py
++++ b/tests/fixtures/stateful_mcp.py
+@@ -2,6 +2,8 @@
+ 
+ from __future__ import annotations
+ 
++import os
++
+ from mcp.server.fastmcp import FastMCP
+ 
+ server = FastMCP("stateful-test")
+@@ -26,5 +28,11 @@ def brief() -> str:
+     return draft["title"]
+ 
+ 
++@server.tool()
++def disconnect() -> str:
++    """Simulate transport loss without sending a tool response."""
++    os._exit(0)
++
++
+ if __name__ == "__main__":
+     server.run(transport="stdio")
+diff --git a/tests/test_mcp_client.py b/tests/test_mcp_client.py
+index 8836e94..f9d0880 100644
+--- a/tests/test_mcp_client.py
++++ b/tests/test_mcp_client.py
+@@ -22,7 +22,7 @@ async def test_stateful_stdio_session_resources_and_close() -> None:
+     )
+     async with client:
+         tools = await client.get_tools()
+-        assert {t.name for t in tools.tools} == {"collect", "confirm"}
++        assert {t.name for t in tools.tools} == {"collect", "confirm", "disconnect"}
+         await asyncio.create_task(client.call_tool("collect", {"title": "demo"}))
+         result = await asyncio.create_task(client.call_tool("confirm", {}))
+         assert not result.isError
+diff --git a/tests/test_mcp_sessions.py b/tests/test_mcp_sessions.py
+new file mode 100644
+index 0000000..82d6cb7
 --- /dev/null
 +++ b/tests/test_mcp_sessions.py
 @@ -0,0 +1,136 @@

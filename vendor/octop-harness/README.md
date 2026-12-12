@@ -1,6 +1,6 @@
 # TIS persistent-session dependency
 
-`../wheels/octop_harness-1.0.14+tis.1-py3-none-any.whl` contains the paired
+`../wheels/octop_harness-1.0.15+tis.2-py3-none-any.whl` contains the paired
 MCP session implementation used by this fork. `provenance.json` records its
 upstream commit and SHA-256; `persistent-sessions.patch` contains the complete
 source and regression-test changes against that upstream commit. The upstream

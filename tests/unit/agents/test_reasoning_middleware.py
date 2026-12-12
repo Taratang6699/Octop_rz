@@ -1,8 +1,47 @@
+import pytest
 from langchain.agents.middleware import ModelRequest
 from langchain_anthropic import ChatAnthropic
+from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
 
 from octop.infra.agents.middleware import reasoning
+
+
+@pytest.mark.parametrize("system", [None, SystemMessage(content="Answer in English.")])
+def test_visible_reasoning_is_chinese_without_overrides(monkeypatch, system) -> None:
+    monkeypatch.setattr(reasoning, "get_config", lambda: {"configurable": {}})
+    model = ChatOpenAI(model="reasoner", api_key="test")
+    message = HumanMessage(content="Explain this code")
+    request = ModelRequest(model=model, messages=[message], system_message=system)
+
+    configured = reasoning._configured_request(request)
+
+    assert configured.model is model
+    assert configured.messages == [message]
+    note = reasoning.tr("reasoning.visible_language_instruction", "zh")
+    assert "简体中文" in note
+    assert configured.system_message is not None
+    assert configured.system_message.content_blocks[-1]["text"] == note
+    if system is not None:
+        assert configured.system_message.content_blocks[0]["text"] == "Answer in English."
+        assert system.content == "Answer in English."
+    repeated = reasoning._configured_request(configured)
+    assert repeated.system_message.content_blocks == configured.system_message.content_blocks
+
+
+@pytest.mark.asyncio
+async def test_async_model_handler_receives_chinese_reasoning_policy(monkeypatch) -> None:
+    monkeypatch.setattr(reasoning, "get_config", lambda: {"configurable": {}})
+    request = ModelRequest(model=ChatOpenAI(model="reasoner", api_key="test"), messages=[])
+    captured = []
+
+    async def handler(configured):
+        captured.append(configured)
+        return "response"
+
+    result = await reasoning.ReasoningRequestMiddleware().awrap_model_call(request, handler)
+    assert result == "response"
+    assert "简体中文" in captured[0].system_message.text
 
 
 def test_reasoning_middleware_updates_openai_field_and_extra_body(monkeypatch) -> None:

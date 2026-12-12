@@ -1,4 +1,7 @@
 {
+  "reasoning": {
+    "visible_language_instruction": "对于提供给用户查看的思考过程、推理说明或推理摘要，请使用简体中文，不要使用英文叙述。代码、命令、路径、工具名、模型名和必要的专有名词保持原文。不要额外披露隐藏推理；此规则不要求启用思考，也不改变最终回答的语言要求。"
+  },
   "channel_cli": {
     "invalid": "渠道字段 {field} 无效。",
     "unknown": "未知渠道类型 {kind}，请运行 octop channel kinds。",

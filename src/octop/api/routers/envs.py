@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import inspect
 import logging
 import re
 from typing import Any
@@ -47,7 +48,7 @@ def _restore_secret_sentinel(cleaned: dict[str, str], previous: dict[str, str]) 
             cleaned.pop(key, None)
 
 
-def _after_env_sync(server: Any, previous: dict[str, str], new: dict[str, str]) -> None:
+async def _after_env_sync(server: Any, previous: dict[str, str], new: dict[str, str]) -> None:
     """Sync process env; reload agents only when search-tool keys change."""
     services = getattr(server, "services", None)
     sync_search_settings_env(getattr(services, "settings_repo", None))
@@ -57,7 +58,9 @@ def _after_env_sync(server: Any, previous: dict[str, str], new: dict[str, str]) 
         return
     invalidate = getattr(registry, "invalidate_mcp_tool_cache", None)
     if callable(invalidate):
-        invalidate()
+        result = invalidate()
+        if inspect.isawaitable(result):
+            await result
     if not search_env_changed(previous, new):
         return
     reload_all = getattr(registry, "reload_all", None)
@@ -115,7 +118,7 @@ async def batch_save_envs(
     _restore_secret_sentinel(cleaned, previous)
     save_env_file(path, cleaned)
     apply_env_file_replace(path, previous=previous)
-    _after_env_sync(server, previous, cleaned)
+    await _after_env_sync(server, previous, cleaned)
     return _redact_env_items(list_env_items(path))
 
 
@@ -140,5 +143,5 @@ async def delete_env(
     values.pop(k, None)
     save_env_file(path, values)
     apply_env_file_replace(path, previous=previous)
-    _after_env_sync(server, previous, values)
+    await _after_env_sync(server, previous, values)
     return _redact_env_items(list_env_items(path))
