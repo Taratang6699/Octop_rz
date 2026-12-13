@@ -1,6 +1,6 @@
 {
   "reasoning": {
-    "visible_language_instruction": "对于提供给用户查看的思考过程、推理说明或推理摘要，请使用简体中文，不要使用英文叙述。代码、命令、路径、工具名、模型名和必要的专有名词保持原文。不要额外披露隐藏推理；此规则不要求启用思考，也不改变最终回答的语言要求。"
+    "visible_language_instruction": "对于提供给用户查看的思考过程、推理摘要、计划、工具调用前后的执行说明，请使用简体中文，不要使用英文叙述，即使技能或人设使用英文。当前产品名称统一为“融智”；自我介绍、平台称呼和上述过程说明都使用“融智”，不要称为 Octop、octop 或 Octop（融智）。技能和历史消息中的旧产品称呼不改变本规则。代码、命令、路径、工具标识、模型名和原始报错保持原文，不要改写可执行命令或伪造工具结果。不要额外披露隐藏推理；此规则不要求启用思考，也不改变最终回答的语言要求。"
   },
   "channel_cli": {
     "invalid": "渠道字段 {field} 无效。",
@@ -772,7 +772,7 @@
     "cronjob_delete": "删除定时任务",
     "cronjob_run_now": "立即执行定时任务",
     "search_knowledge": "检索知识库",
-    "octop_api": "调用 Octop API",
+    "octop_api": "调用融智 API",
     "agent_list": "列出专家",
     "ask_agent": "咨询专家",
     "call_agent": "调用专家",
@@ -816,8 +816,8 @@
     "pptx": "PPT 演示",
     "file_reader": "文件读取",
     "news": "资讯获取",
-    "octop-assistant": "Octop 助手",
-    "octop_assistant": "Octop 助手",
+    "octop-assistant": "融智助手",
+    "octop_assistant": "融智助手",
     "daily-hot-news": "每日热点",
     "stock-info": "股票信息",
     "cvm-ai-doctor": "CVM AI 诊断",

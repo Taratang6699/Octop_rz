@@ -20,6 +20,9 @@ def test_visible_reasoning_is_chinese_without_overrides(monkeypatch, system) -> 
     assert configured.messages == [message]
     note = reasoning.tr("reasoning.visible_language_instruction", "zh")
     assert "简体中文" in note
+    assert "融智" in note
+    assert "工具调用前后" in note
+    assert "旧产品称呼" in note
     assert configured.system_message is not None
     assert configured.system_message.content_blocks[-1]["text"] == note
     if system is not None:

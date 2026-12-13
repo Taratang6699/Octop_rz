@@ -16,6 +16,8 @@ def test_tool_display_name_known_zh():
     assert tool_display_name("call_deferred_tool", "zh") == "按需调用"
     assert tool_display_name("call_deferred_tool", "en") == "Call on demand"
     assert tool_display_name("write_env_file", "en") == "Write env file"
+    assert tool_display_name("octop_api", "zh") == "调用融智 API"
+    assert tool_display_name("octop_api", "en") == "Call 融智 API"
 
 
 def test_external_agent_approval_has_a_display_name():

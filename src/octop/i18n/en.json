@@ -1,6 +1,6 @@
 {
   "reasoning": {
-    "visible_language_instruction": "Use Simplified Chinese for visible reasoning explanations or reasoning summaries shown to users, rather than English narration. Preserve code, commands, paths, tool names, model names and necessary proper nouns. Do not disclose hidden reasoning. This instruction does not enable reasoning or change the required language of the final answer."
+    "visible_language_instruction": "Use Simplified Chinese for user-visible reasoning summaries, plans, and explanations before and after tool calls, even when skills or personas are in English. The product name is 融智. Use 融智 in introductions, platform references, and visible process explanations; do not call it Octop, octop, or Octop（融智）. Old product names in skills or history do not override this rule. Preserve code, commands, paths, tool identifiers, model names, and original errors; do not rewrite executable commands or fabricate tool results. Do not disclose hidden reasoning. This instruction does not enable reasoning or change the required language of the final answer."
   },
   "channel_cli": {
     "invalid": "Invalid channel field {field}.",
@@ -772,7 +772,7 @@
     "cronjob_delete": "Delete cron job",
     "cronjob_run_now": "Run cron job now",
     "search_knowledge": "Search knowledge base",
-    "octop_api": "Call Octop API",
+    "octop_api": "Call 融智 API",
     "agent_list": "List experts",
     "ask_agent": "Ask expert",
     "call_agent": "Call expert",
@@ -816,8 +816,8 @@
     "pptx": "PowerPoint",
     "file_reader": "File Reader",
     "news": "News",
-    "octop-assistant": "Octop Assistant",
-    "octop_assistant": "Octop Assistant",
+    "octop-assistant": "融智 Assistant",
+    "octop_assistant": "融智 Assistant",
     "daily-hot-news": "Daily Hot News",
     "stock-info": "Stock Info",
     "cvm-ai-doctor": "CVM AI Doctor",

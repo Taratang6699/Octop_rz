@@ -1,0 +1,31 @@
+diff --git a/src/octop_harness/agent.py b/src/octop_harness/agent.py
+index e3a6549..d8b5c4c 100644
+--- a/src/octop_harness/agent.py
++++ b/src/octop_harness/agent.py
+@@ -44,0 +45 @@ from octop_harness.memory.policy import (
++    render_reply_language_prompt,
+@@ -2066,0 +2068,2 @@ class HarnessAgent:
++            + "\n\n"
++            + render_reply_language_prompt(language=cfg.language)
+diff --git a/tests/test_agent.py b/tests/test_agent.py
+index 39afc4d..4d63450 100644
+--- a/tests/test_agent.py
++++ b/tests/test_agent.py
+@@ -25 +25 @@ from octop_harness.config import HarnessAgentConfig, ModelConfig, ProviderConfig
+-from octop_harness.memory.policy import render_memory_policy_prompt
++from octop_harness.memory.policy import render_memory_policy_prompt, render_reply_language_prompt
+@@ -1823,0 +1824,14 @@ class TestAgentVisibleWorkspaceDir:
++    @pytest.mark.parametrize("language", ["zh", "en"])
++    def test_reply_language_rule_survives_empty_workspace_memory(
++        self,
++        cfg: HarnessAgentConfig,
++        mock_model_factory: Callable[[], Any],
++        stub_create_deep_agent: Any,
++        language: str,
++    ) -> None:
++        empty = replace(cfg, memory=(), memory_enabled=False, language=language)
++        with mock_model_factory(), stub_create_deep_agent as create:
++            HarnessAgent(empty)
++            prompt = create.call_args.kwargs["system_prompt"]
++        assert prompt.endswith(render_reply_language_prompt(language=language))
++
