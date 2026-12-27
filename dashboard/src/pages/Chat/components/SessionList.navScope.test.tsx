@@ -91,7 +91,7 @@ describe("MinimalAgentSessionNav nav scopes", () => {
     vi.spyOn(octopThreadsApi, "list").mockResolvedValue([]);
   });
 
-  it("shows only expert and team tabs", async () => {
+  it("filters the same expert, team, and cloud tabs", async () => {
     const user = userEvent.setup();
     render(
       <MemoryRouter>
@@ -117,12 +117,13 @@ describe("MinimalAgentSessionNav nav scopes", () => {
     expect(
       screen.getByLabelText("chat.remoteExpert.banner"),
     ).toBeInTheDocument();
+    expect(screen.queryByText("本地团队")).not.toBeInTheDocument();
 
-    expect(screen.queryByRole("tab", { name: "云端" })).not.toBeInTheDocument();
-    await user.click(screen.getByRole("tab", { name: "团队" }));
-    expect(screen.getByText("本地团队")).toBeInTheDocument();
+    await user.click(screen.getByRole("tab", { name: "云端" }));
+    expect(screen.getByText("云端专家")).toBeInTheDocument();
     expect(screen.getByText("云端团队")).toBeInTheDocument();
     expect(screen.queryByText("本地专家")).not.toBeInTheDocument();
+    expect(screen.queryByText("本地团队")).not.toBeInTheDocument();
   });
 });
 
@@ -244,7 +245,7 @@ describe("SessionList nav scopes", () => {
     ).toBeTruthy();
   });
 
-  it("filters experts and teams without a cloud tab", async () => {
+  it("filters experts, teams, and cloud under the search box", async () => {
     const user = userEvent.setup();
     renderList();
 
@@ -267,10 +268,14 @@ describe("SessionList nav scopes", () => {
     expect(screen.queryByText("本地专家")).not.toBeInTheDocument();
     expect(screen.queryByText("云端专家")).not.toBeInTheDocument();
 
-    expect(screen.queryByRole("tab", { name: "云端" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("tab", { name: "云端" }));
+    expect(screen.getByText("云端专家")).toBeInTheDocument();
+    expect(screen.getByText("云端团队")).toBeInTheDocument();
+    expect(screen.queryByText("本地专家")).not.toBeInTheDocument();
+    expect(screen.queryByText("本地团队")).not.toBeInTheDocument();
   });
 
-  it("opens an empty team drawer and hides cloud creation", async () => {
+  it("opens a drawer for an empty team or cloud tab", async () => {
     const user = userEvent.setup();
     render(
       <MemoryRouter initialEntries={["/chat"]}>
@@ -304,9 +309,65 @@ describe("SessionList nav scopes", () => {
       await screen.findByRole("dialog", { name: "team-drawer" }),
     ).toBeInTheDocument();
 
-    expect(screen.queryByRole("tab", { name: "云端" })).not.toBeInTheDocument();
-    expect(screen.queryByText("还没有云端协同")).not.toBeInTheDocument();
-    expect(screen.queryByText("添加云端")).not.toBeInTheDocument();
-    expect(screen.queryByText("添加云端协同")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("tab", { name: "云端" }));
+    expect(screen.getByText("还没有云端协同")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "添加云端" }));
+    expect(
+      await screen.findByRole("dialog", { name: "cloud-drawer" }),
+    ).toBeInTheDocument();
+  });
+
+  it("hides aborted label in session rows while keeping failed label", () => {
+    render(
+      <MemoryRouter initialEntries={["/chat"]}>
+        <SessionList
+          agents={[agent({ agent_id: "local-expert", name: "本地专家" })]}
+          sessions={[
+            {
+              id: "thr_aborted",
+              threadId: "thr_aborted",
+              name: "已中止的对话",
+              updatedAt: null,
+              channelType: "dashboard",
+              lastTurn: {
+                id: "t1",
+                status: "aborted",
+                phase: "ended",
+                resume_count: 0,
+              },
+            },
+            {
+              id: "thr_failed",
+              threadId: "thr_failed",
+              name: "失败的对话",
+              updatedAt: null,
+              channelType: "dashboard",
+              lastTurn: {
+                id: "t2",
+                status: "failed",
+                phase: "ended",
+                resume_count: 0,
+              },
+            },
+          ]}
+          activeId={null}
+          activeAgentId="local-expert"
+          hasMore={false}
+          loadingMore={false}
+          onLoadMore={() => undefined}
+          onFetchAllSessions={() => undefined}
+          onSelect={() => undefined}
+          onAgentSelect={() => undefined}
+          onNewChat={() => undefined}
+          onDelete={() => undefined}
+          onRename={() => undefined}
+          onPin={() => undefined}
+          onFork={() => undefined}
+        />
+      </MemoryRouter>,
+    );
+
+    expect(screen.queryByText("chat.turn.aborted")).toBeNull();
+    expect(screen.getByText("chat.turn.failed")).toBeInTheDocument();
   });
 });

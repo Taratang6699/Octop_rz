@@ -11,15 +11,12 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import AvatarDropdown from "../components/AvatarDropdown";
-import CurrentVersionBadge from "../components/CurrentVersionBadge";
 import { ArrowLeftRight, ChevronDown, PanelLeftClose, X } from "lucide-react";
 import cx from "classnames";
 import { useTheme } from "../context/ThemeContext";
 import { useLayoutMode } from "../context/LayoutModeContext";
 import { useDesktopChromeStyle } from "../hooks/useDesktopChrome";
-import { useUserRole } from "../hooks/useUserRole";
 import { useCurrentUser, useSetCurrentUser } from "../hooks/useCurrentUser";
-import { useUpdateStatus } from "../hooks/useUpdateStatus";
 import { prefetchRoute } from "../routes/prefetch";
 import { useServerCapabilities } from "../hooks/useServerCapabilities";
 import { EXPAND_CHAT_RAIL_EVENT } from "../pages/Chat/chatRailEvents";
@@ -40,11 +37,15 @@ import {
   railShortcutLabel,
 } from "../utils/railShortcuts";
 import { preferencesApi } from "../api/modules/preferences";
+import { pluginsApi, type PluginAppItem } from "../api/modules/plugins";
+import { PLUGINS_CHANGED_EVENT } from "../pages/Admin/Plugins/pluginsEvents";
 import { publicUrl } from "../utils/publicUrl";
+import { useBranding, wordmark, brandMark } from "../context/branding";
 import {
   COLLAPSED_WIDTH,
   EXPANDED_WIDTH,
   buildNavSections,
+  navItemLabel,
   navSectionLabel,
   type NavItem,
   type NavSection,
@@ -130,6 +131,7 @@ function useNavGroupCollapse(navSections: NavSection[], selectedKey: string) {
 }
 
 interface SidebarProps {
+  onGuideReady?: (userId: number | null) => void;
   selectedKey: string;
   collapsed: boolean;
   onToggle: () => void;
@@ -159,8 +161,6 @@ function NavItemButton({
   onToggleChatRail,
   showChatRailToggle,
   chatRailOpen,
-  role,
-  hasUpdate,
   t,
 }: {
   item: NavItem;
@@ -170,8 +170,6 @@ function NavItemButton({
   onToggleChatRail?: () => void;
   showChatRailToggle?: boolean;
   chatRailOpen?: boolean;
-  role: string | null;
-  hasUpdate: boolean;
   t: TFunction<"translation", undefined>;
 }) {
   const showToggle = Boolean(
@@ -237,12 +235,7 @@ function NavItemButton({
             minWidth: 0,
           }}
         >
-          {t(item.labelKey)}
-          {item.key === "admin-advanced" && role === "admin" && hasUpdate ? (
-            <span className={styles.navUpdateBadge}>
-              {t("nav.newVersionBadge", "有新版本")}
-            </span>
-          ) : null}
+          {navItemLabel(item, t)}
           {item.badge && (
             <span
               className="nav-badge-new"
@@ -311,8 +304,6 @@ function NavList({
   hideHeaderIds?: ReadonlySet<string>;
 }) {
   const { t } = useTranslation();
-  const role = useUserRole();
-  const { hasUpdate } = useUpdateStatus();
   const navSections = sections.filter((section) => {
     if (sectionFilter === "primary") return !section.id;
     if (sectionFilter === "grouped") return Boolean(section.id);
@@ -361,8 +352,6 @@ function NavList({
                     onToggleChatRail={onToggleChatRail}
                     showChatRailToggle={showChatRailToggle}
                     chatRailOpen={chatRailOpen}
-                    role={role}
-                    hasUpdate={hasUpdate}
                     t={t}
                   />
                 ))}
@@ -405,8 +394,6 @@ function NavList({
                     onToggleChatRail={onToggleChatRail}
                     showChatRailToggle={showChatRailToggle}
                     chatRailOpen={chatRailOpen}
-                    role={role}
-                    hasUpdate={hasUpdate}
                     t={t}
                   />
                 ))}
@@ -420,6 +407,7 @@ function NavList({
 }
 
 export default function Sidebar({
+  onGuideReady,
   selectedKey,
   collapsed,
   onToggle,
@@ -428,12 +416,11 @@ export default function Sidebar({
 }: SidebarProps) {
   const navigate = useNavigate();
   const location = useLocation();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { isDark } = useTheme();
-  const role = useUserRole();
+  const branding = useBranding();
   const user = useCurrentUser();
   const setUser = useSetCurrentUser();
-  const { hasUpdate } = useUpdateStatus();
   const { mobileEnabled } = useServerCapabilities();
   const { layoutMode, minimalPane, setMinimalPane } = useLayoutMode();
   const isMinimal = layoutMode === "minimal";
@@ -441,14 +428,20 @@ export default function Sidebar({
   const [chatSidebarOpen, setChatSidebarOpen] = useChatSidebarOpen();
   const showChatRailToggle = !isMinimal;
   const chatRailOpen = showChatRailToggle && onChatPath && chatSidebarOpen;
+  const [pluginApps, setPluginApps] = useState<PluginAppItem[]>([]);
+  const locale = i18n.resolvedLanguage || i18n.language;
   const catalog = useMemo(
-    () => buildNavSections(user, { mobileEnabled }),
-    [user, mobileEnabled],
+    () => buildNavSections(user, { mobileEnabled, pluginApps, locale }),
+    [user, mobileEnabled, pluginApps, locale],
   );
   const [savedLayout, setSavedLayout] = useState<SidebarNavLayout | null>(null);
   const [customizerOpen, setCustomizerOpen] = useState(false);
   const [onboardingOpen, setOnboardingOpen] = useState(false);
   const onboardingChecked = useRef(false);
+  const [guideDoneFor, setGuideDoneFor] = useState<number | null>(null);
+  useEffect(() => {
+    onGuideReady?.(onboardingOpen ? null : guideDoneFor);
+  }, [guideDoneFor, onboardingOpen, onGuideReady]);
   const navSections = useMemo(
     () => sectionsFromLayout(catalog, savedLayout),
     [catalog, savedLayout],
@@ -459,6 +452,30 @@ export default function Sidebar({
   );
 
   useEffect(() => {
+    if (!user) {
+      setPluginApps([]);
+      return;
+    }
+    let cancelled = false;
+    const loadPluginApps = () => {
+      void pluginsApi
+        .listApps()
+        .then((apps) => {
+          if (!cancelled) setPluginApps(apps);
+        })
+        .catch(() => {
+          /* plugin apps are optional */
+        });
+    };
+    loadPluginApps();
+    window.addEventListener(PLUGINS_CHANGED_EVENT, loadPluginApps);
+    return () => {
+      cancelled = true;
+      window.removeEventListener(PLUGINS_CHANGED_EVENT, loadPluginApps);
+    };
+  }, [user]);
+
+  useEffect(() => {
     if (!user) return;
     let cancelled = false;
     void preferencesApi
@@ -466,6 +483,7 @@ export default function Sidebar({
       .then((prefs) => {
         if (cancelled) return;
         setSavedLayout(prefs.sidebar_nav ?? null);
+        setGuideDoneFor(prefs.onboarding_completed ? user.id : null);
         // Open the welcome guide once per session for users who have not
         // finished or skipped it yet.
         if (!onboardingChecked.current) {
@@ -485,9 +503,7 @@ export default function Sidebar({
   // macOS traffic lights sit above the brand; Windows already has its own
   // caption row, so the logo starts at the top of the rail.
   const reserveTrafficLightBand = desktopChrome === "mac";
-  const wordmarkSrc = isDark
-    ? publicUrl("logo_horizontal_white.png")
-    : publicUrl("logo_horizontal_dark.png");
+  const wordmarkSrc = wordmark(branding, isDark);
 
   const selectMinimalPane = useCallback(
     (pane: MinimalNavPane, opts?: { expand?: boolean }) => {
@@ -526,25 +542,38 @@ export default function Sidebar({
     if (isMobile) onToggle();
   };
 
+  const centerDrawerLogo = isMobile && !branding.show_version;
   const brandInner = (
     <>
       <img
-        src={isRailCollapsed ? publicUrl("logo_mark.svg") : wordmarkSrc}
-        alt="融智"
-        className={isRailCollapsed ? styles.brandMarkCollapsed : undefined}
+        src={
+          isRailCollapsed
+            ? brandMark(branding) ?? publicUrl("logo_mark.svg")
+            : wordmarkSrc
+        }
+        alt="Octop"
+        className={cx(
+          !isRailCollapsed && !isMobile && styles.wordmark,
+          isRailCollapsed && !branding.mark && styles.brandMarkCollapsed,
+        )}
         style={{
-          height: isRailCollapsed ? 26 : isMobile ? 38 : 36,
+          height: isRailCollapsed ? 26 : isMobile ? 38 : undefined,
           width: "auto",
-          maxWidth: isRailCollapsed ? 36 : isMobile ? 190 : 160,
+          maxWidth: isRailCollapsed
+            ? 36
+            : centerDrawerLogo
+            ? "calc(100% - 80px)"
+            : isMobile
+            ? 190
+            : undefined,
           objectFit: "contain",
           display: "block",
           flexShrink: 0,
         }}
       />
-      {!isRailCollapsed && !isMobile && (
+      {!isRailCollapsed && !isMobile && branding.show_version && (
         /* Let the version badges shrink without squeezing the wordmark. */
         <div className={styles.brandMeta}>
-          <CurrentVersionBadge isMobile={isMobile} />
         </div>
       )}
     </>
@@ -589,6 +618,7 @@ export default function Sidebar({
   const onboarding = (
     <OnboardingGuide
       open={onboardingOpen}
+      onCompleted={() => setGuideDoneFor(user?.id ?? null)}
       onClose={() => setOnboardingOpen(false)}
     />
   );
@@ -636,8 +666,6 @@ export default function Sidebar({
       })}
       selectedKey={selectedKey}
       onNavigate={handleNavigate}
-      role={role}
-      hasUpdate={hasUpdate}
       t={t}
     />
   ) : (
@@ -662,9 +690,7 @@ export default function Sidebar({
             items={primaryItems}
             selectedKey={selectedKey}
             onNavigate={handleNavigate}
-            role={role}
-            hasUpdate={hasUpdate}
-            t={t}
+                        t={t}
           />
           {paneToggle}
           {minimalPane === "settings" ? (
@@ -672,9 +698,7 @@ export default function Sidebar({
               items={groupedItems}
               selectedKey={selectedKey}
               onNavigate={handleNavigate}
-              role={role}
-              hasUpdate={hasUpdate}
-              t={t}
+                              t={t}
             />
           ) : null}
         </div>
@@ -762,7 +786,10 @@ export default function Sidebar({
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            padding: "env(safe-area-inset-top, 0px) 12px 0 16px",
+            position: "relative",
+            padding: centerDrawerLogo
+              ? "env(safe-area-inset-top, 0px) 12px 0"
+              : "env(safe-area-inset-top, 0px) 12px 0 16px",
             boxSizing: "border-box",
             flexShrink: 0,
             gap: 8,
@@ -772,6 +799,7 @@ export default function Sidebar({
             style={{
               display: "flex",
               alignItems: "center",
+              justifyContent: centerDrawerLogo ? "center" : undefined,
               gap: 6,
               minWidth: 0,
               flex: 1,
@@ -784,6 +812,7 @@ export default function Sidebar({
             onClick={onToggle}
             aria-label={t("nav.collapseSidebar")}
             style={{
+              ...(centerDrawerLogo && { position: "absolute", right: 12 }),
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -885,6 +914,9 @@ export default function Sidebar({
           className={cx(
             styles.brandRow,
             isRailCollapsed && styles.brandRowCollapsed,
+            !isRailCollapsed &&
+              !branding.show_version &&
+              styles.brandRowAligned,
           )}
         >
           {brandInner}

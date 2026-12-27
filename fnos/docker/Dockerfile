@@ -1,35 +1,36 @@
 # syntax=docker/dockerfile:1
 # =============================================================================
-# Octop — 可选的源码镜像（飞牛 FPK 不使用本文件）
+# Octop 閳?閸欘垶鈧娈戝┃鎰垳闂€婊冨剼閿涘牓顥ｉ悧?FPK 娑撳秳濞囬悽銊︽拱閺傚洣娆㈤敍?
 #
-# 飞牛 Docker 版安装包复用 docker-publish 推送的
-# ghcr.io/tencentcloud/octop:{version}，那份镜像由 deploy/docker/Dockerfile 构建。
-# 本文件只在显式执行下面的命令时使用，构建上下文为仓库根目录：
+# 妞嬬偟澧?Docker 閻楀牆鐣ㄧ憗鍛瘶婢跺秶鏁?docker-publish 閹恒劑鈧胶娈?
+# ghcr.io/tencentcloud/octop:{version}閿涘矂鍋呮禒浠嬫殔閸嶅繒鏁?deploy/docker/Dockerfile 閺嬪嫬缂撻妴?
+# 閺堫剚鏋冩禒璺哄涧閸︺劍妯夊蹇斿⒔鐞涘奔绗呴棃銏㈡畱閸涙垝鎶ら弮鏈靛▏閻㈩煉绱濋弸鍕紦娑撳﹣绗呴弬鍥﹁礋娴犳挸绨遍弽鍦窗瑜版洩绱?
 #   docker build -f fnos/docker/Dockerfile -t octop:fnos-source .
 #
-# 与上游相比保留 desktop，并同样打进本地知识库运行时：
-#   - desktop          （mss / pynput / pillow，桌面控制附加组件）
-#   - local-embedding  （fastembed，本地 ONNX 知识库）
-#   - knowledge-ocr    （rapidocr / onnxruntime / pymupdf）
-# 这些依赖必须在镜像层。装进容器可写层的包会在重建后丢失，
-# 数据卷里的设置和索引却还在。
-# 另外用 bake-desktop.sh 装入虚拟桌面和系统 Chromium，但不启动。
-# 桌面组件已包含浏览器，不再另下 Playwright Chromium。
-# 运行时带 Node.js 20（node / npm / npx），供依赖 Node 的技能使用。
-# 飞牛 Docker 版安装包不构建本文件，而是拉取由 deploy/docker/Dockerfile 打出的镜像；
-# 两份 Dockerfile 的 Node 运行时保持一致。
-# Laya 不打进镜像：CPU 版 PyTorch 加多语言检查点大约要 4 GB 磁盘。
+# 娑撳簼绗傚〒鍝ユ祲濮ｆ柧绻氶悾?desktop閿涘苯鑻熼崥灞剧壉閹垫捁绻橀張顒€婀撮惌銉ㄧ槕鎼存捁绻嶇悰灞炬閿?
+#   - desktop          閿涘潰ss / pynput / pillow閿涘本顢戦棃銏″付閸掑爼妾崝鐘电矋娴犺绱?
+#   - local-embedding  閿涘潚astembed閿涘本婀伴崷?ONNX 閻儴鐦戞惔鎿勭礆
+#   - knowledge-ocr    閿涘澁apidocr / onnxruntime / pymupdf閿?
+# 鏉╂瑤绨烘笟婵婄韫囧懘銆忛崷銊╂殔閸嶅繐鐪伴妴鍌濐棅鏉╂稑顔愰崳銊ュ讲閸愭瑥鐪伴惃鍕瘶娴兼艾婀柌宥呯紦閸氬簼娑径鎲嬬礉
+# 閺佺増宓侀崡鐑藉櫡閻ㄥ嫯顔曠純顔兼嫲缁便垹绱╅崡纾嬬箷閸︺劊鈧?
+# 閸欙箑顦婚悽?bake-desktop.sh 鐟佸懎鍙嗛搹姘珯濡楀矂娼伴崪宀€閮寸紒?Chromium閿涘奔绲炬稉宥呮儙閸斻劊鈧?
+# 濡楀矂娼扮紒鍕瀹告彃瀵橀崥顐ｇセ鐟欏牆娅掗敍灞肩瑝閸愬秴褰熸稉?Playwright Chromium閵?
+# 鏉╂劘顢戦弮璺虹敨 Node.js 20閿涘潱ode / npm / npx閿涘绱濇笟娑楃贩鐠?Node 閻ㄥ嫭濡ч懗鎴掑▏閻劊鈧?
+# 閸欙箒顥婄純鎴犵捕閹恒垺绁村銉ュ徔閿涙ing閵嗕苟c閵嗕辜elnet閿涘奔浜掗崣?dnsutils閿涘潐ig / nslookup / host閿涘鈧?
+# 妞嬬偟澧?Docker 閻楀牆鐣ㄧ憗鍛瘶娑撳秵鐎鐑樻拱閺傚洣娆㈤敍宀冣偓灞炬Ц閹峰褰囬悽?deploy/docker/Dockerfile 閹垫挸鍤惃鍕殔閸嶅骏绱?
+# 娑撱倓鍞?Dockerfile 閻?Node 鏉╂劘顢戦弮鏈电箽閹镐椒绔撮懛娣偓?
+# Laya 娑撳秵澧︽潻娑㈡殔閸嶅骏绱癈PU 閻?PyTorch 閸旂姴顦跨拠顓♀枅濡偓閺屻儳鍋ｆ径褏瀹崇憰?4 GB 绾句胶娲忛妴?
 #
-# 国内加速（可选 build-arg）：
+# 閸ヨ棄鍞撮崝鐘烩偓鐕傜礄閸欘垶鈧?build-arg閿涘绱?
 #   PIP_INDEX_URL / PIP_TRUSTED_HOST / NPM_REGISTRY / APT_MIRROR
 # =============================================================================
 
 # ---------------------------------------------------------------------------
-# 阶段 1 — 前端构建（React / TypeScript → src/octop/dashboard）
+# 闂冭埖顔?1 閳?閸撳秶顏弸鍕紦閿涘湩eact / TypeScript 閳?src/octop/dashboard閿?
 # ---------------------------------------------------------------------------
 FROM node:20-slim AS frontend-builder
 
-# 与 docker/Dockerfile 相同：2048 在 Vite chunk 渲染时会触顶 abort（退出码 134）。
+# 娑?docker/Dockerfile 閻╃鎮撻敍?048 閸?Vite chunk 濞撳弶鐓嬮弮鏈电窗鐟欙箓銆?abort閿涘牓鈧偓閸戣櫣鐖?134閿涘鈧?
 ARG NODE_MAX_OLD_SPACE_SIZE=4096
 ARG NPM_REGISTRY=
 WORKDIR /build/dashboard
@@ -46,13 +47,13 @@ RUN mkdir -p ../src/octop/dashboard
 RUN NODE_ENV=production NODE_OPTIONS="--max-old-space-size=${NODE_MAX_OLD_SPACE_SIZE}" npx vite build
 
 # ---------------------------------------------------------------------------
-# 阶段 2 — Python 运行时 + 预构建前端 + 全部附加组件
+# 闂冭埖顔?2 閳?Python 鏉╂劘顢戦弮?+ 妫板嫭鐎鍝勫缁?+ 閸忋劑鍎撮梽鍕缂佸嫪娆?
 # ---------------------------------------------------------------------------
 FROM python:3.12-slim AS runtime
 
 LABEL maintainer="TencentCloud"
 LABEL org.opencontainers.image.title="Octop"
-LABEL org.opencontainers.image.description="Smarter self-hosted AI assistant — multi-user, multi-agent (FnOS build with all addons)."
+LABEL org.opencontainers.image.description="Smarter self-hosted AI assistant 閳?multi-user, multi-agent (FnOS build with all addons)."
 LABEL org.opencontainers.image.source="https://github.com/TencentCloud/Octop"
 LABEL org.opencontainers.image.licenses="MIT"
 
@@ -84,10 +85,14 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
         git \
         postgresql-client \
         ripgrep \
+        dnsutils \
+        iputils-ping \
+        netcat-openbsd \
+        telnet \
     && rm -rf /var/lib/apt/lists/*
 
-# 技能和专家 shell 会调用 node / npm / npx。从前端构建阶段复用 Node 20。
-# Docker 拷贝会展开软链接，因此 npm / npx 在这里按原路径重建。
+# 閹垛偓閼宠棄鎷版稉鎾愁啀 shell 娴兼俺鐨熼悽?node / npm / npx閵嗗倷绮犻崜宥囶伂閺嬪嫬缂撻梼鑸殿唽婢跺秶鏁?Node 20閵?
+# Docker 閹风柉绀夋导姘潔瀵偓鏉烆垶鎽奸幒銉礉閸ョ姵顒?npm / npx 閸︺劏绻栭柌灞惧瘻閸樼喕鐭惧鍕櫢瀵ゆ亽鈧?
 COPY --from=frontend-builder /usr/local/bin/node /usr/local/bin/node
 COPY --from=frontend-builder /usr/local/lib/node_modules /usr/local/lib/node_modules
 RUN ln -sf ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
@@ -98,7 +103,7 @@ COPY --from=ghcr.io/astral-sh/uv:0.7 /uv /uvx /bin/
 
 WORKDIR /app
 
-# 仅改源码时可复用此层缓存（用 uv pip 安装，避免 uv.lock 冻结冲突）
+# 娴犲懏鏁煎┃鎰垳閺冭泛褰叉径宥囨暏濮濄倕鐪扮紓鎾崇摠閿涘牏鏁?uv pip 鐎瑰顥婇敍宀勪缉閸?uv.lock 閸愯崵绮ㄩ崘鑼崐閿?
 COPY pyproject.toml README.md LICENSE ./
 COPY vendor/wheels/ ./vendor/wheels/
 COPY src/ ./src/
@@ -108,14 +113,13 @@ COPY deploy/docker/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 COPY deploy/docker/bake-desktop.sh /usr/local/bin/bake-desktop.sh
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh /usr/local/bin/bake-desktop.sh
 
-# 安装项目与附加组件。full 含桌面、本地向量和 OCR，由后面的 bake-desktop.sh 装入
-# 桌面但不会启动。lite 只留 browser extra。UV_INDEX_URL 首选阿里云镜像加速；
-# UV_DEFAULT_INDEX 保留 PyPI 作为兜底。
-# pynput 在 import 时会连接 X。full 的无头构建只确认包已安装，不加载后端。
+# 鐎瑰顥婃い鍦窗娑撳酣妾崝鐘电矋娴犺翰鈧咖ull 閸氼偅顢戦棃顫偓浣规拱閸︽澘鎮滈柌蹇撴嫲 OCR閿涘瞼鏁遍崥搴ㄦ桨閻?bake-desktop.sh 鐟佸懎鍙?
+# 濡楀矂娼版担鍡曠瑝娴兼艾鎯庨崝銊ｂ偓淇礽te 閸欘亞鏆€ browser extra閵嗕繃V_INDEX_URL 妫ｆ牠鈧妯嬮柌灞肩隘闂€婊冨剼閸旂娀鈧噦绱?
+# UV_DEFAULT_INDEX 娣囨繄鏆€ PyPI 娴ｆ粈璐熼崗婊冪俺閵?
+# pynput 閸?import 閺冩湹绱版潻鐐村复 X閵嗕咖ull 閻ㄥ嫭妫ゆ径瀛樼€鍝勫涧绾喛顓婚崠鍛嚒鐎瑰顥婇敍灞肩瑝閸旂姾娴囬崥搴ｎ伂閵?
 ARG OCTOP_IMAGE_VARIANT=full
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv venv /app/.venv \
-    && uv pip install --python /app/.venv --no-deps vendor/wheels/*.whl \
     && UV_DEFAULT_INDEX=https://pypi.org/simple \
        UV_INDEX_URL=https://mirrors.aliyun.com/pypi/simple \
        UV_INSECURE_HOST=mirrors.aliyun.com \
@@ -137,7 +141,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     && apt-get purge -y --auto-remove build-essential \
     && rm -rf /var/lib/apt/lists/* /tmp/*
 
-# full 只装桌面包，不启动 Xvnc。lite 写明未捆绑桌面和浏览器。
+# full 閸欘亣顥婂宀勬桨閸栧拑绱濇稉宥呮儙閸?Xvnc閵嗕康ite 閸愭瑦妲戦張顏呭磱缂佹垶顢戦棃銏犳嫲濞村繗顫嶉崳銊ｂ偓?
 ARG OCTOP_IMAGE_VARIANT=full
 RUN if [ "$OCTOP_IMAGE_VARIANT" = "lite" ]; then \
       mkdir -p /etc/octop \

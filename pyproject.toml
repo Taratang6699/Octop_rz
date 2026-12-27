@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "octop"
-version = "1.0.3b12"
+version = "1.0.3"
 description = "Smarter self-hosted AI assistant for multiple users and agents, built on octop-harness"
 readme = "README.md"
 license = { text = "MIT" }
@@ -21,10 +21,10 @@ dependencies = [
     "apscheduler>=3.10,<4",
     "argon2-cffi>=23.1",
     "pyjwt>=2.8",
-    "octop-harness[all,cubesandbox-native,remote-backends]==1.0.15+tis.3",
-    "octop-memory>=1.0.8",
+    "octop-harness[all,cubesandbox-native,e2b-compat,remote-backends]==1.0.17+rz.1",
+    "octop-memory==1.0.9",
     "lark-oapi>=1.7.3",
-    "octop-gateway>=1.0.7",
+    "octop-gateway==1.0.8",
     "cryptography>=41",
     "aiohttp>=3.10",
     # The socks extra pulls in socksio. Without it httpx raises ImportError as
@@ -35,13 +35,13 @@ dependencies = [
     "segno>=1.6",
     "websockets>=13.0",
     # websockets raises "python-socks is required to use a SOCKS proxy" when
-    # the host has a SOCKS proxy env and this package is absent — the browser
+    # the host has a SOCKS proxy env and this package is absent 閳?the browser
     # host's CDP connection then fails to attach.
     "python-socks>=2.4",
     "acme>=5.6.0",
     "josepy>=2.2.0",
     "boto3>=1.40.61,<1.40.62",
-    "octop-browser>=1.0.1",
+    "octop-browser==1.0.1",
     "playwright>=1.40",
     "psycopg[binary]>=3.2",
     "langgraph-checkpoint-postgres>=2.0",
@@ -56,13 +56,15 @@ dependencies = [
     "xlrd>=2.0.1",
     "ldap3>=2.9.1",
     "firecrawl-anydoc>=0.2.4",
+    "beautifulsoup4>=4.12",
+    "markdownify>=1.2.0",
     "tencentcloud-sdk-python>=3.1.166",
     "pyotp>=2.10.0",
     "webauthn>=3.0.1",
 ]
 
 [project.optional-dependencies]
-# PEP 621 extras — kept so `pip install -e ".[dev]"` keeps working for
+# PEP 621 extras 閳?kept so `pip install -e ".[dev]"` keeps working for
 # legacy / CI flows. `uv sync` reads `[dependency-groups].dev` below.
 dev = [
     "pytest>=8.0",
@@ -94,7 +96,7 @@ knowledge-ocr = [
 ]
 
 [dependency-groups]
-# PEP 735 dev group — installed by default on `uv sync`. Mirrors the
+# PEP 735 dev group 閳?installed by default on `uv sync`. Mirrors the
 # `[project.optional-dependencies].dev` list above.
 dev = [
     "pytest>=8.0",
@@ -111,9 +113,6 @@ dev = [
 
 [project.scripts]
 octop = "octop.cli.main:cli"
-
-[tool.uv.sources]
-octop-harness = { path = "vendor/wheels/octop_harness-1.0.15+tis.3-py3-none-any.whl" }
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/octop"]
@@ -132,10 +131,17 @@ include = [
     "src/octop/infra/agents/subagents/library/**/*",
     "src/octop/infra/agents/subagents/divisions.json",
     "src/octop/infra/control/desktop/scripts/**/*",
+    "src/octop/infra/agents/builtin_skills/**/*",
 ]
 artifacts = [
     "src/octop/dashboard/**/*",
 ]
+
+[tool.uv.sources]
+octop-harness = { path = 'vendor/wheels/octop_harness-1.0.17+rz.1-py3-none-any.whl' }
+octop-memory = { path = 'vendor/wheels/octop_memory-1.0.9-py3-none-any.whl' }
+octop-gateway = { path = 'vendor/wheels/octop_gateway-1.0.8-py3-none-any.whl' }
+octop-browser = { path = 'vendor/wheels/octop_browser-1.0.1-py3-none-any.whl' }
 
 [tool.ruff]
 line-length = 100
@@ -235,4 +241,3 @@ markers = [
 filterwarnings = [
     "ignore::starlette.exceptions.StarletteDeprecationWarning",
 ]
-

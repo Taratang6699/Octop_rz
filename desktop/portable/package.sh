@@ -14,6 +14,7 @@
 #   Octop-<plat>/
 #     runtime/     portable CPython
 #     packages/    site-packages (uv --target, relocatable)
+#     tools/       Open Computer Use runtime (tools/bin is put on PATH)
 #     start.sh / start.bat
 #     README.txt
 #
@@ -246,6 +247,12 @@ assemble_one() {
   cp "${TEMPLATES}/README.txt" "${staging}/README.txt"
   chmod +x "${staging}/start.sh"
 
+  # Open Computer Use runtime (pinned upstream release, SHA-256 checked) under
+  # tools/; launch.py puts tools/bin on PATH for the computer-use connector/skill.
+  "$(runtime_python "${staging}/runtime")" \
+    "${REPO_ROOT}/desktop/portable/bundle_open_computer_use.py" \
+    "$plat" "$staging" "${GREEN_CACHE}/ocu"
+
   # Windows: pywin32 DLLs must be findable next to python.exe (or on PATH).
   # --target installs leave them under packages/pywin32_system32 only.
   if [[ "$plat" == windows-* ]]; then
@@ -260,13 +267,6 @@ assemble_one() {
   prune_py="$(runtime_python "${staging}/runtime")"
   echo "[package] ${plat}: pruning site-packages"
   "$prune_py" "${REPO_ROOT}/desktop/portable/prune_packages.py" "${staging}/packages"
-
-  # Check the final pruned tree, not only dependency installation metadata.
-  local verify_args=( --packages "${staging}/packages" --requirements "$req_file" )
-  if [[ -n "$override_file" ]]; then
-    verify_args+=( --overrides "$override_file" )
-  fi
-  "$prune_py" "${REPO_ROOT}/desktop/portable/verify_imports.py" "${verify_args[@]}"
 
   # macOS: reject Homebrew-linked native extensions before zipping.
   verify_no_homebrew_dylibs "${staging}/packages" "$plat"

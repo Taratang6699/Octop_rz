@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { useTheme } from "../../context/ThemeContext";
-import { publicUrl } from "../../utils/publicUrl";
+import { useBranding, wordmark } from "../../context/branding";
 import OctopSpinner from "../OctopSpinner";
 import styles from "./BrandLoading.module.less";
 
@@ -20,10 +20,8 @@ interface BrandLoadingProps {
 export default function BrandLoading({ label, viewport }: BrandLoadingProps) {
   const { t } = useTranslation();
   const { mode } = useTheme();
-  const logoSrc =
-    mode === "dark"
-      ? publicUrl("logo_horizontal_white.png")
-      : publicUrl("logo_horizontal_dark.png");
+  const branding = useBranding();
+  const logoSrc = wordmark(branding, mode === "dark");
 
   return (
     <div
@@ -32,7 +30,7 @@ export default function BrandLoading({ label, viewport }: BrandLoadingProps) {
       aria-live="polite"
     >
       <div className={styles.stack}>
-        <img className={styles.logo} src={logoSrc} alt="融智" height={72} />
+        <img className={styles.logo} src={logoSrc} alt="Octop" height={72} />
         <p className={styles.status}>
           <OctopSpinner />
           <span>{label ?? t("common.loading")}</span>

@@ -5,7 +5,6 @@ import {
   useCallback,
   useEffect,
   type ReactNode,
-  type SyntheticEvent,
 } from "react";
 import {
   Drawer,
@@ -26,6 +25,8 @@ import {
   ChevronUp,
   Settings,
   Palette,
+  CircleHelp,
+  Github,
   KeyRound,
   ShieldCheck,
   SlidersHorizontal,
@@ -44,7 +45,6 @@ import { apiErrorMessage } from "../utils/apiError";
 import { isSsoPopupMessage, openSsoPopup } from "../utils/ssoPopup";
 import { useUserRole } from "../hooks/useUserRole";
 import { useIsMobile } from "../hooks/useIsMobile";
-import AppVersionBadge from "./AppVersionBadge";
 import ThemeSwitcher from "./ThemeSwitcher";
 
 const PaletteSwitcher = lazy(() => import("./PaletteSwitcher"));
@@ -58,10 +58,12 @@ import {
   ProfileAvatar,
   ProfileAvatarPicker,
 } from "../pages/Admin/Users/ProfileAvatar";
+import { GITHUB_URL } from "../utils/projectUrl";
 import styles from "./AvatarDropdown.module.less";
 
 const AccountSecurityDrawer = lazy(() => import("./AccountSecurityDrawer"));
 
+const HELP_FEEDBACK_URL = "https://octop.cloud";
 const APP_OAUTH_KINDS = new Set(["feishu", "dingtalk", "wecom"]);
 
 function oauthProviderIcon(kind: string): ReactNode {
@@ -342,6 +344,17 @@ export default function AvatarDropdown({
         <ThemeSwitcher compact />
       </div>
 
+      <a
+        className={styles.menuItem}
+        href={HELP_FEEDBACK_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => setMenuOpen(false)}
+      >
+        <CircleHelp size={16} strokeWidth={1.8} />
+        <span>{t("account.helpFeedback")}</span>
+      </a>
+
       {onOpenOnboarding ? (
         <button
           type="button"
@@ -352,6 +365,17 @@ export default function AvatarDropdown({
           <span>{t("account.onboarding")}</span>
         </button>
       ) : null}
+
+      <a
+        className={styles.menuItem}
+        href={GITHUB_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => setMenuOpen(false)}
+      >
+        <Github size={16} strokeWidth={1.8} />
+        <span>{t("account.projectUrl")}</span>
+      </a>
 
       {onCustomizeNav ? (
         <button
@@ -373,6 +397,7 @@ export default function AvatarDropdown({
         <ShieldCheck size={16} strokeWidth={1.8} />
         <span>{t("account.security")}</span>
       </button>
+
 
       <Divider className={styles.menuDivider} />
 
@@ -666,10 +691,6 @@ export default function AvatarDropdown({
     </div>
   );
 
-  const stopUpgradeEvent = (event: SyntheticEvent) => {
-    event.stopPropagation();
-  };
-
   return (
     <>
       <div
@@ -691,19 +712,7 @@ export default function AvatarDropdown({
         >
           {triggerButton}
         </Popover>
-        {placement === "sidebar" ? (
-          <div
-            className={cx(
-              styles.accountUpgrade,
-              compact && styles.accountUpgradeCompact,
-            )}
-            onClick={stopUpgradeEvent}
-            onMouseDown={stopUpgradeEvent}
-            onPointerDown={stopUpgradeEvent}
-          >
-            <AppVersionBadge isMobile={isMobile} />
-          </div>
-        ) : null}
+
       </div>
 
       <Drawer

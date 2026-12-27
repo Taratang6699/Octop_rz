@@ -1,24 +1,27 @@
 import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Globe, TerminalSquare } from "lucide-react";
+import { Globe, Server, TerminalSquare } from "lucide-react";
 import PageShell from "../../../layouts/PageShell";
 import { usePathTabs } from "../../../hooks/usePathTabs";
 import { useCurrentUser } from "../../../hooks/useCurrentUser";
 import { userCan } from "../../../utils/permissions";
 import TerminalPage from "../Terminal";
 import RemoteBrowserPage from "../RemoteBrowser";
+import CloudHostsPage from "../CloudHosts";
 import styles from "./index.module.less";
 
-export type WorkbenchTab = "terminal" | "browser";
+export type WorkbenchTab = "terminal" | "browser" | "cloud";
 
 const WORKBENCH_TABS = [
   "browser",
   "terminal",
+  "cloud",
 ] as const satisfies readonly WorkbenchTab[];
 
 const TAB_ICONS = {
   browser: Globe,
   terminal: TerminalSquare,
+  cloud: Server,
 } as const;
 
 interface WorkbenchPageProps {
@@ -36,7 +39,9 @@ export default function WorkbenchPage({
     [user],
   );
   const defaultTab: WorkbenchTab =
-    WORKBENCH_TABS.find((tab) => userCan(user, tab)) ?? "browser";
+    (["browser", "terminal", "cloud"] as const).find((tab) =>
+      userCan(user, tab),
+    ) ?? "browser";
 
   const { activeTab, handleTabChange, isMounted } = usePathTabs({
     basePath: "/workbench",
@@ -94,6 +99,15 @@ export default function WorkbenchPage({
             aria-hidden={activeTab !== "terminal"}
           >
             <TerminalPage embedded isVisible={terminalVisible} />
+          </div>
+        )}
+        {isMounted("cloud") && (
+          <div
+            className={styles.panel}
+            style={{ display: activeTab === "cloud" ? "flex" : "none" }}
+            aria-hidden={activeTab !== "cloud"}
+          >
+            <CloudHostsPage isVisible={isVisible && activeTab === "cloud"} />
           </div>
         )}
       </div>

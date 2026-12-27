@@ -2,12 +2,8 @@
 
 from __future__ import annotations
 
-from hashlib import sha256
 from pathlib import Path
 from typing import Any
-
-# Only upgrade the unmodified packaged assistant; preserve user edits.
-_LEGACY_ASSISTANT_SHA256 = "da4c0c743f0e9177625a68d167d7fae3eb5472205d92181a83e7a01c081b311f"
 
 
 def supplements_dir() -> Path:
@@ -45,19 +41,13 @@ async def install_supplements(workspace: Any) -> None:
     """Copy each packaged skill into ``skills/<slug>/`` once.
 
     BackendWorkspace remaps that path under ``.octop/skills/`` for new agents.
-    Existing skills are preserved, except the known unmodified legacy assistant.
-    Its product copy is upgraded without overwriting user-customized skills.
+    An existing ``SKILL.md`` is left unchanged.
     """
     pairs: list[tuple[str, bytes]] = []
     for skill in supplement_paths():
         dest = f"skills/{skill.parent.name}/SKILL.md"
         if await workspace.aexists(dest):
-            if skill.parent.name != "octop-assistant":
-                continue
-            current = await workspace.adownload_bytes(dest)
-            normalized = current.replace(b"\r\n", b"\n")
-            if sha256(normalized).hexdigest() != _LEGACY_ASSISTANT_SHA256:
-                continue
+            continue
         pairs.extend(_skill_files(skill))
     if pairs:
         await workspace.aupload_many(pairs)

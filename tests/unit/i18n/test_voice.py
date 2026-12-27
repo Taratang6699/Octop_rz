@@ -39,12 +39,12 @@ def test_tencent_api_language_header() -> None:
 
 
 def test_realtime_error_codes_are_localized() -> None:
-    assert realtime_error_message(4003, "zh") == "当前腾讯云账号尚未开通实时语音识别服务。"
+    assert realtime_error_message(4003, "zh") == "当前融智账号尚未开通实时语音识别服务。"
     assert realtime_error_message(4004, "en") == (
-        "The Tencent Cloud realtime speech recognition resource pack is exhausted."
+        "The Rongzhi realtime speech recognition resource pack is exhausted."
     )
     # 5001 / 5002 是同一个偶发故障文案
-    assert realtime_error_message(5002, "zh") == "腾讯云服务暂时不可用，请重试。"
+    assert realtime_error_message(5002, "zh") == "融智服务暂时不可用，请重试。"
 
 
 def test_unknown_realtime_code_falls_back() -> None:

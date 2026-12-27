@@ -10,7 +10,6 @@ import {
   Space,
   Spin,
   Tag,
-  Tooltip,
 } from "antd";
 
 import {
@@ -703,6 +702,20 @@ export default function DesktopPanel({
           )}
         </p>
       </div>
+
+      {isStreaming ? (
+        <Button
+          block
+          danger
+          icon={<Unplug size={14} />}
+          onClick={() => {
+            closeControlsDrawer();
+            handleDisconnect();
+          }}
+        >
+          {t("remoteDesktop.disconnect", "断开")}
+        </Button>
+      ) : null}
     </div>
   );
 
@@ -1014,7 +1027,7 @@ export default function DesktopPanel({
   const pageTitle = t("nav.remoteDesktop", "远程桌面");
   const pageSubtitle = t(
     "pageShell.desktop.subtitle",
-    "查看并操控 融智 主机操作系统桌面，远程完成桌面操作",
+    "查看并操控 Octop 主机操作系统桌面，远程完成桌面操作",
   );
   const setupMascot = <OctopEmptyMascot />;
 
@@ -1037,22 +1050,6 @@ export default function DesktopPanel({
   if (!canDesktop) {
     return <ForbiddenPage />;
   }
-
-  const headerActions = isStreaming ? (
-    <Space size={8} wrap>
-      <Tooltip title={t("remoteDesktop.disconnect", "断开")}>
-        <Button
-          size={isMobile ? "small" : "middle"}
-          danger
-          icon={<Unplug size={14} />}
-          onClick={handleDisconnect}
-          aria-label={t("remoteDesktop.disconnect", "断开")}
-        >
-          {!isMobile && t("remoteDesktop.disconnect", "断开")}
-        </Button>
-      </Tooltip>
-    </Space>
-  ) : undefined;
 
   const checkGuideAction = needsMacPermissions
     ? {
@@ -1122,9 +1119,6 @@ export default function DesktopPanel({
       </Modal>
 
       <div className={styles.remoteDesktopPage}>
-        {embedded && headerActions ? (
-          <div className={styles.embeddedActions}>{headerActions}</div>
-        ) : null}
         {needsMacPermissions && !showStream && (
           <Alert
             type="warning"
@@ -1183,7 +1177,7 @@ export default function DesktopPanel({
                         "remoteDesktop.macPermissionsTitle",
                         "需要 macOS 系统权限",
                       )
-                    : t("remoteDesktop.subtitle", "控制 融智 主机操作系统桌面")
+                    : t("remoteDesktop.subtitle", "控制 Octop 主机操作系统桌面")
                 }
                 description={
                   envReady
@@ -1384,12 +1378,7 @@ export default function DesktopPanel({
   }
 
   return (
-    <PageShell
-      title={pageTitle}
-      subtitle={pageSubtitle}
-      fill
-      actions={headerActions}
-    >
+    <PageShell title={pageTitle} subtitle={pageSubtitle} fill>
       {pageBody}
     </PageShell>
   );

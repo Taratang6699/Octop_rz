@@ -40,7 +40,7 @@ import styles from "./index.module.less";
 
 export type PanelMode = "hidden" | "bottom" | "right" | "popup";
 
-const DEFAULT_URL = "https://cloud.tencent.com";
+const DEFAULT_URL = "https://www.baidu.com";
 
 interface BrowserWorkspaceProps {
   /** Harness profile for the current user. Server enforces the same mapping. */
@@ -69,7 +69,7 @@ const BrowserWorkspace: React.FC<BrowserWorkspaceProps> = ({
   bridgeConnectionId = null,
 }) => {
   const { t } = useTranslation();
-  // Viewport defaults to a fixed 1280×800 — suitable when the view is small
+  // Viewport defaults to a fixed 1280脳800 鈥?suitable when the view is small
   // and ``auto`` would render most desktop sites too small to read.
   const {
     mode: vpMode,
@@ -111,7 +111,7 @@ const BrowserWorkspace: React.FC<BrowserWorkspaceProps> = ({
 
   // Shared stream controller: measure container, resolve viewport, open the
   // WebSocket, and paint frames onto the BrowserViewer canvas. The chat panel
-  // defaults to a fixed 1440×900 canvas (the pane is too small for ``auto``).
+  // defaults to a fixed 1440脳900 canvas (the pane is too small for ``auto``).
   const { startStream } = useBrowserViewController({
     containerRef: canvasContainerRef,
     viewerRef,
@@ -125,7 +125,7 @@ const BrowserWorkspace: React.FC<BrowserWorkspaceProps> = ({
   // Connect on mount and whenever the attached session or viewport mode
   // changes. The caller controls visibility by mounting/unmounting.
   useEffect(() => {
-    // Use empty string to "attach without navigating" — the backend's
+    // Use empty string to "attach without navigating" 鈥?the backend's
     // BrowserStreamSession will pick whichever tab the agent has open.
     startStream(sessionId ?? "", "");
     return () => {
@@ -134,7 +134,7 @@ const BrowserWorkspace: React.FC<BrowserWorkspaceProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sessionId, vpMode, bridgeConnectionId]);
 
-  // Keep the URL bar in sync with the active tab — but never stomp while typing.
+  // Keep the URL bar in sync with the active tab 鈥?but never stomp while typing.
   useEffect(() => {
     if (urlEditingRef.current) return;
     const target = deriveActiveTabUrl(tabs);
@@ -231,7 +231,7 @@ const BrowserWorkspace: React.FC<BrowserWorkspaceProps> = ({
     stateLabel === "awaiting_user_auth" || stateLabel === "authenticating";
 
   // -------------------------------------------------------------------------
-  // Top URL bar — "Go" button so the user can navigate the agent's browser.
+  // Top URL bar 鈥?"Go" button so the user can navigate the agent's browser.
   // -------------------------------------------------------------------------
   const handleNavigate = useCallback(() => {
     const target = normalizeUrl(url);
@@ -335,7 +335,7 @@ const BrowserWorkspace: React.FC<BrowserWorkspaceProps> = ({
             className={styles.authBannerClose}
             onClick={() => setAuthAlert(null)}
           >
-            ×
+            脳
           </button>
         </div>
       )}
@@ -374,7 +374,7 @@ const BrowserWorkspace: React.FC<BrowserWorkspaceProps> = ({
         />
       </div>
 
-      {/* Footer — control / stream / resolution, then handoff actions */}
+      {/* Footer 鈥?control / stream / resolution, then handoff actions */}
       <div className={styles.footer}>
         {hasSession ? (
           <>

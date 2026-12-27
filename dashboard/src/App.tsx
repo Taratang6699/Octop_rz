@@ -15,7 +15,6 @@ import { routerBasename } from "./utils/publicUrl";
 import { useTranslation } from "react-i18next";
 import AuthGuard from "./components/AuthGuard";
 import BrandLoading from "./components/BrandLoading";
-import PwaUpdatePrompt from "./components/PwaUpdatePrompt";
 import DesktopWindowDragBand from "./components/DesktopWindowDragBand";
 import WindowsAppMenu from "./components/WindowsAppMenu";
 import OctopSpinner from "./components/OctopSpinner";
@@ -23,6 +22,7 @@ import { AntdAppProvider } from "./components/AntdAppProvider";
 import { popupLayer } from "./utils/overlayLayers";
 import GlobalErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider, useTheme } from "./context/ThemeContext";
+import { useBranding } from "./context/branding";
 import { AgentProvider } from "./context/AgentContext";
 import { LayoutModeProvider } from "./context/LayoutModeContext";
 import { VoiceOutputProvider } from "./context/VoiceOutputContext";
@@ -74,10 +74,10 @@ function ThemedApp() {
     };
   }, [isZh]);
 
-  // Set document title based on current language
+  const pageTitle = useBranding().page_title || t("app.pageTitle");
   useEffect(() => {
-    document.title = t("app.pageTitle");
-  }, [t]);
+    document.title = pageTitle;
+  }, [pageTitle]);
 
   const themeConfig = useMemo(() => {
     // Black primary derives controlOutline ≈ rgba(0,0,0,0.75) at 2px, which reads as
@@ -206,6 +206,10 @@ function ThemedApp() {
               fontSize: 13,
               marginXS: 4,
               marginSM: 10,
+              colorInfoBg: "#f5f8ff",
+              colorInfoBorder: "rgba(59, 130, 246, 0.22)",
+              colorWarningBg: "#fffbeb",
+              colorWarningBorder: "rgba(245, 158, 11, 0.28)",
             },
             Button: {
               colorPrimary: "#000000",
@@ -230,12 +234,12 @@ function ThemedApp() {
       prefixCls="octop"
       locale={antdLocale}
       empty={EMPTY_CONFIG}
+      button={{ autoInsertSpace: false }}
       getPopupContainer={popupLayer}
       spin={{ indicator: <OctopSpinner /> }}
     >
       <AntdAppProvider>
         <DesktopChromeProvider value={desktopChrome}>
-          <PwaUpdatePrompt />
           {/* Login, setup and invite sit outside MainLayout, so the drag
               strip has to live above the router, not only inside the shell. */}
           <DesktopWindowDragBand />

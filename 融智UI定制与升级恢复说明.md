@@ -14,7 +14,7 @@
 | 专家 → 我的专家 | 隐藏筛选栏中的“云端”；隐藏工具栏和空状态中的“添加云端专家”按钮 | `dashboard/src/pages/Experts/index.tsx` |
 | 专家 → 我的团队 | 隐藏筛选栏中的“云端” | `dashboard/src/pages/Experts/index.tsx` |
 | 左侧菜单中的云端协同 | 移除“云端协同”菜单入口，包括用户自定义分组、折叠菜单使用的菜单数据源 | `dashboard/src/layouts/sidebarNav.tsx` |
-| 环境 → 工作台 → 浏览器 | 默认地址由 `https://cloud.tencent.com` 改为 `http://itsd.sunac.com.cn/admin/index.do` | `dashboard/src/pages/Control/RemoteBrowser/index.tsx` |
+| 环境 → 工作台 → 浏览器 | 默认地址为 `https://www.baidu.com` | `dashboard/src/pages/Control/RemoteBrowser/index.tsx` |
 | 环境 → 工作台 | 隐藏“云服务器”Tab 及对应面板，仅保留“浏览器”“终端” | `dashboard/src/pages/Control/Workbench/index.tsx` |
 | 管理 → 应用设置 | 隐藏“应用更新”Tab 及对应页面内容 | `dashboard/src/pages/Settings/AdvancedSettings/index.tsx` |
 | 左下角用户/管理员弹出菜单 | 隐藏“帮助与反馈”“项目地址”“检查更新” | `dashboard/src/components/AvatarDropdown.tsx` |
@@ -99,12 +99,12 @@ new Set(SIDEBAR_NAV_KEYS.filter((key) => key !== "bridge"))
 文件：`dashboard/src/pages/Control/RemoteBrowser/index.tsx`。
 
 ```ts
-const DEFAULT_START_URL = "http://itsd.sunac.com.cn/admin/index.do";
+const DEFAULT_START_URL = "https://www.baidu.com";
 ```
 
 该常量用于地址栏初始值及启动浏览器流时的默认地址。工作台通过 `RemoteBrowserPage` 显示浏览器，所以应修改这里。
 
-另一个组件 `dashboard/src/components/BrowserWorkspace/index.tsx` 仍有 `DEFAULT_URL = "https://cloud.tencent.com"`；本轮没有修改它。不要为了恢复工作台定制而全仓替换腾讯云域名，以免影响认证、模型接口、文档地址或其他浏览器入口。
+另一个组件 `dashboard/src/components/BrowserWorkspace/index.tsx` 的默认地址也设置为 `https://www.baidu.com`。仅改动浏览器默认入口，保留服务商 API、登录入口和其他真实服务地址。
 
 现有已打开的远端浏览器会话可能继续显示原页面；默认地址修改不代表强制导航所有现有会话。
 
@@ -231,6 +231,29 @@ git diff --check
 - 专家页“我的专家”“我的团队”无云端筛选；空列表和已有专家列表都无“添加云端专家”。
 - 普通用户和管理员的侧栏均无云端协同；检查展开、折叠、移动端及旧自定义导航分组。
 - 工作台只显示浏览器和终端；用旧 `/workbench/cloud` 地址或旧标签记忆进入时也不显示云服务器。
-- 工作台新浏览器默认地址为 `http://itsd.sunac.com.cn/admin/index.do`。
+- 工作台新浏览器默认地址为 `https://www.baidu.com`。
 - 应用设置无应用更新标签；旧更新链接不会显示更新页面。
 - 用户及管理员弹出菜单都无帮助与反馈、项目地址和检查更新；账号设置和退出登录仍可使用。
+
+
+## 9. 2026-12-26 官方升级后的 UI 定制
+
+本节对应官方 Octop `ba107b3`，记录本次覆盖升级后重新应用的展示定制。升级时按下列文件和搜索词恢复，不要批量替换技术标识。
+
+| 页面位置 | 修改结果 | 文件 |
+| --- | --- | --- |
+| 环境侧栏 | 隐藏“智能体协作”菜单项，保留 `/acp` 路由和权限定义 | `dashboard/src/layouts/sidebarNav.tsx` |
+| 对话页右侧浮动工具 | 隐藏“安装为桌面应用”和“打开终端”两个图标；其它浮动工具及工作台终端能力保留 | `dashboard/src/pages/Chat/index.tsx` |
+| 环境变量 Tab | 只显示环境变量说明，隐藏腾讯云密钥提示与“前往获取”链接 | `dashboard/src/pages/Settings/Environments/components/PageHeader.tsx` |
+| 应用设置 | 隐藏“检查更新”Tab 和更新配置面板 | `dashboard/src/pages/Settings/AdvancedSettings/index.tsx` |
+| 全站版本提示 | 隐藏 PWA 新版本弹窗、侧栏新版本徽标、页头/账户菜单版本入口 | `dashboard/src/App.tsx`、`dashboard/src/layouts/Sidebar.tsx`、`dashboard/src/layouts/SidebarCollapsedIconNav.tsx`、`dashboard/src/layouts/Header.tsx`、`dashboard/src/components/AvatarDropdown.tsx` |
+| 工作台浏览器 | 默认打开百度 `https://www.baidu.com` | `dashboard/src/pages/Control/RemoteBrowser/index.tsx`、`dashboard/src/components/BrowserWorkspace/index.tsx` |
+
+恢复“智能体协作”菜单时，在 `sidebarNav.tsx` 的 `buildNavSections()` 中定位 `key: "acp"`；恢复对话浮动工具时，在 `Chat/index.tsx` 搜索 `PwaInstallPrompt` 和 `toggleTerminalPanel`。环境变量提示由 `PageHeader` 的 `TabPanelHeader.description` 控制。更新界面可从 Advanced Settings 的 `TABS`、`PwaUpdatePrompt`、`SidebarCollapsedIconNav` 搜索恢复。
+
+此次只隐藏前端入口和提示。升级 API、后台更新能力、PWA/桌面安装机制、终端路由和 ACP 功能仍保留。品牌文案修改见《融智品牌修改说明.md》。
+
+
+## 品牌文案范围
+
+面向用户显示的产品名和提示词统一使用“融智”。升级恢复时只处理 UI 文案、ACP 客户端标题、内置技能作者名和产品身份提示词。`octop-*` 包名、`octop_*` Python 模块、`metadata.octop` 配置键、MCP/HTTP 字段、Tencent 云服务商名称、TencentOS 等系统名称及真实服务 URL 均按技术身份保留。

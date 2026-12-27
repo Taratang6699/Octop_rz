@@ -5,6 +5,7 @@ export type ConnectorCategory =
   | "knowledge"
   | "travel"
   | "productivity"
+  | "calendar"
   | "media"
   | "professional"
   | "self_hosted";
@@ -159,7 +160,6 @@ export interface CustomMcpOAuthClient {
 }
 
 export interface CustomMcpServerSpec {
-  session_mode?: "stateless" | "persistent";
   transport: CustomMcpTransport;
   url?: string;
   headers?: Record<string, string>;

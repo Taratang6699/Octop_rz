@@ -1,7 +1,7 @@
 {
   "upstream": "https://github.com/TencentCloud/octop-harness",
-  "base_commit": "babbe2f6ae561a49314e8929995f49ec5df17363",
-  "version": "1.0.15+tis.3",
-  "wheel_sha256": "c2ec545e3be64fc76495c3fffe7fe6c01d5db128b4ce0dd674a3e9fb7832922e",
-  "fork_commit": "88543c0ab6351cc8f239f1716bedcd60aff9e42f"
+  "base_commit": "d4004a9e1a7173bdea1894b54fc7341cee5df5d4",
+  "version": "1.0.17+rz.1",
+  "wheel_sha256": "715ea94229d627681bff9d3312bdfd2304a4833f0e278e01808f4e8b05d1f100",
+  "fork_commit": "pending-local-commit"
 }

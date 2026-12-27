@@ -2,3 +2,7 @@
 !.gitignore
 !octop_harness-1.0.14+tis.1-py3-none-any.whl
 !octop_harness-1.0.15+tis.3-py3-none-any.whl
+!octop_harness-1.0.17+rz.1-py3-none-any.whl
+!octop_memory-1.0.9-py3-none-any.whl
+!octop_gateway-1.0.8-py3-none-any.whl
+!octop_browser-1.0.1-py3-none-any.whl
