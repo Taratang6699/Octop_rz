@@ -51,8 +51,8 @@ export function applyBranding(view: Branding) {
     'link[rel="manifest"]',
   );
   if (icon) {
-    icon.type = view.mark ? "image/png" : "image/svg+xml";
-    icon.href = brandMark() ?? publicUrl("favico.svg");
+    icon.type = "image/png";
+    icon.href = brandMark() ?? publicUrl("favico.png");
   }
   if (apple)
     apple.href = view.mark

@@ -132,7 +132,7 @@ it("switches the wordmarks, both channel images and install links, then restores
   expect(CHANNEL_ICONS.dashboard).toBe(original);
   expect(document.querySelector('link[rel="icon"]')).toHaveAttribute(
     "href",
-    "/favico.svg",
+    "/favico.png",
   );
 });
 
@@ -239,7 +239,7 @@ it("allows a single wordmark without replacing the application icon", () => {
   expect(CHANNEL_ICONS.dashboard).toBe(original);
   expect(document.querySelector('link[rel="icon"]')).toHaveAttribute(
     "href",
-    "/favico.svg",
+    "/favico.png",
   );
   expect(document.querySelector('link[rel="manifest"]')).toHaveAttribute(
     "href",

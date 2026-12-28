@@ -47,11 +47,11 @@ export const CHAT_NAV_SCOPES: readonly ChatNavScope[] = ["experts", "teams"];
 
 文件：`dashboard/src/pages/Experts/index.tsx`。
 
-“我的专家”“我的团队”共用 `locationFilterControl`，其中使用 `ResourceAudienceFilter`。删除传入的 `includeCloud` 属性即可同时隐藏两处“云端”选项：
+在 `myExpertsContent` 中单独渲染筛选器，省略 `includeCloud`。“我的团队”继续使用带 `includeCloud` 的 `locationFilterControl`。如果当前选中“云端”，进入“我的专家”时用“全部”显示和筛选。
 
 ```tsx
 <ResourceAudienceFilter
-  value={locationFilter}
+  value={expertLocationFilter}
   onChange={(value) => setLocationFilter(value as ExpertLocationFilter)}
 />
 ```
@@ -253,6 +253,14 @@ git diff --check
 
 此次只隐藏前端入口和提示。升级 API、后台更新能力、PWA/桌面安装机制、终端路由和 ACP 功能仍保留。品牌文案修改见《融智品牌修改说明.md》。
 
+
+## GitHub Star 邀请弹窗
+
+在 `dashboard/src/layouts/MainLayout/index.tsx` 移除 `useGitHubStarInvite` 的导入、调用和 `guideReadyFor` 状态。在 `dashboard/src/layouts/Sidebar.tsx` 移除仅供邀请弹窗使用的 `onGuideReady` 与 `guideDoneFor` 联动。验收时使用已完成新手引导的账号在聊天页验证「融智 帮到你了吗？」邀请不再出现。
+
+## 浏览器标签页图标
+
+`dashboard/public/favico.png` 由根目录的 `融智Logo设计 (4).jpeg` 居中裁剪并缩放至 64 × 64 像素。升级时恢复该 PNG，将 `dashboard/index.html` 的 `<link rel="icon">` 指向它，并同步 `dashboard/src/context/branding.ts` 的默认图标路径和 MIME 类型 `image/png`。实例配置了品牌标记时，浏览器优先使用配置的图片。
 
 ## 品牌文案范围
 
