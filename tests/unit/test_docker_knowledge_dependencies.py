@@ -103,4 +103,16 @@ def test_images_bake_desktop_without_starting_or_downloading_laya() -> None:
     for rel in ("deploy/docker/Dockerfile", "fnos/docker/Dockerfile"):
         text = (repo / rel).read_text(encoding="utf-8")
         assert "bake-desktop.sh" in text
-        assert "playwright install" not in text
+        if rel == "deploy/docker/Dockerfile":
+            browser_install = ".venv/bin/python -m playwright install --with-deps chromium"
+            lite_marker = 'if [ "$OCTOP_IMAGE_VARIANT" = "lite" ]; then'
+            browser_install_start = text.index(browser_install)
+            lite_start = text.rfind(lite_marker, 0, browser_install_start)
+            full_start = text.index("\n       else", lite_start)
+            assert lite_start >= 0
+            assert text.count(browser_install) == 1
+            assert lite_start < browser_install_start < full_start
+            assert "Playwright Chromium was not found" in text[lite_start:full_start]
+            assert '"desktop": false, "browser": true, "laya": false' in text
+        else:
+            assert "playwright install" not in text

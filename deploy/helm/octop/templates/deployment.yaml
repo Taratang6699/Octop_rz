@@ -31,6 +31,18 @@ spec:
                     {{- include "octop.selectorLabels" . | nindent 20 }}
                 topologyKey: kubernetes.io/hostname
       initContainers:
+        {{- if .Values.browser.enableBundled }}
+        - name: enable-bundled-browser
+          image: {{ include "octop.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command:
+            - /app/.venv/bin/python
+            - -c
+            - from pathlib import Path; from octop.infra.control.browser.bundled import confirm_browser_enabled; confirm_browser_enabled(Path("/data/.octop"))
+          volumeMounts:
+            - name: home
+              mountPath: /data/.octop
+        {{- end }}
         - name: wait-for-postgres
           image: {{ .Values.postgresql.image.repository }}:{{ .Values.postgresql.image.tag }}
           imagePullPolicy: {{ .Values.postgresql.image.pullPolicy }}

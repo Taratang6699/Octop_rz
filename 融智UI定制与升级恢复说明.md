@@ -4,6 +4,16 @@
 
 品牌 Logo、标题等既有定制另见根目录《融智品牌修改说明.md》。Harness 提示词中 `Octop` → `融智` 的修改不属于 UI，另见 `vendor/octop-harness/README.md` 和 `rongzhi-prompts.patch`。
 
+## Logo 升级恢复要求
+
+每次合并或覆盖升级后，都要从仓库根目录重新复制 Logo，避免上游构建文件覆盖融智品牌定制：
+
+- 根目录 `融智Logo设计.png` → `dashboard/public/logo_horizontal_dark.png`
+- 根目录 `融智Logo设计-白色.png` → `dashboard/public/logo_horizontal_white.png`
+- 同步复制到已构建静态目录 `src/octop/dashboard/` 下的同名文件
+
+其中 `融智Logo设计-白色.png` 是当前 UI 使用的白色主题 Logo，来源为本次定制提供的 Image #1。若重新执行前端构建或官方升级，完成构建后再次执行上述复制步骤。
+
 ## 1. 修改范围和最终效果
 
 本轮修改归本仓库 `dashboard/` 所有，仅修改前端展示和默认地址，没有修改后端功能、数据库、权限或 API。隐藏入口不等于禁用服务：例如 `/bridge` 页面、云服务器服务和更新 API 仍保留。
@@ -157,22 +167,15 @@ const DEFAULT_START_URL = "https://www.baidu.com";
 
 ## 8. 升级后恢复流程
 
-1. 备份本文及以上源码差异，再合并上游。建议把定制文件纳入自己的 Git 提交；本次未自动提交或推送。
-2. 按第 2～7 节重新定位组件和入口。上游移动文件时，可用下方关键词检索，不要依赖旧行号。
-3. 重新应用隐藏规则和默认地址，清理由删除 JSX 产生的孤立导入、回调及 Hook 依赖。
-4. 同步相关测试预期，然后执行验证与构建。
-5. 部署新构建产物；刷新浏览器，必要时更新 Service Worker 缓存。源码变更本身不会自动更新已经部署的旧静态文件。
+### Logo 恢复
 
-在项目根目录搜索（PowerShell）：
+每次升级后，从项目根目录重新复制以下两张图片，覆盖 dashboard 的横向 Logo，并同步到 `src/octop/dashboard/`：
 
-```powershell
-rg -n 'CHAT_NAV_SCOPES|includeCloud|addCloudExpert' dashboard/src
-rg -n 'nav.bridge|key: "bridge"' dashboard/src/layouts
-rg -n 'DEFAULT_START_URL|WORKBENCH_TABS|CloudHostsPage' dashboard/src/pages/Control
-rg -n 'nav.checkUpdates|UpdateConfig|account.helpFeedback|account.projectUrl|account.checkUpdates' dashboard/src
-```
+- 根目录 `融智Logo设计.png` → `dashboard/public/logo_horizontal_dark.png`
+- 根目录 `融智Logo设计-白色.png` → `dashboard/public/logo_horizontal_white.png`
 
-搜索结果中存在保留的类型、文案、测试或独立组件，并不代表入口仍显示。应沿渲染路径确认。
+重新执行前端构建或官方升级后，必须再次执行这一步。
+
 
 ## 9. 验证命令与本次结果
 

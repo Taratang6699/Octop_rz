@@ -9,6 +9,10 @@
 
 replicaCount: 2
 
+browser:
+  # Enable Chromium bundled in the Octop image for each new Pod.
+  enableBundled: false
+
 image:
   repository: ghcr.io/tencentcloud/octop
   # Empty uses Chart.appVersion. Set a published release tag. The lite image

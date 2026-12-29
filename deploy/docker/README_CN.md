@@ -85,6 +85,8 @@ Compose 可在 `deploy/docker/.env` 中配置上述变量。注意：`.env` 只�
 `:latest` 或 `OCTOP_IMAGE_VARIANT=lite`）只装 `browser`，无法使用本地 ONNX 向量和
 本地 OCR；使用精简版时请改用远程向量 / OCR 模型。
 
+融智定制的 Dockerfile 会在 lite 镜像中预装 Playwright Chromium。full 镜像沿用官方桌面安装脚本尝试安装 Chromium，安装失败时会回退到 Firefox，因此不能保证包含 Chromium。官方普通版镜像不包含浏览器；使用官方镜像时，需选择带桌面组件的 `-full` 标签，或在运行环境单独安装 Chrome / Chromium。
+
 完整版的两次依赖安装均指定这些 extras，避免最后一次 `uv sync` 将其移除。构建时会
 检查嵌入与 OCR 模块能否导入；不会下载模型权重，也不会自动开启知识库或 OCR。
 

@@ -169,6 +169,7 @@ RUN chmod +x /usr/local/bin/docker-entrypoint.sh /usr/local/bin/bake-desktop.sh
 
 # pynput 閸?import 閺冩湹绱版潻鐐村复 X閵嗕咖ull 閻ㄥ嫭妫ゆ径瀛樼€鍝勫涧绾喛顓婚崠鍛嚒鐎瑰顥婇敍灞肩瑝閸旂姾娴囬崥搴ｎ伂閵?
 ARG OCTOP_IMAGE_VARIANT=full
+ARG PLAYWRIGHT_DOWNLOAD_HOST=https://cdn.npmmirror.com/binaries/playwright
 RUN --mount=type=cache,target=/root/.cache/uv \
     if [ -n "$PIP_INDEX_URL" ]; then \
         export UV_INDEX_URL="$PIP_INDEX_URL"; \
@@ -176,6 +177,9 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     fi \
     && if [ "$OCTOP_IMAGE_VARIANT" = "lite" ]; then \
          uv sync --frozen --no-dev --extra browser \
+         && PLAYWRIGHT_DOWNLOAD_HOST="$PLAYWRIGHT_DOWNLOAD_HOST" \
+            .venv/bin/python -m playwright install --with-deps chromium \
+         && .venv/bin/python -c "import subprocess; from octop_browser.cdp.launcher import find_chrome; chrome = find_chrome(); assert chrome, 'Playwright Chromium was not found'; subprocess.run([chrome, '--version'], check=True, stdout=subprocess.DEVNULL)" \
          && .venv/bin/python -c "import octop"; \
        else \
          uv sync --frozen --no-dev \
@@ -196,7 +200,7 @@ ARG OCTOP_IMAGE_VARIANT=full
 ARG NPM_REGISTRY=
 RUN if [ "$OCTOP_IMAGE_VARIANT" = "lite" ]; then \
       mkdir -p /etc/octop \
-      && printf '%s\n' '{"desktop": false, "browser": false, "laya": false}' \
+      && printf '%s\n' '{"desktop": false, "browser": true, "laya": false}' \
         > /etc/octop/bundled-components.json; \
     else \
       bash /usr/local/bin/bake-desktop.sh; \
