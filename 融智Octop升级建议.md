@@ -62,10 +62,11 @@ helm upgrade octop ./deploy/helm/octop \
   --set image.tag=1.0.4b2-rz1 \
   --set image.pullPolicy=Never \
   --set postgresql.image.pullPolicy=Never \
-  --wait --timeout 10m
+  --wait --timeout 10m \
+  --atomic
 ```
 
-Helm 会滚动更新。新 Pod 就绪后，旧 Pod 才会退出。升级完成后检查：
+Helm 会滚动更新。新 Pod 就绪后，旧 Pod 才会退出。`--atomic` 是 Helm 的自动保护机制，升级在等待时间内失败时会自动回滚到上一个成功 revision。升级完成后检查：
 
 ```bash
 kubectl -n octop rollout status deploy/octop --timeout=10m
@@ -93,6 +94,12 @@ helm upgrade octop ./deploy/helm/octop \
 helm history octop -n octop
 helm rollback octop <REVISION> -n octop --wait --timeout 10m
 ```
+
+`helm history` 显示的 revision 是 Helm release 历史版本。选择已知正常的 revision 执行 `helm rollback`，例如旧部署记录中的 revision 16 或 17。回滚后仍需检查 Pod、镜像标签、`/acdata` 挂载和浏览器状态。
+
+如果希望手动改回指定镜像标签，使用上一节的 `helm upgrade` 命令并替换 `image.tag`。如果希望回到整套旧 chart values 和镜像组合，使用 `helm rollback`。两种方式都保留数据库 PVC 和 Secret。
+
+升级的标准骨架是唯一镜像标签、备份、`helm upgrade`、滚动切换和保留旧版本。`/acdata` hostPath 复查、离线镜像保留和浏览器启用标记复查属于当前 k3s 环境的额外运维步骤。
 
 ### 5. 何时清理旧镜像
 
