@@ -11,7 +11,7 @@
 | Octop 应用 | `Taratang6699/Octop_rz` | 本仓库提交 |
 | Harness | `Taratang6699/octop-harness_rz` | `main`, `c95c721b1521e856ec0cf75ec75c60ce4e2a2cff`, `1.0.20` |
 | Memory | `Taratang6699/octop-memory_rz` | `main`, `5dfa2d3f7db3ab9afa6679c55ade3b65567f8127`, `1.0.10` |
-| Gateway | `Taratang6699/octop-gateway_rz` | `main`, `40dd479372730c45c7dc3312e78ed9027e2d0de1`, `1.0.8` |
+| Gateway | `Taratang6699/octop-gateway_rz` | `main`, `1ee4a9f396a85c03a490ce8bdc3df13e42370eda`, `1.0.9` |
 | Browser | `Taratang6699/octop-browser_rz` | `main`, `147eca0dcf93dcec37ec5c3d39325a460706bb0f`, `1.0.1` |
 
 表中四个运行库全部来自 `Taratang6699` 的二次开发仓库，没有引用 TencentCloud 官方仓库中的包。Git 来源和固定 commit 写在 `pyproject.toml` 的 `[tool.uv.sources]`，`uv.lock` 保存可复现的完整解析结果。Dockerfile 使用 `uv sync --frozen`，构建时按锁文件安装依赖。部署服务器只需要拿到最终镜像和配置，不需要分别安装或启动这四个仓库。

@@ -27,7 +27,7 @@ dependencies = [
     "octop-harness[acp,cubesandbox-native,desktop,docker,e2b-compat,object-storage,observability,remote-backends,web-search-all]==1.0.20",
     "octop-memory==1.0.10",
     "lark-oapi>=1.7.3",
-    "octop-gateway==1.0.8",
+    "octop-gateway==1.0.9",
     "cryptography>=41",
     "aiohttp>=3.10",
     # The socks extra pulls in socksio. Without it httpx raises ImportError as
@@ -151,7 +151,7 @@ include = ["*.py", "*.pyi", "*.pyw", "*.ipynb", "**/pyproject.toml", "**/ruff.to
 [tool.uv.sources]
 octop-harness = { git = "https://github.com/Taratang6699/octop-harness_rz.git", rev = "c95c721b1521e856ec0cf75ec75c60ce4e2a2cff" }
 octop-memory = { git = "https://github.com/Taratang6699/octop-memory_rz.git", rev = "5dfa2d3f7db3ab9afa6679c55ade3b65567f8127" }
-octop-gateway = { git = "https://github.com/Taratang6699/octop-gateway_rz.git", rev = "40dd479372730c45c7dc3312e78ed9027e2d0de1" }
+octop-gateway = { git = "https://github.com/Taratang6699/octop-gateway_rz.git", rev = "1ee4a9f396a85c03a490ce8bdc3df13e42370eda" }
 octop-browser = { git = "https://github.com/Taratang6699/octop-browser_rz.git", rev = "147eca0dcf93dcec37ec5c3d39325a460706bb0f" }
 
 [tool.ruff.lint]
