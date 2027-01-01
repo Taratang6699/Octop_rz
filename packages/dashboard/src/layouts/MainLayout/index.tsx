@@ -17,7 +17,6 @@ import PageLoading from "@/components/PageLoading";
 import GlobalErrorBoundary from "@/components/ErrorBoundary";
 import { ServiceRestartProvider } from "@/context/ServiceRestartContext";
 import { BackupOperationProvider } from "@/context/BackupOperationContext";
-import { PwaAutoPrompt } from "@/components/PwaInstallPrompt";
 import GlobalSearchHost from "@/components/GlobalSearch/GlobalSearchHost";
 import {
   routeConfigs,
@@ -63,7 +62,6 @@ import { beginPointerDragSession } from "@/hooks/usePointerDragSession";
 import RequirePermission from "@/components/RequirePermission";
 import { routeNeedsPermission } from "@/utils/permissions";
 import { useLayoutMode } from "@/context/LayoutModeContext";
-import { useGitHubStarInvite } from "@/hooks/useGitHubStarInvite";
 import { useLiveControlNavigation } from "@/components/LiveControl/useLiveControlNavigation";
 import { useDashboardPushToast } from "@/hooks/useDashboardPushToast";
 import { useRailShortcuts } from "@/hooks/useRailShortcuts";
@@ -116,6 +114,7 @@ export default function MainLayout() {
     [...FULLSCREEN_PATHS].some((p) => currentPath.startsWith(p + "/")) ||
     (isMobile && MOBILE_FULLSCREEN_PATHS.has(currentPath));
   const onWorkbench = isWorkbenchPath(currentPath);
+  const isChatRoute = isChatPath(currentPath);
   // Web and desktop share one top row, not a native spacer + a page header.
   // Fullscreen keeps that layout but disables window dragging.
   const shellTopBand = isMobile ? 0 : DESKTOP_CHROME_HEIGHT;
@@ -384,15 +383,6 @@ export default function MainLayout() {
     </GlobalErrorBoundary>
   );
 
-  const isChatRoute = isChatPath(currentPath);
-  const [guideReadyFor, setGuideReadyFor] = useState<number | null>(null);
-  useGitHubStarInvite(
-    currentPath,
-    guideReadyFor,
-    isChatRoute &&
-      !(isMobile && (!collapsed || (!isProjectLayout && chatSidebarOpen))),
-  );
-
   useEffect(() => {
     document.documentElement.classList.toggle("octop-chat-open", isChatRoute);
     return () => {
@@ -402,7 +392,6 @@ export default function MainLayout() {
 
   const stageBody = (
     <>
-      <PwaAutoPrompt />
       <GlobalSearchHost isProjectLayout={isProjectLayout} />
 
       {workbenchMounted && (
@@ -549,7 +538,6 @@ export default function MainLayout() {
               }}
             >
               <Sidebar
-                onGuideReady={setGuideReadyFor}
                 selectedKey={selectedKey}
                 collapsed={collapsed}
                 onToggle={toggleCollapsed}

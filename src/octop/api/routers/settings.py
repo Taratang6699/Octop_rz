@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import asyncio
 from typing import Any, Literal
+from urllib.parse import urlparse
 
 from fastapi import APIRouter, Depends, File, Request, UploadFile
 from fastapi.responses import FileResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from octop.api.common.content_disposition import content_disposition
 from octop.api.common.upload_limit import read_upload_capped
@@ -29,6 +30,64 @@ from octop.infra.utils.user_downloads import (
 )
 
 router = APIRouter()
+
+ENTERPRISE_LINKS_KEY = "enterprise_links"
+
+
+class EnterpriseLinks(BaseModel):
+    knowledge_base_url: str = Field(default="", max_length=2048)
+    model_billing_url: str = Field(default="", max_length=2048)
+
+    @field_validator("knowledge_base_url", "model_billing_url")
+    @classmethod
+    def validate_url(cls, value: str) -> str:
+        url = value.strip()
+        if not url:
+            return ""
+        parsed = urlparse(url)
+        if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+            raise ValueError("URL must use HTTP or HTTPS and include a host")
+        return url
+
+
+def _load_enterprise_links(server: Any) -> EnterpriseLinks:
+    raw = server.services.settings_repo.get(ENTERPRISE_LINKS_KEY)
+    if not raw:
+        return EnterpriseLinks()
+    try:
+        return EnterpriseLinks.model_validate_json(raw)
+    except (ValueError, TypeError):
+        return EnterpriseLinks()
+
+
+@router.get(
+    "/settings/enterprise-links",
+    summary="Read enterprise platform links",
+    response_model=EnterpriseLinks,
+)
+async def get_enterprise_links(
+    _user: User = Depends(current_user),
+    server: Any = Depends(get_server),
+) -> EnterpriseLinks:
+    """Return the configured enterprise knowledge-base and model-billing URLs."""
+    return _load_enterprise_links(server)
+
+
+@router.put(
+    "/settings/enterprise-links",
+    summary="Update enterprise platform links",
+    response_model=EnterpriseLinks,
+)
+async def put_enterprise_links(
+    body: EnterpriseLinks,
+    user: User = Depends(current_user),
+    server: Any = Depends(get_server),
+) -> EnterpriseLinks:
+    """Save both enterprise links. Empty strings clear the corresponding URL."""
+    if not user.is_admin:
+        raise OctopError(ErrorCode.FORBIDDEN, "administrator required")
+    server.services.settings_repo.set(ENTERPRISE_LINKS_KEY, body.model_dump_json())
+    return body
 
 
 class TimezoneSettingsResponse(BaseModel):

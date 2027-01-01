@@ -4,7 +4,6 @@ import EnvironmentsPage from "../Environments";
 import { ObservabilitySettingsPanel } from "../Observability";
 import BackupRestorePanel from "../BackupRestore";
 import { HttpsSettingsPanel } from "../HttpsSettings";
-import UpdateConfig from "./UpdateConfig";
 import CaptchaSettingsPanel from "./CaptchaSettings";
 import WebauthnSettingsPanel from "./WebauthnSettings";
 import AppConfigPanel from "./AppConfigPanel";
@@ -14,13 +13,14 @@ import TabBar, { type TabBarItem } from "@/components/TabLabel/TabBar";
 import ForbiddenPage from "@/components/ForbiddenPage";
 import { useGatedSearchTabs } from "@/hooks/useGatedSearchTabs";
 import { ADVANCED_TAB_PERMISSIONS } from "@/utils/permissions";
+import { useCurrentUser } from "@/hooks/useCurrentUser";
+import EnterpriseLinksPanel from "./EnterpriseLinksPanel";
 
 type TabKey =
   | "env-vars"
   | "observability"
   | "backup"
   | "https"
-  | "updates"
   | "captcha"
   | "webauthn"
   | "config";
@@ -33,7 +33,6 @@ const TABS: TabBarItem<TabKey>[] = [
   { key: "captcha", labelKey: "nav.loginCaptcha" },
   { key: "webauthn", labelKey: "nav.passkeys" },
   { key: "config", labelKey: "adminAppConfig.title" },
-  { key: "updates", labelKey: "nav.checkUpdates" },
 ];
 
 function parseTab(raw: string | null): TabKey {
@@ -41,7 +40,6 @@ function parseTab(raw: string | null): TabKey {
     raw === "observability" ||
     raw === "backup" ||
     raw === "https" ||
-    raw === "updates" ||
     raw === "captcha" ||
     raw === "webauthn" ||
     raw === "config"
@@ -53,6 +51,7 @@ function parseTab(raw: string | null): TabKey {
 
 export default function AdvancedSettingsPage() {
   const { t } = useTranslation();
+  const user = useCurrentUser();
   const [searchParams] = useSearchParams();
   const { allowedTabs, activeTab, forbidden, selectTab } = useGatedSearchTabs({
     tabs: TABS,
@@ -77,15 +76,20 @@ export default function AdvancedSettingsPage() {
   const renderTab = () => {
     switch (activeTab) {
       case "env-vars":
-        return <EnvironmentsPage />;
+        return (
+          <div className="flex min-h-0 flex-1 flex-col gap-3">
+            {user?.role === "admin" && <EnterpriseLinksPanel />}
+            <div className="min-h-0 flex-1">
+              <EnvironmentsPage />
+            </div>
+          </div>
+        );
       case "observability":
         return <ObservabilitySettingsPanel />;
       case "backup":
         return <BackupRestorePanel />;
       case "https":
         return <HttpsSettingsPanel />;
-      case "updates":
-        return <UpdateConfig />;
       case "captcha":
         return <CaptchaSettingsPanel />;
       case "webauthn":

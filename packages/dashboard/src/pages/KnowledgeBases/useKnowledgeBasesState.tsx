@@ -33,7 +33,9 @@ import { useKnowledgeFeatureDraftState } from "./useKnowledgeFeatureDraftState";
 import { useKnowledgePreviewState } from "./useKnowledgePreviewState";
 
 export function useKnowledgeBasesState() {
-  const [pageTab, setPageTab] = useState<"mine" | "memory">("mine");
+  const [pageTab, setPageTab] = useState<"mine" | "memory" | "enterprise">(
+    "mine",
+  );
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();

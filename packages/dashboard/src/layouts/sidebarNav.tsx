@@ -11,11 +11,8 @@ import {
   Cpu,
   Users as UsersIcon,
   Activity,
-  Share2,
-  Cloudy,
   Sparkles,
   Puzzle,
-  Package,
   HardDrive,
   GraduationCap,
   Shield,
@@ -363,22 +360,6 @@ export function buildNavSections(
       labelKey: "nav.knowledgeBases",
     });
   }
-  if (navAllowed(user, "skill-packages")) {
-    settingsItems.push({
-      key: "skill-packages",
-      path: "/skill-packages",
-      icon: <Package size={iconSize} strokeWidth={iconStroke} />,
-      labelKey: "nav.skillPackages",
-    });
-  }
-  if (navAllowed(user, "bridge")) {
-    settingsItems.push({
-      key: "bridge",
-      path: "/bridge",
-      icon: <Cloudy size={iconSize} strokeWidth={iconStroke} />,
-      labelKey: "nav.bridge",
-    });
-  }
   if (settingsItems.length > 0) {
     sections.push({
       id: "settings",
@@ -388,7 +369,7 @@ export function buildNavSections(
   }
 
   const controlItems: NavItem[] = [];
-  if (navAllowed(user, "workbench")) {
+  if (navAllowed(user, "workbench") && userCan(user, "browser")) {
     controlItems.push({
       key: "workbench",
       path: "/workbench",
@@ -409,14 +390,6 @@ export function buildNavSections(
     });
   }
   // ACP: no module key this round — admin role only.
-  if (navAllowed(user, "acp")) {
-    controlItems.push({
-      key: "acp",
-      path: "/acp",
-      icon: <Share2 size={iconSize} strokeWidth={iconStroke} />,
-      labelKey: "nav.acp",
-    });
-  }
   if (controlItems.length > 0) {
     sections.push({
       id: "control",

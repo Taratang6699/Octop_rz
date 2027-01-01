@@ -11,8 +11,6 @@ import {
   SidebarMenuItem,
   cn,
 } from "@octop/ui";
-import { useUserRole } from "../hooks/useUserRole";
-import { useUpdateStatus } from "../hooks/useUpdateStatus";
 import { prefetchRoute } from "../routes/prefetch";
 import {
   isMacPlatform,
@@ -48,8 +46,6 @@ function NavItemButton({
   onToggleChatRail,
   showChatRailToggle,
   chatRailOpen,
-  role,
-  hasUpdate,
   t,
 }: {
   item: NavItem;
@@ -59,8 +55,6 @@ function NavItemButton({
   onToggleChatRail?: () => void;
   showChatRailToggle?: boolean;
   chatRailOpen?: boolean;
-  role: string | null;
-  hasUpdate: boolean;
   t: TFunction<"translation", undefined>;
 }) {
   const showToggle = Boolean(
@@ -117,11 +111,6 @@ function NavItemButton({
           }}
         >
           {navItemLabel(item, t)}
-          {item.key === "admin-advanced" && role === "admin" && hasUpdate ? (
-            <span className="shrink-0 rounded-[4px] bg-destructive px-1 py-px text-[9px] leading-[1.2] font-semibold tracking-normal whitespace-nowrap text-white max-md:text-[10px]">
-              {t("nav.newVersionBadge", "有新版本")}
-            </span>
-          ) : null}
           {item.badge && (
             <span
               className="nav-badge-new"
@@ -190,8 +179,6 @@ export function NavList({
   hideHeaderIds?: ReadonlySet<string>;
 }) {
   const { t } = useTranslation();
-  const role = useUserRole();
-  const { hasUpdate } = useUpdateStatus();
   const navSections = sections.filter((section) => {
     if (sectionFilter === "primary") return !section.id;
     if (sectionFilter === "grouped") return Boolean(section.id);
@@ -240,8 +227,6 @@ export function NavList({
                       onToggleChatRail={onToggleChatRail}
                       showChatRailToggle={showChatRailToggle}
                       chatRailOpen={chatRailOpen}
-                      role={role}
-                      hasUpdate={hasUpdate}
                       t={t}
                     />
                   </SidebarMenuItem>
@@ -289,8 +274,6 @@ export function NavList({
                       onToggleChatRail={onToggleChatRail}
                       showChatRailToggle={showChatRailToggle}
                       chatRailOpen={chatRailOpen}
-                      role={role}
-                      hasUpdate={hasUpdate}
                       t={t}
                     />
                   </SidebarMenuItem>

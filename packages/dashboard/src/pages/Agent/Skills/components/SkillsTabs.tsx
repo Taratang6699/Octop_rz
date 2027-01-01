@@ -34,9 +34,13 @@ const SKILL_TABS: { key: SkillsTab; labelKey: string }[] = [
 interface SkillsTabsProps {
   /** Agent whose skills are shown. */
   agentId: string | null;
+  hideSkillPackages?: boolean;
 }
 
-export default function SkillsTabs({ agentId }: SkillsTabsProps) {
+export default function SkillsTabs({
+  agentId,
+  hideSkillPackages = false,
+}: SkillsTabsProps) {
   const { t } = useTranslation();
   const currentUser = useCurrentUser();
   const canSkillPackages = userCanAny(currentUser, PERM.skillPackages);
@@ -52,9 +56,16 @@ export default function SkillsTabs({ agentId }: SkillsTabsProps) {
         if (tab.key === "custom") return canCustom;
         if (tab.key === "builtin") return canBuiltin;
         if (tab.key === "skillhub") return canMarket;
-        return canSkillPackages && !remoteAgent;
+        return !hideSkillPackages && canSkillPackages && !remoteAgent;
       }),
-    [canBuiltin, canCustom, canMarket, canSkillPackages, remoteAgent],
+    [
+      canBuiltin,
+      canCustom,
+      canMarket,
+      canSkillPackages,
+      hideSkillPackages,
+      remoteAgent,
+    ],
   );
   const resolvedTab = tabs.some((tab) => tab.key === activeTab)
     ? activeTab

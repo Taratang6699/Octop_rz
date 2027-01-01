@@ -25,7 +25,6 @@ import InvitePage from "./pages/Invite";
 import SharePage from "./pages/Share";
 import AuthGuard from "./components/AuthGuard";
 import LiveControlPage from "./components/LiveControl/LiveControlPage";
-import PwaUpdatePrompt from "./components/PwaUpdatePrompt";
 import DesktopWindowDragBand from "./components/DesktopWindowDragBand";
 import WindowsAppMenu from "./components/WindowsAppMenu";
 import { UiAppProvider } from "./components/UiAppProvider";
@@ -57,7 +56,6 @@ function ThemedApp() {
   return (
     <UiAppProvider>
       <DesktopChromeProvider value={desktopChrome}>
-        {bare ? null : <PwaUpdatePrompt />}
         {/* Login, setup and invite sit outside MainLayout, so the drag
               strip has to live above the router, not only inside the shell. */}
         {bare ? null : <DesktopWindowDragBand />}

@@ -53,7 +53,7 @@ export const LEGACY_SESSION_STORAGE_KEY = "octop:remote-browser:session-id";
 /** Whether the user left the remote-browser stream open last time. */
 export const STREAM_ACTIVE_KEY = "octop:remote-browser:stream-active";
 export const DEFAULT_REFRESH_INTERVAL = 500;
-export const DEFAULT_START_URL = "https://cloud.tencent.com";
+export const DEFAULT_START_URL = "https://www.baidu.com";
 export const BROWSER_AI_PANEL_KEY = "octop:remote-browser:ai-panel-open";
 export const BROWSER_AI_PLACEMENT_KEY = "octop:remote-browser:ai-placement";
 

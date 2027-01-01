@@ -1,11 +1,4 @@
-import {
-  lazy,
-  Suspense,
-  useState,
-  useCallback,
-  useEffect,
-  type SyntheticEvent,
-} from "react";
+import { lazy, Suspense, useState, useCallback, useEffect } from "react";
 import {
   Form,
   Button,
@@ -30,9 +23,6 @@ import {
   ChevronDown,
   Settings,
   Palette,
-  CircleHelp,
-  Github,
-  RefreshCw,
   ShieldCheck,
   SlidersHorizontal,
   Compass,
@@ -54,7 +44,6 @@ import { apiErrorMessage } from "../utils/apiError";
 import { isSsoPopupMessage, openSsoPopup } from "../utils/ssoPopup";
 import { useUserRole } from "../hooks/useUserRole";
 import { useIsMobile } from "../hooks/useIsMobile";
-import AppVersionBadge from "./AppVersionBadge";
 import { AvatarDropdownSettings } from "./AvatarDropdownSettings";
 import TencentCloudAuthModal from "./TencentCloudAuthModal";
 import ThemeSwitcher from "./ThemeSwitcher";
@@ -66,12 +55,9 @@ import {
   isClassicChatPath,
   isMinimalChatPath,
 } from "../layouts/chatHistoryRail";
-import { userCan } from "../utils/permissions";
 import { ProfileAvatar } from "../pages/Admin/Users/ProfileAvatar";
-import { GITHUB_URL } from "../utils/projectUrl";
 const AccountSecurityDrawer = lazy(() => import("./AccountSecurityDrawer"));
 
-const HELP_FEEDBACK_URL = "https://octop.cloud";
 const APP_OAUTH_KINDS = new Set(["feishu", "dingtalk", "wecom"]);
 
 interface AvatarDropdownProps {
@@ -451,20 +437,6 @@ export default function AvatarDropdown({
       <MenuSeparator />
 
       <div className="flex flex-col gap-0.5">
-        <MenuItem
-          onClick={() => {
-            setMenuOpen(false);
-            window.open(HELP_FEEDBACK_URL, "_blank", "noopener,noreferrer");
-          }}
-        >
-          <CircleHelp
-            size={16}
-            strokeWidth={1.8}
-            className="text-muted-foreground"
-          />
-          <span>{t("account.helpFeedback")}</span>
-        </MenuItem>
-
         {onOpenOnboarding ? (
           <MenuItem onClick={openOnboarding}>
             <Compass
@@ -475,20 +447,6 @@ export default function AvatarDropdown({
             <span>{t("account.onboarding")}</span>
           </MenuItem>
         ) : null}
-
-        <MenuItem
-          onClick={() => {
-            setMenuOpen(false);
-            window.open(GITHUB_URL, "_blank", "noopener,noreferrer");
-          }}
-        >
-          <Github
-            size={16}
-            strokeWidth={1.8}
-            className="text-muted-foreground"
-          />
-          <span>{t("account.projectUrl")}</span>
-        </MenuItem>
 
         {onCustomizeNav ? (
           <MenuItem onClick={openCustomizeNav}>
@@ -518,22 +476,6 @@ export default function AvatarDropdown({
           />
           <span>{t("account.security")}</span>
         </MenuItem>
-
-        {userCan(user, "update") && (
-          <MenuItem
-            onClick={() => {
-              setMenuOpen(false);
-              navigate("/admin/advanced?tab=updates");
-            }}
-          >
-            <RefreshCw
-              size={16}
-              strokeWidth={1.8}
-              className="text-muted-foreground"
-            />
-            <span>{t("account.checkUpdates")}</span>
-          </MenuItem>
-        )}
       </div>
 
       <MenuSeparator />
@@ -611,10 +553,6 @@ export default function AvatarDropdown({
     />
   );
 
-  const stopUpgradeEvent = (event: SyntheticEvent) => {
-    event.stopPropagation();
-  };
-
   return (
     <>
       <div
@@ -632,20 +570,6 @@ export default function AvatarDropdown({
           />
           {menuContent}
         </Menu>
-        {placement === "sidebar" ? (
-          <div
-            className={cn(
-              "absolute top-1/2 z-1 flex -translate-y-1/2",
-              "right-7",
-              compact && "top-auto -right-0.5 -bottom-0.5 translate-y-0",
-            )}
-            onClick={stopUpgradeEvent}
-            onMouseDown={stopUpgradeEvent}
-            onPointerDown={stopUpgradeEvent}
-          >
-            <AppVersionBadge isMobile={isMobile} />
-          </div>
-        ) : null}
       </div>
 
       <Sheet

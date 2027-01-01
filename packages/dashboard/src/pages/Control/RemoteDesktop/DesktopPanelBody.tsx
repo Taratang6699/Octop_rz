@@ -167,10 +167,7 @@ export function DesktopPanelBody() {
                           "remoteDesktop.macPermissionsTitle",
                           "需要 macOS 系统权限",
                         )
-                      : t(
-                          "remoteDesktop.subtitle",
-                          "控制 Octop 主机操作系统桌面",
-                        )
+                      : t("remoteDesktop.subtitle", "控制融智主机操作系统桌面")
                 }
                 description={
                   envReady

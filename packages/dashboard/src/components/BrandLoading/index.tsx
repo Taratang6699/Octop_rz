@@ -47,7 +47,7 @@ export default function BrandLoading({ label, viewport }: BrandLoadingProps) {
         <img
           className="block h-18 w-auto max-w-[min(260px,75vw)] object-contain"
           src={logoSrc}
-          alt="Octop"
+          alt="融智"
           height={72}
         />
         <p className="mt-6 mb-0 flex items-center gap-3 text-base leading-none font-medium tracking-[0.01em] text-foreground/80 [--octop-spinner-ring-width:2px] [--octop-spinner-size:22px]">

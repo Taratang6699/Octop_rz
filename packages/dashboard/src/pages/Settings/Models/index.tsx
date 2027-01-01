@@ -41,6 +41,7 @@ import { MediaGenerationSettingsPanel } from "../MediaGeneration";
 import { VoiceSettingsPanel } from "../Voice";
 import { SearchSettingsPanel } from "../SearchConfig";
 import { DecisionSettingsPanel } from "./components/DecisionSettingsPanel";
+import EnterpriseLinkButton from "@/components/EnterpriseLinkButton";
 
 const PROVIDER_CARDS_CLASS =
   "mb-4 grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-4 max-md:grid-cols-1 max-md:gap-3";
@@ -51,6 +52,7 @@ type ModelCategory =
   | "generation"
   | "voice"
   | "search"
+  | "enterprise-billing"
   | "decision";
 
 function resolveModelCategory(
@@ -60,8 +62,12 @@ function resolveModelCategory(
   canGeneration: boolean,
   canVoice: boolean,
   canSearch: boolean,
+  canEnterpriseBilling: boolean,
   canDecision: boolean,
 ): ModelCategory {
+  if (requestedTab === "enterprise-billing" && canEnterpriseBilling) {
+    return "enterprise-billing";
+  }
   if (requestedTab === "embedding" && canEmbedding) return "embedding";
   if (requestedTab === "generation" && canGeneration) return "generation";
   if (requestedTab === "decision" && canDecision) return "decision";
@@ -91,6 +97,7 @@ export default function ModelsPage() {
   const canDecision = userCan(user, "model_decision");
   const canVoice = userCan(user, "voice");
   const canSearch = userCan(user, "search");
+  const canEnterpriseBilling = user?.role === "admin";
   const canChat = canProviders || canOllama;
   const canEmbedding = canProviders || canOnnx;
   const {
@@ -114,6 +121,7 @@ export default function ModelsPage() {
     canGeneration,
     canVoice,
     canSearch,
+    canEnterpriseBilling,
     canDecision,
   );
   const setModelCategory = (next: string) => {
@@ -123,6 +131,7 @@ export default function ModelsPage() {
       next === "generation" ||
       next === "voice" ||
       next === "search" ||
+      next === "enterprise-billing" ||
       next === "decision"
     ) {
       updated.set("tab", next);
@@ -336,6 +345,14 @@ export default function ModelsPage() {
                   },
                 ]
               : []),
+            ...(canEnterpriseBilling
+              ? [
+                  {
+                    key: "enterprise-billing",
+                    label: t("models.enterpriseBillingTab"),
+                  },
+                ]
+              : []),
           ]}
         />
       }
@@ -346,6 +363,13 @@ export default function ModelsPage() {
         <VoiceSettingsPanel />
       ) : modelCategory === "search" ? (
         <SearchSettingsPanel />
+      ) : modelCategory === "enterprise-billing" ? (
+        <div className="p-4">
+          <EnterpriseLinkButton
+            link="model_billing_url"
+            label={t("models.openEnterpriseBilling")}
+          />
+        </div>
       ) : modelCategory === "decision" ? (
         <DecisionSettingsPanel
           openRouterProviderId={

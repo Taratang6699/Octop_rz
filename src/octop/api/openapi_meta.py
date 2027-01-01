@@ -107,7 +107,7 @@ OPENAPI_TAGS: list[dict[str, str]] = [
     },
     {
         "name": "settings",
-        "description": "Process-level settings (timezone, upload size limit, HITL switch, login captcha).",
+        "description": "Process-level settings for server limits, login security, and enterprise platform links.",
     },
     {
         "name": "envs",

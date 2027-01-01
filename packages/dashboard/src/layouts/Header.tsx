@@ -1,9 +1,6 @@
 import { Layout, Button as UiButton } from "@octop/ui";
 import { Menu as MenuIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import PwaInstallPrompt from "../components/PwaInstallPrompt";
-import AppVersionBadge from "../components/AppVersionBadge";
-import CurrentVersionBadge from "../components/CurrentVersionBadge";
 import { useTheme } from "../context/ThemeContext";
 import { typeSize } from "../utils/mobileTypeScale";
 import { useBranding, wordmark } from "../context/branding";
@@ -36,7 +33,7 @@ export default function Header({ onToggle, isMobile }: HeaderProps) {
   const logo = (
     <img
       src={wordmark(branding, isDark)}
-      alt="octop"
+      alt="融智"
       style={{
         height: 36,
         width: "auto",
@@ -56,7 +53,7 @@ export default function Header({ onToggle, isMobile }: HeaderProps) {
         padding: `${safeTop} calc(12px + var(--window-controls-inset-end, 0px)) 0 12px`,
         boxSizing: "border-box",
         display: centered ? "grid" : "flex",
-        // Reserve equal space on both sides for navigation, update and install.
+        // Reserve equal space on both sides for navigation and the wordmark.
         gridTemplateColumns: centered
           ? "1fr min(160px, 100% - 132px) 1fr"
           : undefined,
@@ -104,10 +101,7 @@ export default function Header({ onToggle, isMobile }: HeaderProps) {
                 gap: 4,
                 minWidth: 0,
               }}
-            >
-              <CurrentVersionBadge isMobile />
-              <AppVersionBadge isMobile />
-            </div>
+            ></div>
           </>
         )}
       </div>
@@ -120,10 +114,7 @@ export default function Header({ onToggle, isMobile }: HeaderProps) {
           gap: 4,
           flexShrink: 0,
         }}
-      >
-        {centered && <AppVersionBadge isMobile />}
-        <PwaInstallPrompt compact />
-      </div>
+      ></div>
     </AntHeader>
   );
 }

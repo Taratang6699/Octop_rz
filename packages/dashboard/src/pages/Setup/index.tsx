@@ -256,7 +256,7 @@ export default function SetupPage() {
             <div className="flex min-w-0 items-center gap-2.5">
               <img
                 src={wordmark(branding, isDark)}
-                alt="Octop"
+                alt="融智"
                 className="block h-8 w-auto max-w-45 shrink-0 object-contain"
               />
               <div className="min-w-0">

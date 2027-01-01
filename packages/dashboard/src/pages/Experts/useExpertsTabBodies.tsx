@@ -1,7 +1,7 @@
 import { useMemo } from "react";
-import { Segmented, Tooltip, cn } from "@octop/ui";
+import { Segmented, cn } from "@octop/ui";
 import { message } from "@/utils/message";
-import { Cable, Cloudy, LayoutGrid, List, Plus, Store } from "lucide-react";
+import { Cable, LayoutGrid, List, Plus, Store } from "lucide-react";
 import StreamSetupGuide from "@/components/StreamSetupGuide/StreamSetupGuide";
 import { AgentCard } from "./components/AgentCard";
 import { TeamCard } from "./components/TeamCard";
@@ -26,9 +26,9 @@ import type { ExpertsPageModel } from "./useExpertsPage";
 
 export function useExpertsTabBodies({ kbPage }: { kbPage: ExpertsPageModel }) {
   const {
-    canAddCloudExpert,
     defaultCreating,
     expertAgents,
+    expertLocationFilterControl,
     handleDeleted,
     handleStateChange,
     isMobile,
@@ -38,7 +38,6 @@ export function useExpertsTabBodies({ kbPage }: { kbPage: ExpertsPageModel }) {
     locationFilterControl,
     newAgentId,
     onViewChange,
-    openCloudCollab,
     openDefaultCreate,
     openExpertMarket,
     pickableExperts,
@@ -100,17 +99,6 @@ export function useExpertsTabBodies({ kbPage }: { kbPage: ExpertsPageModel }) {
               icon: <Store size={14} />,
               type: "default",
             }}
-            extraAction={
-              canAddCloudExpert
-                ? {
-                    label: t("experts.addCloudExpert"),
-                    onClick: openCloudCollab,
-                    icon: <Cloudy size={14} />,
-                    type: "default",
-                    title: t("experts.addCloudExpertHint"),
-                  }
-                : undefined
-            }
             moreActions={[
               {
                 label: t("experts.managed.createTitle"),
@@ -131,7 +119,7 @@ export function useExpertsTabBodies({ kbPage }: { kbPage: ExpertsPageModel }) {
             <span className={GRID_COUNT_CLASS}>
               {t("experts.totalAgents", { count: visibleExpertAgents.length })}
             </span>
-            {locationFilterControl}
+            {expertLocationFilterControl}
           </div>
           <div className={GRID_TOOLBAR_RIGHT_CLASS}>
             {toolbarSearch}
@@ -161,18 +149,6 @@ export function useExpertsTabBodies({ kbPage }: { kbPage: ExpertsPageModel }) {
               ]}
             />
             {refreshButton}
-            {canAddCloudExpert ? (
-              <Tooltip title={t("experts.addCloudExpertHint")}>
-                <button
-                  className={TOOLBAR_BTN_CLASS}
-                  type="button"
-                  onClick={openCloudCollab}
-                >
-                  <Cloudy size={14} />
-                  {t("experts.addCloudExpert")}
-                </button>
-              </Tooltip>
-            ) : null}
             <button
               className={TOOLBAR_BTN_CLASS}
               type="button"
@@ -269,14 +245,11 @@ export function useExpertsTabBodies({ kbPage }: { kbPage: ExpertsPageModel }) {
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    canAddCloudExpert,
     defaultCreating,
     expertAgents,
     isMobile,
-    locationFilter,
-    locationFilterControl,
+    expertLocationFilterControl,
     newAgentId,
-    openCloudCollab,
     openDefaultCreate,
     openExpertMarket,
     publishedByAgentId,

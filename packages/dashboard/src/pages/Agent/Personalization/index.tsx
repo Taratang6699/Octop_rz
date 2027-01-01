@@ -218,7 +218,7 @@ export default function PersonalizationPage() {
           >
             {expertOnly(
               <div className={pageShellStyles.fillChild}>
-                <SkillsTabs agentId={agentId} />
+                <SkillsTabs agentId={agentId} hideSkillPackages />
               </div>,
             )}
           </div>
@@ -232,7 +232,7 @@ export default function PersonalizationPage() {
           >
             {expertOnly(
               <div className={pageShellStyles.fillChild}>
-                <ToolsTabs agentId={agentId} managed={managedAgent} />
+                <ToolsTabs agentId={agentId} hideAcp managed={managedAgent} />
               </div>,
             )}
           </div>

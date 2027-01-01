@@ -17,8 +17,6 @@ export default function SidebarCollapsedIconNav({
   items,
   selectedKey,
   onNavigate,
-  role,
-  hasUpdate,
   t,
   expandChatRail,
 }: {
@@ -26,8 +24,6 @@ export default function SidebarCollapsedIconNav({
   items?: NavItem[];
   selectedKey: string;
   onNavigate: (path: string) => void;
-  role: string | null;
-  hasUpdate: boolean;
   t: TFunction<"translation", undefined>;
   /** Shown on the chat icon while the conversation list is closed. */
   expandChatRail?: CollapsedChatRailExpand;
@@ -53,8 +49,6 @@ export default function SidebarCollapsedIconNav({
             const label = navItemLabel(item, t);
             const showChatExpand =
               item.key === "chat" && Boolean(expandChatRail);
-            const showUpdateBadge =
-              item.key === "admin-advanced" && role === "admin" && hasUpdate;
             const navButton = (
               <button
                 type="button"
@@ -79,11 +73,6 @@ export default function SidebarCollapsedIconNav({
                 ) : (
                   item.icon
                 )}
-                {showUpdateBadge ? (
-                  <span className="pointer-events-none absolute top-1 right-1 z-2 flex h-3.5 w-auto min-w-3.5 items-center justify-center rounded-[7px] bg-destructive px-0.75 text-[8px] leading-[1.2] font-semibold tracking-normal whitespace-nowrap text-white max-md:text-[9px]">
-                    {t("nav.newVersionBadgeShort", "新")}
-                  </span>
-                ) : null}
                 {item.badge && (
                   <span className="nav-badge-new nav-badge-new--collapsed pointer-events-none absolute top-px right-px z-2 flex size-3.5 items-center justify-center rounded-full text-[7px] leading-none font-bold">
                     {item.badge.charAt(0).toUpperCase()}
@@ -116,13 +105,7 @@ export default function SidebarCollapsedIconNav({
             return (
               <Tooltip
                 key={item.key}
-                title={`${label}${
-                  showUpdateBadge
-                    ? ` (${t("nav.newVersionBadge", "有新版本")})`
-                    : item.badge
-                      ? ` (${item.badge})`
-                      : ""
-                }`}
+                title={`${label}${item.badge ? ` (${item.badge})` : ""}`}
                 placement="right"
                 mouseEnterDelay={0.2}
               >

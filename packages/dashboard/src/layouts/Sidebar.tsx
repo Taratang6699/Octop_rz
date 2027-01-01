@@ -9,14 +9,11 @@ import {
 import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import AvatarDropdown from "../components/AvatarDropdown";
-import CurrentVersionBadge from "../components/CurrentVersionBadge";
 import { PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
 import { SidebarContent, SidebarFooter, SidebarHeader, cn } from "@octop/ui";
 import { useTheme } from "../context/ThemeContext";
 import { useDesktopChromeStyle } from "../hooks/useDesktopChrome";
-import { useUserRole } from "../hooks/useUserRole";
 import { useCurrentUser, useSetCurrentUser } from "../hooks/useCurrentUser";
-import { useUpdateStatus } from "../hooks/useUpdateStatus";
 import { useServerCapabilities } from "../hooks/useServerCapabilities";
 import { EXPAND_CHAT_RAIL_EVENT } from "../pages/Chat/chatRailEvents";
 import { CLASSIC_CHAT_BASE_PATH, isChatPath } from "./chatHistoryRail";
@@ -119,7 +116,6 @@ function useNavGroupCollapse(navSections: NavSection[], selectedKey: string) {
 }
 
 interface SidebarProps {
-  onGuideReady?: (userId: number | null) => void;
   selectedKey: string;
   collapsed: boolean;
   onToggle: () => void;
@@ -134,7 +130,6 @@ interface SidebarProps {
 }
 
 export default function Sidebar({
-  onGuideReady,
   selectedKey,
   collapsed,
   onToggle,
@@ -149,10 +144,8 @@ export default function Sidebar({
   const { t, i18n } = useTranslation();
   const { isDark } = useTheme();
   const branding = useBranding();
-  const role = useUserRole();
   const user = useCurrentUser();
   const setUser = useSetCurrentUser();
-  const { hasUpdate } = useUpdateStatus();
   const { mobileEnabled } = useServerCapabilities();
   const onChatPath = isChatPath(location.pathname);
   const [chatSidebarOpen, setChatSidebarOpen] = useChatSidebarOpen();
@@ -167,10 +160,6 @@ export default function Sidebar({
   const [customizerOpen, setCustomizerOpen] = useState(false);
   const [onboardingOpen, setOnboardingOpen] = useState(false);
   const onboardingChecked = useRef(false);
-  const [guideDoneFor, setGuideDoneFor] = useState<number | null>(null);
-  useEffect(() => {
-    onGuideReady?.(onboardingOpen ? null : guideDoneFor);
-  }, [guideDoneFor, onboardingOpen, onGuideReady]);
   const navSections = useMemo(
     () => sectionsFromLayout(catalog, savedLayout),
     [catalog, savedLayout],
@@ -212,7 +201,6 @@ export default function Sidebar({
       .then((prefs) => {
         if (cancelled) return;
         setSavedLayout(prefs.sidebar_nav ?? null);
-        setGuideDoneFor(prefs.onboarding_completed ? user.id : null);
         // Open the welcome guide once per session for users who have not
         // finished or skipped it yet.
         if (!onboardingChecked.current) {
@@ -257,7 +245,7 @@ export default function Sidebar({
             ? (brandMark(branding) ?? publicUrl("logo_mark.svg"))
             : wordmarkSrc
         }
-        alt="Octop"
+        alt="融智"
         data-slot={isRailCollapsed ? "sidebar-brand-mark-collapsed" : undefined}
         className={
           isRailCollapsed
@@ -281,12 +269,6 @@ export default function Sidebar({
           display: "block",
         }}
       />
-      {!isRailCollapsed && !isMobile && branding.show_version && (
-        /* Let the version badges shrink without squeezing the wordmark. */
-        <div className="flex min-w-0 flex-1 items-center gap-1 overflow-hidden">
-          <CurrentVersionBadge isMobile={isMobile} />
-        </div>
-      )}
     </>
   );
 
@@ -330,7 +312,6 @@ export default function Sidebar({
   const onboarding = (
     <OnboardingGuide
       open={onboardingOpen}
-      onCompleted={() => setGuideDoneFor(user?.id ?? null)}
       onClose={() => setOnboardingOpen(false)}
     />
   );
@@ -365,8 +346,6 @@ export default function Sidebar({
       sections={visibleCollapsedSections}
       selectedKey={selectedKey}
       onNavigate={handleNavigate}
-      role={role}
-      hasUpdate={hasUpdate}
       t={t}
       expandChatRail={expandChatRail}
     />

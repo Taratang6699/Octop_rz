@@ -1,25 +1,25 @@
 {
   "app": {
-    "pageTitle": "Octop"
+    "pageTitle": "融智"
   },
   "starInvite": {
-    "title": "Finding Octop useful?",
-    "body": "A star on GitHub helps more developers discover Octop.",
+    "title": "Finding 融智 useful?",
+    "body": "A star on GitHub helps more developers discover 融智.",
     "open": "Open GitHub",
     "later": "Later",
     "already": "Already starred",
     "stop": "Don’t ask again",
-    "return": "Already starred Octop?",
+    "return": "Already starred 融智?",
     "reopen": "Open again",
     "close": "Close invitation",
     "account": "Using GitHub account @{{login}} on this device",
     "web": "Use browser",
-    "direct": "Star Octop",
+    "direct": "Star 融智",
     "busy": "Starring…",
     "verify": "Check on GitHub",
     "changed": "Your GitHub account changed. No star was submitted.",
     "unknown": "We couldn’t confirm the result. You can check on GitHub.",
-    "success": "Octop starred. Thank you!"
+    "success": "融智 starred. Thank you!"
   },
   "layout": {
     "collapsePanel": "Collapse panel",
@@ -44,6 +44,15 @@
     "cloud": "Cloud",
     "shared": "Shared",
     "empty": "Nothing matches the current filters"
+  },
+  "enterpriseLinks": {
+    "title": "Enterprise platform links",
+    "description": "Configure the knowledge-base and enterprise model-billing URLs. They save separately from environment variables.",
+    "knowledgeBase": "Knowledge base",
+    "modelBilling": "Enterprise model billing",
+    "notConfigured": "Configure the enterprise platform link in Application Settings first",
+    "loadFailed": "Could not load enterprise platform links",
+    "saveSuccess": "Enterprise platform links saved"
   },
   "avatarPicker": {
     "presets": {
@@ -611,6 +620,8 @@
     },
     "myBases": "My knowledge bases",
     "myMemory": "My memory",
+    "enterprise": "Enterprise Knowledge Base",
+    "openEnterprise": "Open Enterprise Knowledge Base",
     "totalBases": "{{count}} knowledge bases",
     "searchDocuments": "Search file names and paths",
     "allStatuses": "All statuses",
@@ -1014,7 +1025,7 @@
   },
   "setupWizard": {
     "title": "Setup Wizard",
-    "subtitle": "Welcome to Octop",
+    "subtitle": "Welcome to 融智",
     "stepPassword": "Set Password",
     "stepMigrate": "Migrate OpenClaw",
     "stepScene": "Scene",
@@ -4881,6 +4892,8 @@
     "generationModelsTab": "Generation models",
     "voiceModelsTab": "Voice models",
     "searchModelsTab": "Search engines",
+    "enterpriseBillingTab": "Enterprise model billing",
+    "openEnterpriseBilling": "Open enterprise model billing",
     "decisionModelsTab": "Decision models",
     "decisionIntro": "Before the chat model speaks, a small model can narrow this turn's skills, tools, and team members. Off by default, and nothing changes while it is off.",
     "decisionPick": "Choose the default service",
@@ -7343,7 +7356,7 @@
     }
   },
   "remoteDesktop": {
-    "subtitle": "Control the Octop host operating system desktop",
+    "subtitle": "Control the 融智 host operating system desktop",
     "connect": "Connect",
     "disconnect": "Disconnect",
     "uninstall": "Uninstall",
@@ -8187,7 +8200,7 @@
   },
   "invite": {
     "title": "Join with invite",
-    "subtitle": "Enter your invite code, create an account, then start using Octop.",
+    "subtitle": "Enter your invite code, create an account, then start using 融智.",
     "stepCode": "Invite",
     "stepAccount": "Account",
     "stepDone": "Done",
@@ -9795,7 +9808,7 @@
     },
     "bridge": {
       "title": "Cloud collaboration",
-      "subtitle": "Connect another Octop instance, browse its experts, and chat across instances"
+      "subtitle": "Connect another 融智 instance, browse its experts, and chat across instances"
     },
     "security": {
       "title": "Security",
@@ -9815,7 +9828,7 @@
     },
     "desktop": {
       "title": "Remote Desktop",
-      "subtitle": "View and control the Octop host desktop, and complete tasks remotely"
+      "subtitle": "View and control the 融智 host desktop, and complete tasks remotely"
     },
     "terminal": {
       "title": "Terminal AI+",
@@ -9948,7 +9961,7 @@
     "unexpectedSubtitle": "An unexpected error occurred.",
     "reload": "Reload",
     "retry": "Retry",
-    "offlineTitle": "Cannot reach the Octop server",
+    "offlineTitle": "Cannot reach the 融智 server",
     "offlineSubtitle": "The network may be offline or the backend is not running. Check connectivity and try again.",
     "backHome": "Back to Home",
     "MFA_INVALID": "Authentication challenge failed. Try again.",

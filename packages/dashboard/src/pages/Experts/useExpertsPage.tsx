@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { Input, Tooltip } from "@octop/ui";
 import { message } from "@/utils/message";
 import { RefreshCw, Search } from "lucide-react";
@@ -11,7 +11,6 @@ import {
   type PublishedExpert,
 } from "@/api/modules/publishedExperts";
 import { useAgent } from "@/context/AgentContext";
-import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useCardTableView } from "@/hooks/useCardTableView";
 import type { OctopAgent } from "@/context/AgentContext";
 import type { ExpertSummary } from "./components/ExpertCard";
@@ -23,7 +22,6 @@ import {
 } from "@/utils/resourceAudience";
 import { ResourceAudienceFilter } from "@/components/ResourceAudienceFilter";
 import { apiErrorMessage } from "@/utils/apiError";
-import { navAllowed } from "@/utils/permissions";
 import { SPINNING_CLASS, TOOLBAR_ICON_BTN_CLASS } from "./expertStyles";
 
 export const EMPTY_LAYOUT_CLASS = "flex h-full min-h-0 flex-col overflow-auto";
@@ -88,18 +86,12 @@ export function installedExpertIdsFromAgents(
 
 export function useExpertsPage() {
   const { t, i18n } = useTranslation();
-  const navigate = useNavigate();
   const lang: "zh" | "en" = i18n.language?.startsWith("zh") ? "zh" : "en";
   const isMobile = useIsMobile();
   const { agents, refresh: refreshAgents } = useAgent((state) => ({
     agents: state.agents,
     refresh: state.refresh,
   }));
-  const currentUser = useCurrentUser();
-  const canAddCloudExpert = navAllowed(currentUser, "bridge");
-  const openCloudCollab = useCallback(() => {
-    navigate("/bridge?create=1");
-  }, [navigate]);
 
   // ── Tab state ──────────────────────────────────────────────────
   // Deep links may arrive as ?tab=. Apply once, then drop the param so the
@@ -252,6 +244,15 @@ export function useExpertsPage() {
       <ResourceAudienceFilter
         includeCloud
         value={locationFilter}
+        onChange={(value) => setLocationFilter(value as ExpertLocationFilter)}
+      />
+    ),
+    [locationFilter],
+  );
+  const expertLocationFilterControl = useMemo(
+    () => (
+      <ResourceAudienceFilter
+        value={locationFilter === "cloud" ? "all" : locationFilter}
         onChange={(value) => setLocationFilter(value as ExpertLocationFilter)}
       />
     ),
@@ -436,14 +437,11 @@ export function useExpertsPage() {
   return {
     t,
     i18n,
-    navigate,
     lang,
     isMobile,
     agents,
     refreshAgents,
-    currentUser,
-    canAddCloudExpert,
-    openCloudCollab,
+    expertLocationFilterControl,
     searchParams,
     setSearchParams,
     activeTab,

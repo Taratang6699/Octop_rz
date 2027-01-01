@@ -552,7 +552,7 @@ export default function LoginPage() {
   const logo = (
     <img
       src={wordmark(branding, true)}
-      alt="Octop"
+      alt="融智"
       className="mx-auto block h-12 w-auto max-w-65 object-contain"
     />
   );

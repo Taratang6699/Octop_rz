@@ -1,10 +1,10 @@
 {
   "app": {
-    "pageTitle": "Octop"
+    "pageTitle": "融智"
   },
   "starInvite": {
-    "title": "Octop 帮到你了吗？",
-    "body": "如果喜欢 Octop，欢迎在 GitHub 上点个 Star，让更多开发者发现它。",
+    "title": "融智帮到你了吗？",
+    "body": "如果喜欢融智，欢迎在 GitHub 上点个 Star，让更多开发者发现它。",
     "open": "去 GitHub 点 Star",
     "later": "稍后提醒",
     "already": "我已 Star",
@@ -14,12 +14,12 @@
     "close": "关闭邀请",
     "account": "将使用本机 GitHub 账号 @{{login}}",
     "web": "改用网页",
-    "direct": "给 Octop 点 Star",
+    "direct": "给融智点 Star",
     "busy": "正在提交…",
     "verify": "去 GitHub 核对",
     "changed": "本机 GitHub 账号已切换，未提交 Star。",
     "unknown": "未能确认是否成功，可以前往 GitHub 核对。",
-    "success": "已给 Octop 点 Star，谢谢支持！"
+    "success": "已给融智点 Star，谢谢支持！"
   },
   "layout": {
     "collapsePanel": "收起面板",
@@ -44,6 +44,15 @@
     "cloud": "云端",
     "shared": "共享",
     "empty": "没有符合当前筛选的结果"
+  },
+  "enterpriseLinks": {
+    "title": "企业平台链接",
+    "description": "配置知识库和企业模型计费平台地址，分别保存。",
+    "knowledgeBase": "知识库",
+    "modelBilling": "企业模型费用管理",
+    "notConfigured": "请先在应用设置中配置企业平台链接",
+    "loadFailed": "无法读取企业平台链接",
+    "saveSuccess": "企业平台链接已保存"
   },
   "avatarPicker": {
     "presets": {
@@ -611,6 +620,8 @@
     },
     "myBases": "我的知识库",
     "myMemory": "我的记忆",
+    "enterprise": "企业知识库",
+    "openEnterprise": "打开企业知识库",
     "totalBases": "共 {{count}} 个知识库",
     "searchDocuments": "搜索文件名或路径",
     "allStatuses": "全部状态",
@@ -1014,7 +1025,7 @@
   },
   "setupWizard": {
     "title": "设置向导",
-    "subtitle": "欢迎使用 Octop",
+    "subtitle": "欢迎使用融智",
     "stepPassword": "设置密码",
     "stepMigrate": "迁移 OpenClaw",
     "stepScene": "应用场景",
@@ -4881,6 +4892,8 @@
     "generationModelsTab": "生成模型",
     "voiceModelsTab": "语音模型",
     "searchModelsTab": "搜索引擎",
+    "enterpriseBillingTab": "企业模型计费管理",
+    "openEnterpriseBilling": "打开企业模型计费管理",
     "decisionModelsTab": "决策模型",
     "decisionIntro": "聊天模型开口前，先用一个小模型缩小这一轮的技能、工具和团队成员。默认关闭，关闭时和现在一样。",
     "decisionPick": "选择默认服务",
@@ -7343,7 +7356,7 @@
     }
   },
   "remoteDesktop": {
-    "subtitle": "控制 Octop 主机操作系统桌面",
+    "subtitle": "控制融智主机操作系统桌面",
     "connect": "连接",
     "disconnect": "断开",
     "uninstall": "卸载",
@@ -9795,7 +9808,7 @@
     },
     "bridge": {
       "title": "云端协同",
-      "subtitle": "连接另一台 Octop，在本机浏览对端专家并跨实例对话"
+      "subtitle": "连接另一台融智，在本机浏览对端专家并跨实例对话"
     },
     "security": {
       "title": "安全防护",
@@ -9815,7 +9828,7 @@
     },
     "desktop": {
       "title": "远程桌面",
-      "subtitle": "查看并操控 Octop 主机操作系统桌面，远程完成桌面操作"
+      "subtitle": "查看并操控融智主机操作系统桌面，远程完成桌面操作"
     },
     "terminal": {
       "title": "终端 AI+",
@@ -9948,7 +9961,7 @@
     "unexpectedSubtitle": "发生意外错误。",
     "reload": "重新加载",
     "retry": "重试",
-    "offlineTitle": "无法连接 Octop 服务",
+    "offlineTitle": "无法连接融智服务",
     "offlineSubtitle": "网络不可用或后端未启动。请检查网络与服务状态后重试。",
     "backHome": "返回首页",
     "MFA_INVALID": "二次验证失败，请重试。",

@@ -9,6 +9,7 @@ import { Settings } from "lucide-react";
 import TabLabel from "@/components/TabLabel";
 import PageShell from "@/layouts/PageShell";
 import { CENTERED_CLASS, KnowledgeMemoryTab } from "./knowledgeBasesShared";
+import EnterpriseLinkButton from "@/components/EnterpriseLinkButton";
 
 const KnowledgePreviewModal = lazy(() =>
   import("./KnowledgePreviewModal").then(({ KnowledgePreviewModal }) => ({
@@ -22,6 +23,7 @@ export default function KnowledgeBasesPage() {
     baseView,
     canConfigureKb,
     canViewMemory,
+    user,
     privateOnly,
     emptyLayoutClassName,
     inBase,
@@ -61,8 +63,18 @@ export default function KnowledgeBasesPage() {
               baseView === "graph" &&
               "**:data-[slot=tabs-content]:overflow-visible! [&_[data-slot=tabs-panel]:not([hidden])]:overflow-visible!",
           )}
-          activeKey={canViewMemory ? pageTab : "mine"}
-          onChange={(key) => setPageTab(key as "mine" | "memory")}
+          activeKey={
+            pageTab === "enterprise"
+              ? user?.role === "admin"
+                ? "enterprise"
+                : "mine"
+              : canViewMemory
+                ? pageTab
+                : "mine"
+          }
+          onChange={(key) =>
+            setPageTab(key as "mine" | "memory" | "enterprise")
+          }
           items={[
             {
               key: "mine",
@@ -84,7 +96,30 @@ export default function KnowledgeBasesPage() {
                 </Suspense>
               ),
             },
-          ].filter((tab) => canViewMemory || tab.key === "mine")}
+            ...(user?.role === "admin"
+              ? [
+                  {
+                    key: "enterprise",
+                    label: (
+                      <TabLabel>{t("knowledgeBases.enterprise")}</TabLabel>
+                    ),
+                    children: (
+                      <div className="p-4">
+                        <EnterpriseLinkButton
+                          link="knowledge_base_url"
+                          label={t("knowledgeBases.openEnterprise")}
+                        />
+                      </div>
+                    ),
+                  },
+                ]
+              : []),
+          ].filter(
+            (tab) =>
+              canViewMemory ||
+              tab.key === "mine" ||
+              (tab.key === "enterprise" && user?.role === "admin"),
+          )}
         />
       )}
       {kbPage.previewOpen && (
