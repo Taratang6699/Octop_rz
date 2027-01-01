@@ -27,7 +27,9 @@ docker buildx build --platform linux/amd64 \
   --load -t ghcr.io/taratang6699/octop-rz:1.0.4b1-rz1 .
 ```
 
-`full` 包含桌面、浏览器、向量模型和 OCR 相关能力。若服务器只需轻量运行环境，可把 variant 设为 `lite`。先在构建机验证依赖来源和应用导入：
+本部署固定使用 `full` 变体，但运行配置不开启桌面功能。这样保留浏览器、agent 以及后续可能需要的完整运行依赖，当前 main 及 integration 分支也不会因为 lite 缺少 Chromium 而失去浏览器能力。不要把“使用 full 镜像”和“启用桌面”混为一回事，桌面能力由应用配置和用户操作决定。
+
+先在构建机验证依赖来源和应用导入：
 
 ```bash
 docker run --rm --entrypoint sh ghcr.io/taratang6699/octop-rz:1.0.4b1-rz1 -lc \
