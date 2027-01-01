@@ -24,10 +24,10 @@ dependencies = [
     # Explicit extras instead of ``all``: Octop has no Bedrock provider, and
     # omitting ``bedrock`` avoids installing ``langchain-aws`` (which deepagents
     # 0.7.35 eagerly imports in ``create_deep_agent()``, pulling in numpy).
-    "octop-harness[acp,cubesandbox-native,desktop,docker,e2b-compat,object-storage,observability,remote-backends,web-search-all]>=1.0.20",
-    "octop-memory>=1.0.10",
+    "octop-harness[acp,cubesandbox-native,desktop,docker,e2b-compat,object-storage,observability,remote-backends,web-search-all]==1.0.20",
+    "octop-memory==1.0.10",
     "lark-oapi>=1.7.3",
-    "octop-gateway>=1.0.9",
+    "octop-gateway==1.0.8",
     "cryptography>=41",
     "aiohttp>=3.10",
     # The socks extra pulls in socksio. Without it httpx raises ImportError as
@@ -44,7 +44,7 @@ dependencies = [
     "acme>=5.6.0",
     "josepy>=2.2.0",
     "boto3>=1.40.61,<1.40.62",
-    "octop-browser>=1.0.1",
+    "octop-browser==1.0.1",
     "playwright>=1.40",
     "psycopg[binary]>=3.2",
     "langgraph-checkpoint-postgres>=2.0",
@@ -147,6 +147,12 @@ line-length = 100
 target-version = "py312"
 src = ["src", "tests"]
 include = ["*.py", "*.pyi", "*.pyw", "*.ipynb", "**/pyproject.toml", "**/ruff.toml", "**/.ruff.toml"]
+
+[tool.uv.sources]
+octop-harness = { git = "https://github.com/Taratang6699/octop-harness_rz.git", rev = "c95c721b1521e856ec0cf75ec75c60ce4e2a2cff" }
+octop-memory = { git = "https://github.com/Taratang6699/octop-memory_rz.git", rev = "5dfa2d3f7db3ab9afa6679c55ade3b65567f8127" }
+octop-gateway = { git = "https://github.com/Taratang6699/octop-gateway_rz.git", rev = "40dd479372730c45c7dc3312e78ed9027e2d0de1" }
+octop-browser = { git = "https://github.com/Taratang6699/octop-browser_rz.git", rev = "147eca0dcf93dcec37ec5c3d39325a460706bb0f" }
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4"]

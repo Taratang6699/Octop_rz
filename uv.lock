@@ -2850,10 +2850,10 @@ requires-dist = [
     { name = "mcp", specifier = ">=1.9,<2" },
     { name = "mss", marker = "extra == 'desktop'", specifier = ">=9.0" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.10" },
-    { name = "octop-browser", specifier = ">=1.0.1" },
-    { name = "octop-gateway", specifier = ">=1.0.9" },
-    { name = "octop-harness", extras = ["acp", "cubesandbox-native", "desktop", "docker", "e2b-compat", "object-storage", "observability", "remote-backends", "web-search-all"], specifier = ">=1.0.20" },
-    { name = "octop-memory", specifier = ">=1.0.10" },
+    { name = "octop-browser", git = "https://github.com/Taratang6699/octop-browser_rz.git?rev=147eca0dcf93dcec37ec5c3d39325a460706bb0f" },
+    { name = "octop-gateway", git = "https://github.com/Taratang6699/octop-gateway_rz.git?rev=40dd479372730c45c7dc3312e78ed9027e2d0de1" },
+    { name = "octop-harness", extras = ["acp", "cubesandbox-native", "desktop", "docker", "e2b-compat", "object-storage", "observability", "remote-backends", "web-search-all"], git = "https://github.com/Taratang6699/octop-harness_rz.git?rev=c95c721b1521e856ec0cf75ec75c60ce4e2a2cff" },
+    { name = "octop-memory", git = "https://github.com/Taratang6699/octop-memory_rz.git?rev=5dfa2d3f7db3ab9afa6679c55ade3b65567f8127" },
     { name = "onnxruntime", marker = "extra == 'knowledge-ocr'", specifier = ">=1.17" },
     { name = "openpyxl", specifier = ">=3.1" },
     { name = "packaging", specifier = ">=24" },
@@ -2912,22 +2912,18 @@ dev = [
 [[package]]
 name = "octop-browser"
 version = "1.0.1"
-source = { registry = "https://pypi.org/simple" }
+source = { git = "https://github.com/Taratang6699/octop-browser_rz.git?rev=147eca0dcf93dcec37ec5c3d39325a460706bb0f#147eca0dcf93dcec37ec5c3d39325a460706bb0f" }
 dependencies = [
     { name = "aiohttp" },
     { name = "mcp" },
     { name = "pydantic" },
     { name = "websockets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/76/6c/843c4018176a58f4b2c5b9045fec0f59807e00433b26a342da2c8e7bb805/octop_browser-1.0.1.tar.gz", hash = "sha256:f494ea1a3e9ebcb690aaf8ab5abcfcc812337fa1328d7e2644131cee0fb8554a", size = 492172, upload-time = "2026-12-01T10:39:12.238Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/45/5c/36644c8fc8e2f90c2a78459ecbc5dcc437fc8b17be3a88f5b23aa717e12a/octop_browser-1.0.1-py3-none-any.whl", hash = "sha256:3b6d2fdbba2eefbe92e35f7263c38b73d3dea39d390bb555246287aabfc1f73e", size = 139445, upload-time = "2026-12-01T10:39:10.787Z" },
-]
 
 [[package]]
 name = "octop-gateway"
-version = "1.0.9"
-source = { registry = "https://pypi.org/simple" }
+version = "1.0.8"
+source = { git = "https://github.com/Taratang6699/octop-gateway_rz.git?rev=40dd479372730c45c7dc3312e78ed9027e2d0de1#40dd479372730c45c7dc3312e78ed9027e2d0de1" }
 dependencies = [
     { name = "aiohttp" },
     { name = "cryptography" },
@@ -2944,15 +2940,11 @@ dependencies = [
     { name = "websockets" },
     { name = "wecom-aibot-sdk" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/48/e6/87c746fabe43181c43c121cb5bbfdcd5f812c212ba3330a982dc21561df1/octop_gateway-1.0.9.tar.gz", hash = "sha256:b3f3d348fd7035dffa96fbe9f7e9e95993b17069bfcd4be1d60c0336f27686b3", size = 790566, upload-time = "2026-12-31T04:16:12.522Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/8a/bd/fa44a32abcfa27ed8f001eac41288c910349ddfacd29089683773ab473ed/octop_gateway-1.0.9-py3-none-any.whl", hash = "sha256:36d6b03dd857843378d2a68a2f6f4a25dc57399d1cbe69baab78b939aa2c51c2", size = 260112, upload-time = "2026-12-31T04:16:10.984Z" },
-]
 
 [[package]]
 name = "octop-harness"
 version = "1.0.20"
-source = { registry = "https://pypi.org/simple" }
+source = { git = "https://github.com/Taratang6699/octop-harness_rz.git?rev=c95c721b1521e856ec0cf75ec75c60ce4e2a2cff#c95c721b1521e856ec0cf75ec75c60ce4e2a2cff" }
 dependencies = [
     { name = "deepagents" },
     { name = "httpx" },
@@ -2969,10 +2961,6 @@ dependencies = [
     { name = "octop-memory" },
     { name = "pyyaml" },
     { name = "tzdata" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/23/f2/21c5932c150dbb0f78318ce62f035315c5beebfca2cab0c12f1b71bff03b/octop_harness-1.0.20.tar.gz", hash = "sha256:e951ef6be3a5525a1d75cdfed8d8810607ada87cd42999eba826ef20054f969e", size = 1179076, upload-time = "2026-12-31T08:42:45.54Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/7c/c4/a78635df340745f7899e4fba3f0891e8f34c207c075885831d67fb4c3c36/octop_harness-1.0.20-py3-none-any.whl", hash = "sha256:151601268c147c1a02bc5137dd92954a461e1c87c42fa3afee67bb7e157f6687", size = 1376813, upload-time = "2026-12-31T08:42:44.094Z" },
 ]
 
 [package.optional-dependencies]
@@ -3015,11 +3003,7 @@ web-search-all = [
 [[package]]
 name = "octop-memory"
 version = "1.0.10"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/7a/c7/d486d243d72a0b71afa533dd01b19500048c427b0c721dae50bcbcc820e5/octop_memory-1.0.10.tar.gz", hash = "sha256:d80928a035db846ceb7abec8d4eaaaab2023045934ac0eafdead8c02f71e3364", size = 1179112, upload-time = "2026-12-30T14:58:16.065Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/ed/b7/86b69056e22e6b8481b2e523a7e7ebab1335a2096bcae7e158a0fd8523ed/octop_memory-1.0.10-py3-none-any.whl", hash = "sha256:724856aa442e65b408861f81b5c05afa71ff3f12fad18cd78e01c467b6153d52", size = 835987, upload-time = "2026-12-30T14:58:14.757Z" },
-]
+source = { git = "https://github.com/Taratang6699/octop-memory_rz.git?rev=5dfa2d3f7db3ab9afa6679c55ade3b65567f8127#5dfa2d3f7db3ab9afa6679c55ade3b65567f8127" }
 
 [[package]]
 name = "omegaconf"
