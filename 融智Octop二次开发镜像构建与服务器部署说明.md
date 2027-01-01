@@ -1,4 +1,4 @@
-# 融智 Octop 二次开发镜像构建与服务器部署
+﻿# 融智 Octop 二次开发镜像构建与服务器部署
 
 本文记录如何按 TencentCloud/Octop 的容器化方式，把融智版 Octop 与四个融智依赖包组装为一个可迁移的应用镜像，并部署到其他服务器。
 
@@ -18,7 +18,7 @@
 
 ## 构建镜像
 
-构建必须在包含 `pyproject.toml` 中 `[tool.uv.sources]` 和相应 `uv.lock` 的融智依赖锁定提交检出中进行。发布前确认这两个文件已随同一提交推送到远端。直接从尚未包含该提交的 `main` 克隆后构建，会回到 PyPI 依赖。在可访问 GitHub、PyPI、npm registry 和 Docker registry 的构建机上，从 Octop_rz 仓库根目录运行。镜像标签使用唯一版本，后续升级和回滚都以标签区分。
+构建必须在包含 `pyproject.toml` 中 `[tool.uv.sources]` 和相应 `uv.lock` 的融智依赖锁定提交检出中进行。服务器应先检出已推送的集成分支：`git clone --branch integration/rz-runtime-deps https://github.com/Taratang6699/Octop_rz.git`，然后进入该目录。发布前确认这两个文件已随同一提交推送到远端。直接从尚未包含该提交的 `main` 克隆后构建，会回到 PyPI 依赖。在可访问 GitHub、PyPI、npm registry 和 Docker registry 的构建机上，从 Octop_rz 仓库根目录运行。镜像标签使用唯一版本，后续升级和回滚都以标签区分。
 
 ```bash
 docker buildx build --platform linux/amd64 \
@@ -152,13 +152,21 @@ sudo k3s ctr images import pgvector-pg16.tar
 sudo k3s ctr images list | grep 'pgvector/pgvector'
 ```
 
-本地导入的 Octop 镜像与 pgvector 镜像都要与 Helm values 中的 repository/tag 完全一致，并设置 `image.pullPolicy: Never`。当前 chart 没有 `imagePullSecrets` values 支持。私有 registry 的镜像需要配置节点级拉取凭据、扩展 chart，或使用 k3s 离线导入。
+本地导入的 Octop 镜像与 pgvector 镜像都要与 Helm values 中的 repository/tag 完全一致。应用镜像设置 `image.pullPolicy: Never`，PostgreSQL 镜像设置 `postgresql.image.pullPolicy: Never`。当前 chart 没有 `imagePullSecrets` values 支持。私有 registry 的镜像需要配置节点级拉取凭据、扩展 chart，或使用 k3s 离线导入。
+
+```yaml
+image:
+  pullPolicy: Never
+postgresql:
+  image:
+    pullPolicy: Never
+```
 
 ### full、lite 与浏览器启用
 
-本部署示例使用 `full` 变体。chart 默认 `shm.enabled` 为 `false`，使用 full 时必须设为 `true`，否则 `/dev/shm` 容量不足会影响桌面和 Chromium。`lite` 不带 Chromium 的修复只存在于旧的 `upgrade/octop-1.0.3b12` Dockerfile。当前 main 系列 Dockerfile 的 lite 变体将内置 browser 标记设为 `false`，选择 lite 时不能据此认为 Browser 已可用。
+本部署示例使用 `full` 变体。chart 默认 `shm.enabled` 为 `false`，使用 full 时必须设为 `true`，否则 `/dev/shm` 容量不足会影响桌面和 Chromium。`lite` 不带 Chromium 的修复只存在于旧的 `upgrade/octop-1.0.3b12` Dockerfile。当前 main 及 integration 分支的 Dockerfile 的 lite 变体将内置 browser 标记设为 `false`，选择 lite 时不能据此认为 Browser 已可用。
 
-`browser.enableBundled: true` 只由旧的 `upgrade/octop-1.0.3b12` chart 实现。该 chart 用 initContainer 在每个 Pod 启动时写入浏览器启用标记。当前 main chart 不认识这个 values key，也没有对应 initContainer，因此把该字段加到 main 的 values 文件不会生效。main 应用的确认标记写在 `/data/.octop`，而 chart 把该目录挂为 `emptyDir`。副本各自有独立标记，Pod 重建后标记会丢失。要在 main 系列可靠使用镜像内置浏览器，需要先把该启动初始化机制合入同一融智 chart，或为 Octop home 提供持久卷，再按实际 Pod 验证浏览器启用状态。
+`browser.enableBundled: true` 只由旧的 `upgrade/octop-1.0.3b12` chart 实现。该 chart 用 initContainer 在每个 Pod 启动时写入浏览器启用标记。当前 main 及 integration 分支的 chart 不认识这个 values key，也没有对应 initContainer，因此把该字段加到 main 或 integration 的 values 文件不会生效。main 及 integration 应用的确认标记写在 `/data/.octop`，而 chart 把该目录挂为 `emptyDir`。副本各自有独立标记，Pod 重建后标记会丢失。要在 main 及 integration 分支可靠使用镜像内置浏览器，需要先把该启动初始化机制合入同一融智 chart，或为 Octop home 提供持久卷，再按实际 Pod 验证浏览器启用状态。
 
 只有选择旧 upgrade 分支的应用、镜像和 chart 三者配套时，values 才能写成
 
@@ -235,4 +243,5 @@ kubectl -n octop exec deploy/octop -- sh -c 'test -d /acdata && ls -ld /acdata'
 
 已有 Helm release 升级时，先备份当前 values，并将新镜像与本节新增的配置合并后再升级，避免丢失服务器原有的 ingress、CubeSandbox 和资源设置。已有 namespace 或 Secret 不要重复执行 `kubectl create`。更换已经初始化的 PostgreSQL 用户密码时，需先在数据库内修改角色，再更新 `octop-pg` Secret。
 
-当前 main 系列应用和 chart 的 readiness 路径是 `/api/health/ready`。使用旧的 `upgrade/octop-1.0.3b12` 镜像和同分支 chart 时，健康检查路径为 `/api/health`。不可将旧镜像与 main chart 混配。
+当前 main 及 integration 分支应用和 chart 的 readiness 路径是 `/api/health/ready`。使用旧的 `upgrade/octop-1.0.3b12` 镜像和同分支 chart 时，健康检查路径为 `/api/health`。不可将旧镜像与 main 或 integration chart 混配。
+
