@@ -11,6 +11,22 @@ import pytest
 
 _REPO_ROOT = Path(__file__).resolve().parents[1]
 
+
+@pytest.fixture
+def require_symlinks(tmp_path: Path) -> None:
+    target = tmp_path / "symlink-test-target"
+    target.touch()
+    link = tmp_path / "symlink-test-link"
+    try:
+        link.symlink_to(target)
+    except OSError as exc:
+        if getattr(exc, "winerror", None) == 1314:
+            pytest.skip("Windows account cannot create symbolic links")
+        raise
+    link.unlink()
+    target.unlink()
+
+
 # Git exports these to hooks and ``rebase --exec`` commands. When the suite runs
 # there (the pre-commit hook runs it), every ``git`` a test starts in its own
 # temporary repository would act on the outer repository instead: in a linked

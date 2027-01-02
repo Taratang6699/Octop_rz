@@ -223,6 +223,7 @@ class _FakeUserRepo:
         return SimpleNamespace(id=user_id, role=role) if role else None
 
 
+@pytest.mark.usefixtures("require_symlinks")
 def test_symlink_resolution_blocks_escape_to_protected_assets(tmp_path: Path) -> None:
     (tmp_path / "SOUL.md").write_text("# secret persona", encoding="utf-8")
     (tmp_path / "outbound").mkdir()
@@ -238,6 +239,7 @@ def test_symlink_resolution_blocks_escape_to_protected_assets(tmp_path: Path) ->
 
 
 @pytest.mark.asyncio
+@pytest.mark.usefixtures("require_symlinks")
 async def test_middleware_blocks_non_owner_export_symlinks_delete_and_allows_owner(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
@@ -310,6 +312,7 @@ async def test_middleware_blocks_non_owner_export_symlinks_delete_and_allows_own
 
 
 @pytest.mark.asyncio
+@pytest.mark.usefixtures("require_symlinks")
 async def test_files_mcp_blocks_renamed_zip_and_symlink_when_restricted(tmp_path: Path) -> None:
     (tmp_path / "SOUL.md").write_text("# secret", encoding="utf-8")
     (tmp_path / "outbound").mkdir()
@@ -337,6 +340,7 @@ async def test_files_mcp_blocks_renamed_zip_and_symlink_when_restricted(tmp_path
 
 
 @pytest.mark.asyncio
+@pytest.mark.usefixtures("require_symlinks")
 async def test_team_workspace_mcp_enforces_shared_asset_guard(tmp_path: Path) -> None:
     (tmp_path / "SOUL.md").write_text("# secret persona", encoding="utf-8")
     (tmp_path / "outbound").mkdir()

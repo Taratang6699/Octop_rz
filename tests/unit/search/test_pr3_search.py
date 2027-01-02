@@ -1408,6 +1408,7 @@ def test_file_order_prefix_ids_and_thread_recheck(env: dict) -> None:
     assert scoped.items[0].relative_path == "folder/abc.txt"
 
 
+@pytest.mark.usefixtures("require_symlinks")
 def test_file_symlink_escape_and_missing_file_stay_distinct(env: dict, tmp_path: Path) -> None:
     repos = env["repos"]
     workspace = tmp_path / "agents" / "agt"

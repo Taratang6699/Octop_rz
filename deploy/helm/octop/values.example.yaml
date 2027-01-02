@@ -50,6 +50,13 @@ cubeSandbox:
 
 service:
   port: 8088
+  annotations: {}
+
+extraVolumes: []
+extraVolumeMounts: []
+
+browser:
+  enableBundled: false
 
 ingress:
   # Set false when there is no hostname, or the ingress class is not NGINX,

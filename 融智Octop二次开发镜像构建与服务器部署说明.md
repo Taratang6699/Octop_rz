@@ -38,6 +38,35 @@ docker run --rm --entrypoint sh ghcr.io/taratang6699/octop-rz:1.0.4b1-rz1 -lc \
 
 构建平台需与服务器 CPU 架构匹配。上例针对 `linux/amd64`，ARM64 服务器改成 `linux/arm64`。多架构发布可用 Buildx 的 `--platform linux/amd64,linux/arm64 --push`，并去掉 `--load`。镜像仓库路径可按实际可写的 GHCR 或其他 registry 调整，推送 GHCR 前先登录并确保账号有该 package 的写权限。
 
+### 国内源构建
+
+默认源不可达时，使用仓库 Dockerfile 的构建参数。以下示例使用腾讯云 Debian 和 PyPI 镜像、npm 官方 registry，以及 Amazon ECR Public 上的 Docker Official Images。当前 Buildx 可通过 `BUILDKIT_SYNTAX=dockerfile.v0` 选用内置前端，避免从 Docker Hub 下载 Dockerfile frontend。
+
+```bash
+docker buildx build --platform linux/amd64 \
+  -f deploy/docker/Dockerfile \
+  --build-arg BUILDKIT_SYNTAX=dockerfile.v0 \
+  --build-arg NODE_BASE_IMAGE=public.ecr.aws/docker/library/node:20-slim \
+  --build-arg PYTHON_BASE_IMAGE=public.ecr.aws/docker/library/python:3.12-slim \
+  --build-arg APT_MIRROR=mirrors.cloud.tencent.com \
+  --build-arg PIP_INDEX_URL=https://mirrors.cloud.tencent.com/pypi/simple \
+  --build-arg PYPI_ARTIFACT_MIRROR=https://mirrors.cloud.tencent.com/pypi/packages/ \
+  --build-arg NPM_REGISTRY=https://registry.npmjs.org/ \
+  --build-arg OCTOP_IMAGE_VARIANT=full \
+  --load -t ghcr.io/taratang6699/octop-rz:1.0.4b1-rz1 .
+```
+
+`PIP_INDEX_URL` 设置索引。`PYPI_ARTIFACT_MIRROR` 只替换构建阶段锁文件中的 PyPI 文件下载前缀，前提是镜像沿用 PyPI 的文件路径。版本、哈希和四个 Git 提交保持锁定，仍通过 `uv sync --frozen` 安装，最终镜像装入原始 `uv.lock`。构建机仍需能访问 GitHub 和 GHCR。
+
+GitHub 连接不稳定时，可以额外传入 `--build-arg UV_HTTP_TIMEOUT=120`，以及 `--build-arg GIT_CONFIG_COUNT=1 --build-arg GIT_CONFIG_KEY_0=http.version --build-arg GIT_CONFIG_VALUE_0=HTTP/1.1`。
+
+部署后核对运行中的 Harness 版本和来源。其余三个依赖可用同样方式逐一核对。
+
+```bash
+kubectl -n octop exec deploy/octop -c octop -- /app/.venv/bin/python -c \
+  'from importlib.metadata import distribution; d = distribution("octop-harness"); print(d.version); print(d.read_text("direct_url.json"))'
+```
+
 ### 传到目标服务器
 
 优先推送到目标服务器可访问的镜像仓库，然后在服务器部署时引用同一个完整镜像名和标签：
@@ -168,16 +197,14 @@ postgresql:
 
 本部署示例使用 `full` 变体。chart 默认 `shm.enabled` 为 `false`，使用 full 时必须设为 `true`，否则 `/dev/shm` 容量不足会影响桌面和 Chromium。`lite` 不带 Chromium 的修复只存在于旧的 `upgrade/octop-1.0.3b12` Dockerfile。当前 main 及 integration 分支的 Dockerfile 的 lite 变体将内置 browser 标记设为 `false`，选择 lite 时不能据此认为 Browser 已可用。
 
-`browser.enableBundled: true` 只由旧的 `upgrade/octop-1.0.3b12` chart 实现。该 chart 用 initContainer 在每个 Pod 启动时写入浏览器启用标记。当前 main 及 integration 分支的 chart 不认识这个 values key，也没有对应 initContainer，因此把该字段加到 main 或 integration 的 values 文件不会生效。main 及 integration 应用的确认标记写在 `/data/.octop`，而 chart 把该目录挂为 `emptyDir`。副本各自有独立标记，Pod 重建后标记会丢失。要在 main 及 integration 分支可靠使用镜像内置浏览器，需要先把该启动初始化机制合入同一融智 chart，或为 Octop home 提供持久卷，再按实际 Pod 验证浏览器启用状态。
-
-只有选择旧 upgrade 分支的应用、镜像和 chart 三者配套时，values 才能写成
+使用当前融智 chart 和 full 镜像时，在部署 values 中开启内置浏览器。initContainer 会在每个 Pod 启动时向该 Pod 的 `/data/.octop` 写入确认标记，Pod 重建后自动重建标记。该功能默认关闭。
 
 ```yaml
 browser:
   enableBundled: true
 ```
 
-这项配置不能拿来修复 main chart。若 main chart 尚未包含自动确认机制，full 镜像中的浏览器在控制台确认后仍需考虑每个 Pod 独立的 `emptyDir` 标记和重建丢失问题。
+滚动更新后，在每个 Octop Pod 中检查 `test -s /data/.octop/browser.enabled` 和 `chromium --version`。
 
 ### Ingress 与 full 镜像 values
 
@@ -195,6 +222,12 @@ shm:
 ingress:
   className: traefik
   host: octop.example.com
+  annotations: null
+service:
+  annotations:
+    traefik.ingress.kubernetes.io/service.sticky.cookie: "true"
+    traefik.ingress.kubernetes.io/service.sticky.cookie.name: octop_affinity
+    traefik.ingress.kubernetes.io/service.sticky.cookie.httponly: "true"
 ```
 
 Ingress TLS 默认开启，`octop-tls` 证书的域名需匹配 `ingress.host`。Traefik 不会应用 NGINX 专用注解。多副本场景还要按官方 chart 说明配置对应入口控制器的会话保持和 WebSocket 超时。
@@ -222,22 +255,61 @@ kubectl -n octop create secret generic octop-cube \
 
 全新 PostgreSQL 数据库没有旧库中的 `storage_backends` 配置。Octop 首次启动后，在管理控制台重新添加 CubeSandbox 存储后端，填写当前状态为 `READY` 的 Template ID，运行连通性测试，再将后端分配给需要使用它的专家。不要引用已经删除或非 READY 的模板。Secret 更新后执行 `kubectl -n octop rollout restart deploy/octop`，让 Pod 重新读取环境变量。
 
-### `/acdata` 用户目录
+### `/acdata` 工作区与 PostgreSQL 持久卷
 
-Octop chart 当前不提供 `extraVolumes` 或 `hostPath` values。历史故障中，宿主机存在 `/acdata` 但容器内没有该路径，用户在控制台选择 `/acdata` 创建目录会返回 400。单节点 k3s 可在宿主机先创建目录，再给 Deployment 添加 hostPath 挂载。
+**推荐使用 chart values 挂载。** 单节点 k3s 先确认 `/acdata` 已挂载到数据盘，再为工作区和 PostgreSQL 分别创建目录。
 
 ```bash
-sudo mkdir -p /acdata
+findmnt --mountpoint /acdata
+df -h /acdata
+sudo install -d -m 0755 /acdata/octop-workspaces /acdata/octop-postgresql
+```
+
+在首次部署、创建数据库 PVC 之前，把以下设置合并到 `/etc/rancher/k3s/config.yaml`。若 k3s 已启动，更新配置后重启 k3s，并用 `kubectl -n kube-system get configmap local-path-config -o yaml` 核对供给目录。已有 PVC 的数据需单独备份和迁移，修改该设置只影响后续供给的卷。
+
+```yaml
+default-local-storage-path: /acdata/octop-postgresql
+```
+
+在融智 values 文件中指定内置 `local-path` StorageClass 和挂载。默认 20 GiB 是 PVC 请求容量，需按数据盘实际可用空间规划。
+
+```yaml
+postgresql:
+  persistence:
+    storageClass: local-path
+    size: 20Gi
+extraVolumes:
+  - name: acdata
+    hostPath:
+      path: /acdata/octop-workspaces
+      type: Directory
+extraVolumeMounts:
+  - name: acdata
+    mountPath: /acdata
+```
+
+宿主机工作区目录的属主和权限必须允许容器运行的 UID/GID 写入。用 `kubectl exec` 执行 `id` 核对后设置属主或组权限，避免在控制台创建目录时失败。升级后检查两个 Pod 都能写入，以及 PG 的 PV 实际路径。
+
+```bash
+for pod in $(kubectl -n octop get pods -l app.kubernetes.io/component=server -o name); do
+  kubectl -n octop exec "$pod" -c octop -- sh -c 'id && test -w /acdata'
+done
+pv=$(kubectl -n octop get pvc data-octop-pgvector-0 -o jsonpath='{.spec.volumeName}')
+kubectl get pv "$pv" -o jsonpath='{.spec.local.path}{.spec.hostPath.path}{"\n"}'
+```
+
+**旧 chart 应急挂载。** 只有在尚不支持上述 values 的旧 chart 上，才使用下面的临时 patch。每次 Helm 升级后需重新核对挂载。多节点部署使用共享存储 PVC，再通过 `extraVolumes` 引用它。
+
+```bash
+sudo mkdir -p /acdata/octop-workspaces
 kubectl -n octop patch deploy octop --type=json -p '[
   {"op":"add","path":"/spec/template/spec/volumes/-",
-   "value":{"name":"acdata","hostPath":{"path":"/acdata","type":"Directory"}}},
+   "value":{"name":"acdata","hostPath":{"path":"/acdata/octop-workspaces","type":"Directory"}}},
   {"op":"add","path":"/spec/template/spec/containers/0/volumeMounts/-",
    "value":{"name":"acdata","mountPath":"/acdata"}}]'
 kubectl -n octop rollout status deploy/octop
 kubectl -n octop exec deploy/octop -- sh -c 'test -d /acdata && ls -ld /acdata'
 ```
-
-该 patch 不在 Helm chart 管理范围内。每次 `helm upgrade` 后都要检查卷和挂载是否仍存在，缺失时再补 patch。单节点的两个 Pod 可共享同一 hostPath。多节点部署应改用共享存储 PVC，不能依赖各节点互不相同的本地 `/acdata`。
 
 ### 初始化凭据与健康检查
 
