@@ -40,25 +40,25 @@ docker run --rm --entrypoint sh ghcr.io/taratang6699/octop-rz:1.0.4b1-rz1 -lc \
 
 ### 国内源构建
 
-默认源不可达时，使用仓库 Dockerfile 的构建参数。以下示例使用腾讯云 Debian 和 PyPI 镜像、npm 官方 registry，以及 Amazon ECR Public 上的 Docker Official Images。当前 Buildx 可通过 `BUILDKIT_SYNTAX=dockerfile.v0` 选用内置前端，避免从 Docker Hub 下载 Dockerfile frontend。
+默认源不可达时，使用仓库 Dockerfile 的构建参数。以下示例使用腾讯云 Debian、PyPI 和 npm 镜像、Amazon ECR Public 上的 Docker Official Images，以及 DaoCloud 提供的 Dockerfile frontend 镜像。
 
 ```bash
 docker buildx build --platform linux/amd64 \
   -f deploy/docker/Dockerfile \
-  --build-arg BUILDKIT_SYNTAX=dockerfile.v0 \
+  --build-arg BUILDKIT_SYNTAX=docker.m.daocloud.io/docker/dockerfile:1 \
   --build-arg NODE_BASE_IMAGE=public.ecr.aws/docker/library/node:20-slim \
   --build-arg PYTHON_BASE_IMAGE=public.ecr.aws/docker/library/python:3.12-slim \
   --build-arg APT_MIRROR=mirrors.cloud.tencent.com \
   --build-arg PIP_INDEX_URL=https://mirrors.cloud.tencent.com/pypi/simple \
   --build-arg PYPI_ARTIFACT_MIRROR=https://mirrors.cloud.tencent.com/pypi/packages/ \
-  --build-arg NPM_REGISTRY=https://registry.npmjs.org/ \
+  --build-arg NPM_REGISTRY=https://mirrors.cloud.tencent.com/npm/ \
   --build-arg OCTOP_IMAGE_VARIANT=full \
   --load -t ghcr.io/taratang6699/octop-rz:1.0.4b1-rz1 .
 ```
 
 `PIP_INDEX_URL` 设置索引。`PYPI_ARTIFACT_MIRROR` 只替换构建阶段锁文件中的 PyPI 文件下载前缀，前提是镜像沿用 PyPI 的文件路径。版本、哈希和四个 Git 提交保持锁定，仍通过 `uv sync --frozen` 安装，最终镜像装入原始 `uv.lock`。构建机仍需能访问 GitHub 和 GHCR。
 
-GitHub 连接不稳定时，可以额外传入 `--build-arg UV_HTTP_TIMEOUT=120`，以及 `--build-arg GIT_CONFIG_COUNT=1 --build-arg GIT_CONFIG_KEY_0=http.version --build-arg GIT_CONFIG_VALUE_0=HTTP/1.1`。
+GitHub 连接不稳定时，可以额外传入 `--build-arg UV_HTTP_TIMEOUT=120 --build-arg GIT_HTTP_VERSION=HTTP/1.1`。
 
 部署后核对运行中的 Harness 版本和来源。其余三个依赖可用同样方式逐一核对。
 

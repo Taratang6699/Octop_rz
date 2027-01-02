@@ -58,14 +58,17 @@ ARG NPM_REGISTRY=
 ARG NODE_MAX_OLD_SPACE_SIZE=4096
 WORKDIR /build
 
-RUN corepack enable && corepack prepare pnpm@12.15.0 --activate
+RUN if [ -n "$NPM_REGISTRY" ]; then \
+      export COREPACK_NPM_REGISTRY="${NPM_REGISTRY%/}"; \
+    fi \
+    && corepack enable && corepack prepare pnpm@12.15.0 --activate
 
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml .npmrc ./
 COPY packages/dashboard/package.json ./packages/dashboard/
 COPY packages/ui/package.json ./packages/ui/
 RUN --mount=type=cache,target=/root/.local/share/pnpm/store,sharing=locked \
     set -eu; \
-    if [ -n "$NPM_REGISTRY" ]; then pnpm config set registry "$NPM_REGISTRY"; fi; \
+    if [ -n "$NPM_REGISTRY" ]; then export npm_config_registry="$NPM_REGISTRY"; fi; \
     pnpm install --frozen-lockfile \
     || { echo "pnpm install failed — retrying clean"; rm -rf node_modules packages/dashboard/node_modules packages/ui/node_modules; pnpm install --frozen-lockfile; }; \
     test -x packages/dashboard/node_modules/.bin/vite
