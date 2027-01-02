@@ -45,7 +45,10 @@
 # ---------------------------------------------------------------------------
 # 阶段 1 — 前端构建
 # ---------------------------------------------------------------------------
-FROM node:20-slim AS frontend-builder
+ARG NODE_BASE_IMAGE=node:20-slim
+ARG PYTHON_BASE_IMAGE=python:3.12-slim
+
+FROM ${NODE_BASE_IMAGE} AS frontend-builder
 
 ARG NPM_REGISTRY=
 # Vite 生产打包在 rendering chunks 时峰值接近 2GB。2048 会在 GC 压力下以
@@ -55,14 +58,17 @@ ARG NPM_REGISTRY=
 ARG NODE_MAX_OLD_SPACE_SIZE=4096
 WORKDIR /build
 
-RUN corepack enable && corepack prepare pnpm@12.15.0 --activate
+RUN if [ -n "$NPM_REGISTRY" ]; then \
+      export COREPACK_NPM_REGISTRY="${NPM_REGISTRY%/}"; \
+    fi \
+    && corepack enable && corepack prepare pnpm@12.15.0 --activate
 
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml .npmrc ./
 COPY packages/dashboard/package.json ./packages/dashboard/
 COPY packages/ui/package.json ./packages/ui/
 RUN --mount=type=cache,target=/root/.local/share/pnpm/store,sharing=locked \
     set -eu; \
-    if [ -n "$NPM_REGISTRY" ]; then pnpm config set registry "$NPM_REGISTRY"; fi; \
+    if [ -n "$NPM_REGISTRY" ]; then export npm_config_registry="$NPM_REGISTRY"; fi; \
     pnpm install --frozen-lockfile \
     || { echo "pnpm install failed — retrying clean"; rm -rf node_modules packages/dashboard/node_modules packages/ui/node_modules; pnpm install --frozen-lockfile; }; \
     test -x packages/dashboard/node_modules/.bin/vite
@@ -80,7 +86,7 @@ RUN NODE_ENV=production NODE_OPTIONS="--max-old-space-size=${NODE_MAX_OLD_SPACE_
 # ---------------------------------------------------------------------------
 # 阶段 2 — Python 运行时
 # ---------------------------------------------------------------------------
-FROM python:3.12-slim AS runtime
+FROM ${PYTHON_BASE_IMAGE} AS runtime
 
 LABEL maintainer="OrcaKit Team"
 LABEL org.opencontainers.image.title="Octop"
@@ -101,6 +107,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 ARG PIP_INDEX_URL=
 ARG PIP_TRUSTED_HOST=
 ARG APT_MIRROR=
+ARG PYPI_ARTIFACT_MIRROR=
+ARG UV_HTTP_TIMEOUT
+ARG GIT_HTTP_VERSION=
 
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt,sharing=locked \
@@ -141,7 +150,14 @@ WORKDIR /app
 # full：桌面、本地向量、OCR。lite：只留运行所需的 browser extra。
 ARG OCTOP_IMAGE_VARIANT=full
 COPY pyproject.toml uv.lock README.md LICENSE ./
+RUN if [ -n "$PYPI_ARTIFACT_MIRROR" ]; then \
+      python -c 'import os; from pathlib import Path; p = Path("uv.lock"); p.write_text(p.read_text().replace("https://files.pythonhosted.org/packages/", os.environ["PYPI_ARTIFACT_MIRROR"].rstrip("/") + "/"))'; \
+    fi
 RUN --mount=type=cache,target=/root/.cache/uv \
+    export UV_CACHE_DIR=/root/.cache/uv; \
+    if [ -n "$GIT_HTTP_VERSION" ]; then \
+        export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.version GIT_CONFIG_VALUE_0="$GIT_HTTP_VERSION"; \
+    fi; \
     if [ -n "$PIP_INDEX_URL" ]; then \
         export UV_INDEX_URL="$PIP_INDEX_URL"; \
         if [ -n "$PIP_TRUSTED_HOST" ]; then export UV_INSECURE_HOST="$PIP_TRUSTED_HOST"; fi; \
@@ -174,6 +190,10 @@ RUN chmod +x /usr/local/bin/docker-entrypoint.sh /usr/local/bin/bake-desktop.sh
 # pynput 在 import 时会连接 X。full 的无头构建只确认包已安装，不加载后端。
 ARG OCTOP_IMAGE_VARIANT=full
 RUN --mount=type=cache,target=/root/.cache/uv \
+    export UV_CACHE_DIR=/root/.cache/uv; \
+    if [ -n "$GIT_HTTP_VERSION" ]; then \
+        export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.version GIT_CONFIG_VALUE_0="$GIT_HTTP_VERSION"; \
+    fi; \
     if [ -n "$PIP_INDEX_URL" ]; then \
         export UV_INDEX_URL="$PIP_INDEX_URL"; \
         if [ -n "$PIP_TRUSTED_HOST" ]; then export UV_INSECURE_HOST="$PIP_TRUSTED_HOST"; fi; \
@@ -206,6 +226,7 @@ RUN if [ "$OCTOP_IMAGE_VARIANT" = "lite" ]; then \
       bash /usr/local/bin/bake-desktop.sh; \
     fi
 
+COPY uv.lock ./uv.lock
 RUN mkdir -p /data/.octop
 
 EXPOSE 8088

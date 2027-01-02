@@ -26,6 +26,10 @@ config:
   # Empty becomes https://<ingress.host>.
   corsOrigins: ""
 
+browser:
+  # Confirm bundled Chromium on each Pod startup when using the full image.
+  enableBundled: false
+
 secrets:
   database: octop-pg
   admin: octop-admin
@@ -42,6 +46,11 @@ cubeSandbox:
 
 service:
   port: 8088
+  annotations: {}
+
+# Additional Kubernetes volumes and mounts for the Octop container.
+extraVolumes: []
+extraVolumeMounts: []
 
 ingress:
   enabled: true
